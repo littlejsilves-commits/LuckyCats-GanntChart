@@ -141,7 +141,7 @@
     <p class="lede">The Lucky Cats Planner is a free season planner made by the Lucky Cats team (VEX robotics team 20850C, a middle school team in AOE Robotics Club). We are a student team, not a company. This page explains, in plain language, what information the planner keeps, why, and what you can do about it.</p>
 
     <div class="card">
-      <p><strong>The short version:</strong> we only keep what the planner needs to work. No ads, no analytics, no tracking cookies, and we never sell your information. People on your team can see your name and email. You can leave a team or delete your account at any time.</p>
+      <p><strong>The short version:</strong> we only keep what the planner needs to work. No ads, no analytics, no tracking cookies, and we never sell your information. People on your team can see your name, email, and profile picture. You can leave a team or delete your account at any time.</p>
     </div>
 
     <nav class="toc" aria-label="On this page">
@@ -165,6 +165,7 @@
     <ul>
       <li>Your Firebase user ID (a random code that identifies your account)</li>
       <li>Your display name</li>
+      <li>Your profile picture: by default a link to your Google account picture (if you sign in with Google), or a small image you upload instead. You can remove it at any time, and then your initials are shown.</li>
       <li>Your email address (stored in lowercase)</li>
     </ul>
     <h3>When you use teams</h3>
@@ -176,7 +177,7 @@
     <h3>What you and your teammates type into the planner</h3>
     <ul>
       <li>Tasks, dates, and notes</li>
-      <li>Team member names, roles, and colors shown on the chart</li>
+      <li>The role and color shown next to each teammate on the chart, and which subsystems they're in</li>
       <li>Links you add</li>
       <li>A team logo image, if someone uploads one</li>
     </ul>
@@ -189,7 +190,6 @@
     <p>Your browser saves a copy of the planner and your view settings (using something called <em>localStorage</em>) so the page loads quickly. This stays on your device. You can clear it by clearing your browser's site data.</p>
     <h3>What we do <em>not</em> collect</h3>
     <ul>
-      <li>Profile photos</li>
       <li>Birthdates</li>
       <li>Your location</li>
       <li>Payment information (the planner is free)</li>
@@ -207,7 +207,7 @@
 
     <h2 id="who">3. Who can see it</h2>
     <ul>
-      <li><strong>Your teammates.</strong> People in a team you join can see your name and email address, and everything typed into that team's planner.</li>
+      <li><strong>Your teammates.</strong> People in a team you join can see your name, email address, and profile picture, and everything typed into that team's planner.</li>
       <li><strong>Team owners.</strong> The owner of a team can see who is in the team and who has been invited.</li>
       <li><strong>Google.</strong> We use Google Firebase (Authentication and Cloud Firestore) to run the planner. Google stores and processes the data for us as our infrastructure provider. Reminder emails are sent through Google's Gmail servers.</li>
       <li><strong>Vercel.</strong> The planner website is hosted by Vercel, which also runs the once-a-day reminder job. Like any web host, Vercel receives your device's IP address and basic request information (for example, which page was loaded and when) and keeps it in its logs for a short time.</li>
@@ -242,7 +242,8 @@
       <li><strong>Decline an invite</strong> you don't want.</li>
       <li><strong>Leave a team</strong> at any time.</li>
       <li><strong>Turn off deadline reminder emails</strong> in your account settings.</li>
-      <li><strong>Delete your account.</strong> This removes you from all teams, deletes any teams you own (including their planner content), and deletes your sign-in account.</li>
+      <li><strong>Change or remove your name and profile picture</strong> with Edit profile in your account menu.</li>
+      <li><strong>Delete your account.</strong> This removes you (and your profile picture) from all teams, deletes any teams you own (including their planner content), deletes your reminder setting, and deletes your sign-in account.</li>
     </ul>
     <h3>Things you can ask us to do</h3>
     <p>No matter where you live, you can email us to:</p>
@@ -252,13 +253,12 @@
       <li><strong>Delete</strong> your information</li>
     </ul>
     <p>People in some places, like California or the European Union, have legal rights like these. We offer them to everyone. We'll do our best to answer within 30 days. We may need to confirm the request really comes from you (for example, by replying from the email on the account).</p>
-    <p>If your name was added to a team's chart by someone else and you want it removed, you can ask the team owner or contact us.</p>
 
     <h2 id="children">7. Children under 13</h2>
     <p><strong>Accounts are only for people 13 or older.</strong> If you are under 13, please don't create an account. Instead, a parent or guardian can sign in with <em>their own</em> email and manage the planner for you.</p>
-    <p>Younger students can still appear on a team's chart by name, without having an account. Their name is typed in by a team member who has an account. Please only enter what's needed, like a first name.</p>
+    <p>Everyone on a team's chart signs in with their own account, so the chart only shows people who have one. If you're under 13, ask a parent or guardian to sign in for you.</p>
     <h3>For parents and guardians</h3>
-    <p>We do not knowingly collect personal information from children under 13 through accounts. If you think your child under 13 created an account, or if your child's name was added to a chart and you want it changed or removed, contact us. You have the right to:</p>
+    <p>We do not knowingly collect personal information from children under 13 through accounts. If you think your child under 13 created an account, or you want your child's information changed or removed, contact us. You have the right to:</p>
     <ul>
       <li>Review the information we have about your child</li>
       <li>Ask us to delete it</li>

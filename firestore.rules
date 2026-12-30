@@ -7,7 +7,8 @@ rules_version = '2';
 //   teams/{teamId}
 //     name, ownerUid, ownerName, createdAt
 //     memberUids:    [uid]                                  (for "my teams" queries)
-//     members:       {uid: {name, email, role, joinedAt}}   (role is 'owner' | 'member')
+//     members:       {uid: {name, email, role, joinedAt, photo}}  (role is 'owner' | 'member';
+//                    photo is '' | https URL | small data:image URL — the member's own profile)
 //     invitedEmails: [lowercase email]                      (pending email invites)
 //     removedUids:   [uid]                                  (cannot rejoin by link)
 //     linkCode:      string | null                          (current invite-link code)
@@ -47,8 +48,9 @@ service cloud.firestore {
       function validTeamName(n) { return n is string && n.size() > 0 && n.size() <= 80; }
       function validEntry(e, role) {
         return e is map
-          && e.keys().hasOnly(['name', 'email', 'role', 'joinedAt'])
-          && shortStr(e.name, 80) && shortStr(e.email, 254) && e.role == role;
+          && e.keys().hasOnly(['name', 'email', 'role', 'joinedAt', 'photo'])
+          && shortStr(e.name, 80) && shortStr(e.email, 254) && e.role == role
+          && (!('photo' in e) || shortStr(e.photo, 30000));
       }
       // The entry a joining user adds for themselves: their own verified email, role 'member'.
       function validSelfJoinEntry() {
@@ -156,7 +158,23 @@ service cloud.firestore {
           && memberDiff().changedKeys().size() == 0;
       }
 
-      allow update: if ownerUpdate() || emailJoin() || linkJoin() || declineInvite() || leaveTeam();
+      // ---- edit your own profile: a member changes only the name / photo in their own entry.
+      // Role, email and joinedAt stay exactly as they were; nothing else in the team changes.
+      function editSelf() {
+        let mine = after().members[uid()];
+        let was = before().members[uid()];
+        return isMember()
+          && changed().hasOnly(['members'])
+          && memberDiff().addedKeys().size() == 0
+          && memberDiff().removedKeys().size() == 0
+          && memberDiff().changedKeys() == [uid()].toSet()
+          && mine.diff(was).affectedKeys().hasOnly(['name', 'photo'])
+          && validEntry(mine, was.role)
+          && mine.email == was.email
+          && mine.joinedAt == was.joinedAt;
+      }
+
+      allow update: if ownerUpdate() || emailJoin() || linkJoin() || declineInvite() || leaveTeam() || editSelf();
 
       // ---- delete: owner only (the app also deletes plan/main and the joinLinks doc in the same batch).
       allow delete: if isOwner();

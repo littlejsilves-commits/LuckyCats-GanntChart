@@ -707,6 +707,63 @@ body.capturing #exitShot{display:none}
 #canvas .track{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .corner .cc .lnk{font-size:11px}
 </style>
+<style id="claim-css">
+/* ---------- claimable tasks, subsystem members, plan the week ---------- */
+.btn.sm{height:32px;padding:0 11px;font-size:13px;gap:6px}
+.btn.sm svg{width:14px;height:14px;flex:none}
+.btn.destroy{color:var(--red);border-color:color-mix(in srgb,var(--red) 45%,transparent);background:color-mix(in srgb,var(--red) 6%,var(--surface))}
+.btn[hidden]{display:none}
+.otag{display:inline-block;font:500 9.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--gold-ink);background:var(--gold-soft);border-radius:5px;padding:3px 5px;vertical-align:1px}
+[data-theme=dark] .otag{color:var(--gold);background:rgba(255,176,0,.14)}
+.add.plan{opacity:1;background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line2)}
+.add.plan svg{width:14px;height:14px}
+#tip .tclaim{margin:-4px 0 8px;font-weight:600;color:var(--sec)}
+#tip .tclaim.open{color:var(--gold-ink)}
+[data-theme=dark] #tip .tclaim.open{color:var(--gold)}
+.claim{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;background:var(--gold-soft);border-radius:12px;padding:10px 12px}
+[data-theme=dark] .claim{background:rgba(255,176,0,.1)}
+.claim[hidden]{display:none}
+.claim-t{flex:1 1 180px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.claim-t b{font-size:14px;color:var(--text)}
+.claim-t small{font-size:12px;color:var(--sec)}
+.tcard.grab{grid-template-columns:1fr auto;align-items:center}
+.tcard.grab .take{height:36px}
+.mextra{grid-column:1/-1;display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.sfield{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;font:500 12.5px/1.3 var(--sans);color:var(--sec)}
+.sfield .flabel .muted{font-size:11.5px;font-weight:500}
+.sbtns{grid-column:1/-1}
+.weekpick{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.weeklbl{font-weight:700;font-size:15px;color:var(--text);min-width:150px;text-align:center;flex:1 1 auto}
+.dlg-body label.switch-row{flex-direction:row;cursor:pointer}
+#pClearWrap[hidden]{display:none}
+@media (hover:hover){ .add.plan:hover{color:var(--text);box-shadow:inset 0 0 0 1px var(--text)} }
+@media (max-width:640px){
+  .btn.sm{height:40px;font-size:13.5px}
+  .tcard.grab{grid-template-columns:1fr auto}
+  .tcard.grab .take{height:44px}
+  .sbtns .btn{flex:1 1 auto}
+  .weekpick .btn{flex:1 1 100%}
+  .row.group .add.plan{display:grid}
+}
+/* profile pictures */
+.avatar,.acct-av{position:relative;overflow:hidden}
+.av-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;background:var(--surface)}
+.avatar.xs{width:22px;height:22px;font-size:9px;box-shadow:none;margin-left:-3px}
+.chip .avatar.xs{width:20px;height:20px;margin-left:-4px}
+.pick .avatar.xs{margin-left:-5px}
+.pick.on .avatar.xs{box-shadow:0 0 0 2px var(--c)}
+.chip.off .avatar.xs{filter:grayscale(1)}
+.acct-av.xl{width:84px;height:84px;font-size:28px;flex:none}
+.prof-pic{display:flex;flex-direction:column;align-items:center;gap:12px}
+.prof-pic .btn-row{justify-content:center}
+.mname{grid-column:1/-1;min-width:0}
+.mname b{display:block;font-size:14.5px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mname small{display:block;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lnk.danger-lnk{color:var(--red)}
+.acct-me .btn{margin-left:auto;flex:none}
+#memLegacy[hidden],#memInvite[hidden]{display:none}
+@media (max-width:640px){ .avatar.xs{width:24px;height:24px} .me-card .gtext{flex:1 1 calc(100% - 70px)} .me-card .btn{flex:1 1 auto} }
+</style>
 </head>
 <body>
 
@@ -743,6 +800,7 @@ body.capturing #exitShot{display:none}
       <span style="display:inline-flex;align-items:center;gap:6px"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><circle cx="6" cy="5" r="2.6"/><path d="M1 13.5c0-2.6 2.2-4.3 5-4.3s5 1.7 5 4.3v.5H1z"/><circle cx="11.6" cy="5.6" r="2" opacity=".55"/><path d="M12 9.4c1.8.2 3.2 1.6 3.2 3.6v1H12.4c0-1.8-.2-3.3-1.3-4.4.3-.1.6-.2.9-.2z" opacity=".55"/></svg>Team</span>
     </button>
     <button class="btn" id="subsBtn"><span style="display:inline-flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.6"/><rect x="9" y="1" width="6" height="6" rx="1.6" opacity=".55"/><rect x="1" y="9" width="6" height="6" rx="1.6" opacity=".55"/><rect x="9" y="9" width="6" height="6" rx="1.6"/></svg>Subsystems</span></button>
+    <button class="btn" id="planBtn" title="Add a week of tasks people can take"><span style="display:inline-flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2" y="3" width="12" height="11" rx="2.2"/><path d="M2 6.5h12M5.2 1.6v2.6M10.8 1.6v2.6M5 9.5h2M9 9.5h2M5 11.8h2"/></svg>Plan week</span></button>
     <button class="icon-btn" id="themeBtn" title="Toggle light / dark"></button>
     <button class="icon-btn" id="shotBtn" title="Save chart as image (S for screenshot mode)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="4" width="13" height="9.5" rx="2.2"/><path d="M5.5 4l1-1.8h3L10.5 4"/><circle cx="8" cy="8.7" r="2.5"/></svg></button>
     <button class="icon-btn" id="settingsBtn" title="Settings"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.5v1.8M8 12.7v1.8M14.5 8h-1.8M3.3 8H1.5M12.6 3.4l-1.3 1.3M4.7 11.3l-1.3 1.3M12.6 12.6l-1.3-1.3M4.7 4.7L3.4 3.4" stroke-linecap="round"/></svg></button>
@@ -760,6 +818,7 @@ body.capturing #exitShot{display:none}
     <div class="chips" id="chips"></div>
     <label class="toggle"><input type="checkbox" id="hideDone"><span></span>Hide done</label>
     <label class="toggle" title="Hide tasks that ended more than 30 days ago"><input type="checkbox" id="recentOnly"><span></span>Recent only</label>
+    <button class="btn sm destroy" id="delAllBtn" type="button" title="Delete every task for the whole team">Delete all tasks</button>
   </div>
 </section>
 
@@ -778,6 +837,7 @@ body.capturing #exitShot{display:none}
     <div class="dlg-body">
       <input id="fTitle" class="big" placeholder="What needs to get done?" required autocomplete="off">
       <div class="field"><span class="flabel">Assigned to<span class="muted" id="fWhoHint" style="font-weight:500"></span></span><div class="picks" id="fMembers"></div></div>
+      <div class="claim" id="fClaim" hidden></div>
       <div class="grid3">
         <div class="field"><span class="flabel">Subsystem<button type="button" class="lnk" id="fCatManage">Edit list</button></span><select id="fCat"></select></div>
         <label id="startWrap">Start date<input type="date" id="fStart" required></label>
@@ -813,14 +873,11 @@ body.capturing #exitShot{display:none}
 <dialog id="memDlg">
   <div class="dlg-head"><h2>Team Members</h2><button type="button" class="x" data-close>✕</button></div>
   <div class="dlg-body">
-    <form class="add-top" id="memAdd">
-      <input id="newName" placeholder="New member name" required autocomplete="off">
-      <input id="newRole" placeholder="Role (e.g. Programming Lead)" autocomplete="off">
-      <button class="btn primary" type="submit">+ Add</button>
-    </form>
+    <p class="muted" style="margin:0;font-size:12.5px">Everyone on the chart is a signed-in teammate. Names and pictures come from each person’s profile; set their role and color here.</p>
     <div id="memList" style="display:flex;flex-direction:column;gap:10px"></div>
+    <div class="btn-row"><button type="button" class="btn ghost danger" id="memLegacy" hidden></button></div>
   </div>
-  <div class="dlg-foot"><span class="muted" style="font-size:12px">Changes save automatically.</span><span class="spacer"></span><button class="btn primary" data-close>Done</button></div>
+  <div class="dlg-foot"><button type="button" class="btn ghost" id="memInvite">Invite people</button><span class="spacer"></span><button class="btn primary" data-close>Done</button></div>
 </dialog>
 
 <!-- Settings dialog -->
@@ -911,6 +968,33 @@ body.capturing #exitShot{display:none}
   <div class="dlg-foot"><span class="muted" style="font-size:12px">Renaming updates every task in that subsystem.</span><span class="spacer"></span><button class="btn primary" data-close>Done</button></div>
 </dialog>
 
+<!-- Plan the week dialog -->
+<dialog id="planDlg">
+  <form id="planForm">
+    <div class="dlg-head"><h2>Plan the week</h2><button type="button" class="x" data-close aria-label="Close">✕</button></div>
+    <div class="dlg-body">
+      <div class="field"><span class="flabel">Subsystem<button type="button" class="lnk" id="pSubManage">Edit members</button></span><select id="pSub"></select>
+        <span class="muted" id="pWho" style="font-weight:500"></span></div>
+      <div class="field"><span class="flabel">Week<b id="pRel"></b></span>
+        <div class="weekpick"><button type="button" class="icon-btn" id="pPrev" aria-label="Previous week"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span id="pWeek" class="weeklbl"></span>
+          <button type="button" class="icon-btn" id="pNext" aria-label="Next week"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="btn ghost" id="pThis">This week</button></div></div>
+      <div class="grid2">
+        <label>Start<input type="date" id="pStart" required></label>
+        <label>Deadline<input type="date" id="pEnd" required></label>
+      </div>
+      <label>Tasks · one per line<textarea id="pLines" rows="7" placeholder="Cut C-channel for drivetrain&#10;Assemble intake prototype&#10;Test lift with 4 motors"></textarea></label>
+      <div class="field"><span class="flabel">Priority</span>
+        <div class="seg wide" id="pPri"><button type="button" data-v="low">Low</button><button type="button" data-v="med">Medium</button><button type="button" data-v="high">High</button></div></div>
+      <div class="info" id="pInfo"></div>
+      <div class="set-group" id="pClearWrap"><h3>Already this week</h3><span class="muted" id="pExisting" style="font-size:12.5px"></span>
+        <div class="btn-row"><button type="button" class="btn ghost danger" id="pClear"></button></div></div>
+    </div>
+    <div class="dlg-foot"><span class="muted" style="font-size:12px">New tasks start unassigned. Members take them from My Tasks.</span><span class="spacer"></span><button type="button" class="btn ghost" data-close>Cancel</button><button type="submit" class="btn primary" id="pGo">Add tasks</button></div>
+  </form>
+</dialog>
+
 <!-- Competition dialog -->
 <dialog id="compDlg" style="width:min(440px,94vw)">
   <form id="compForm">
@@ -984,6 +1068,21 @@ body.capturing #exitShot{display:none}
   <div class="dlg-foot" id="joinFoot"></div>
 </dialog>
 
+<!-- Profile dialog -->
+<dialog id="profDlg" class="acctdlg">
+  <form id="profForm">
+    <div class="dlg-head"><h2>Your profile</h2><button type="button" class="x" data-close aria-label="Close">✕</button></div>
+    <div class="dlg-body">
+      <div class="prof-pic"><span class="acct-av xl" id="profAv" aria-hidden="true"></span>
+        <div class="btn-row"><button type="button" class="btn ghost" id="profUp">Upload picture</button><button type="button" class="btn ghost" id="profGoogle" hidden>Use Google picture</button><button type="button" class="btn ghost danger" id="profRm">Remove picture</button></div></div>
+      <input type="file" id="profFile" accept="image/*" hidden>
+      <label>Name<input id="profName" maxlength="40" required autocomplete="name" placeholder="First name or nickname"></label>
+      <span class="muted" style="font-size:12px">Your name and picture are shown to everyone on your teams — on the chart and in People. Without a picture, your initials are used.</span>
+    </div>
+    <div class="dlg-foot"><span class="spacer"></span><button type="button" class="btn ghost" data-close>Later</button><button type="submit" class="btn primary" id="profSave">Save profile</button></div>
+  </form>
+</dialog>
+
 <!-- Confirm / input dialog -->
 <dialog id="askDlg" class="acctdlg">
   <form id="askForm">
@@ -1010,7 +1109,7 @@ const PALETTE = ['#007AFF','#5856D6','#AF52DE','#FF2D55','#FF3B30','#FF9500','#F
 const CAT_COLORS = {Mechanical:'#FF9500',Programming:'#AF52DE',Electrical:'#FFCC00',CAD:'#30B0C7',Build:'#A2845E',Strategy:'#5856D6',Business:'#34C759',Outreach:'#FF2D55',Leadership:'#007AFF',Training:'#32ADE6',Competition:'#FF3B30',General:'#8E8E93'};
 const STATUS = {todo:'Not started', progress:'In progress', blocked:'Blocked', done:'Done'};
 const PRI = {low:'Low', med:'Medium', high:'High'};
-const TEAM_COLOR = '#8E8E93';
+const TEAM_COLOR = '#8E8E93', OPEN_COLOR = '#FFB000';
 const DEFAULT_SUBS = ['Mechanical', 'Programming', 'Electrical', 'CAD', 'Strategy', 'Business', 'Outreach'];
 
 /* ---------- date helpers (all dates are 'YYYY-MM-DD', math done in UTC) ---------- */
@@ -1043,6 +1142,21 @@ function textOn(hex) {
   return (r * 299 + g * 587 + b * 114) / 1000 > 175 ? '#1d1d1f' : '#ffffff';
 }
 const initials = name => (name || '?').trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase() || '?';
+// Profile pictures: only small inline images or Google profile photos are ever put in markup.
+function safePhoto(p) {
+  if (typeof p !== 'string' || !p) return '';
+  if (p.length <= 30000 && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(p)) return p;
+  if (p.length > 2000) return '';
+  try {
+    const u = new URL(p);
+    if (u.protocol === 'https:' && (u.hostname === 'googleusercontent.com' || u.hostname.endsWith('.googleusercontent.com'))) return u.href;
+  } catch {}
+  return '';
+}
+const photoOf = id => safePhoto(curTeam()?.members?.[id]?.photo);
+const avImg = src => src ? `<img class="av-img" src="${esc(src)}" alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async">` : '';
+// Member avatar: initials underneath, picture on top (hidden again if it fails to load).
+const avatarHTML = (m, cls = '') => `<span class="avatar${cls ? ' ' + cls : ''}" style="--c:${m.color}">${esc(initials(m.name))}${avImg(photoOf(m.id))}</span>`;
 const catColor = c => S.subsystems.find(x => x.name === c)?.color || defaultCatColor(c);
 function defaultCatColor(c) {
   if (CAT_COLORS[c]) return CAT_COLORS[c];
@@ -1087,18 +1201,32 @@ function normalize(s) {
   s.links = {onshape: safeUrl(s.links?.onshape), notebook: safeUrl(s.links?.notebook)};
   // Shared data comes from teammates, so only allow real images and hex colors into the markup.
   if (typeof s.team.logo !== 'string' || !s.team.logo.startsWith('data:image/')) s.team.logo = '';
-  s.members = s.members.map(m => ({id: m.id || uid(), name: m.name || '', role: m.role || '', color: isColor(m.color) ? m.color : PALETTE[0]}));
-  s.tasks = s.tasks.filter(t => isDate(t.start) && isDate(t.end)).map(t => ({
-    id: t.id || uid(), title: t.title || 'Untitled', category: t.category || '',
+  // member.uid links a chart name to a signed-in account (for reminder emails). One member per account.
+  const linked = new Set();
+  s.members = s.members.map(m => {
+    let u = typeof m.uid === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(m.uid) ? m.uid : '';
+    if (u && linked.has(u)) u = ''; else if (u) linked.add(u);
+    return {id: typeof m.id === 'string' && m.id ? m.id : uid(), name: typeof m.name === 'string' ? m.name : '', role: typeof m.role === 'string' ? m.role : '', color: isColor(m.color) ? m.color : PALETTE[0], uid: u};
+  });
+  const memIds = new Set(s.members.map(m => m.id));
+  const idList = a => [...new Set((Array.isArray(a) ? a : []).filter(x => typeof x === 'string' && memIds.has(x)))];
+  s.tasks = s.tasks.filter(t => t && isDate(t.start) && isDate(t.end)).map(t => {
     // Older saves had a single memberId; tasks now take any number of assignees.
-    memberIds: [...new Set((Array.isArray(t.memberIds) ? t.memberIds : t.memberId ? [t.memberId] : []).filter(x => typeof x === 'string' && x))],
-    start: t.start, end: t.end < t.start ? t.start : t.end, progress: Math.max(0, Math.min(100, +t.progress || 0)),
-    status: STATUS[t.status] ? t.status : 'todo', priority: PRI[t.priority] ? t.priority : 'med',
-    milestone: !!t.milestone, notes: t.notes || ''}));
+    const memberIds = idList(Array.isArray(t.memberIds) ? t.memberIds : t.memberId ? [t.memberId] : []);
+    // claimedBy = the member who took the task themselves; only counts while they're still assigned.
+    const claimedBy = typeof t.claimedBy === 'string' && memberIds.includes(t.claimedBy) ? t.claimedBy : '';
+    const claimedAt = claimedBy && typeof t.claimedAt === 'string' && !isNaN(Date.parse(t.claimedAt)) ? t.claimedAt : '';
+    return {
+      id: typeof t.id === 'string' && t.id ? t.id : uid(), title: typeof t.title === 'string' && t.title ? t.title : 'Untitled', category: typeof t.category === 'string' ? t.category : '',
+      memberIds, claimedBy, claimedAt,
+      start: t.start, end: t.end < t.start ? t.start : t.end, progress: Math.max(0, Math.min(100, +t.progress || 0)),
+      status: STATUS[t.status] ? t.status : 'todo', priority: PRI[t.priority] ? t.priority : 'med',
+      milestone: !!t.milestone, notes: typeof t.notes === 'string' ? t.notes : ''};
+  });
   const subs = (Array.isArray(s.subsystems) ? s.subsystems : DEFAULT_SUBS.map(name => ({name})))
     .filter(x => x && String(x.name || '').trim())
-    .map(x => ({id: x.id || uid(), name: String(x.name).trim(), color: isColor(x.color) ? x.color : defaultCatColor(String(x.name).trim())}));
-  for (const t of s.tasks) if (t.category && !subs.some(x => x.name === t.category)) subs.push({id: uid(), name: t.category, color: defaultCatColor(t.category)});
+    .map(x => ({id: typeof x.id === 'string' && x.id ? x.id : uid(), name: String(x.name).trim(), color: isColor(x.color) ? x.color : defaultCatColor(String(x.name).trim()), memberIds: idList(x.memberIds)}));
+  for (const t of s.tasks) if (t.category && !subs.some(x => x.name === t.category)) subs.push({id: uid(), name: t.category, color: defaultCatColor(t.category), memberIds: []});
   s.subsystems = subs;
   s.competition = {name: '', date: '', show: true, ...(s.competition || {})};
   if (!isDate(s.competition.date)) s.competition.date = '';
@@ -1130,7 +1258,12 @@ const expectGone = new Set(), seenInvites = new Set();
 const curTeam = () => myTeams.find(t => t.id === curTeamId) || null;
 const isOwnerOf = t => !!(t && authUser && t.ownerUid === authUser.uid);
 const myEmail = () => String(authUser?.email || '').toLowerCase();
-const myName = () => String(authUser?.displayName || myEmail().split('@')[0] || 'Teammate').trim().slice(0, 80);
+// Your profile lives in each team's members map ({name, photo}); the account name is only a fallback.
+const myEntry = () => { const u = authUser?.uid; if (!u) return null; return curTeam()?.members?.[u] || myTeams.map(x => x.members?.[u]).find(Boolean) || null; };
+const myName = () => String(myEntry()?.name || authUser?.displayName || myEmail().split('@')[0] || 'Teammate').trim().slice(0, 80);
+// No photo field yet = use the Google picture; '' = removed on purpose.
+const myPhoto = () => { const e = myEntry(); return e && typeof e.photo === 'string' ? safePhoto(e.photo) : safePhoto(authUser?.photoURL); };
+const acctAv = (cls = '') => `<span class="acct-av${cls}">${esc(initials(myName()))}${avImg(myPhoto())}</span>`;
 const people = n => `${n} ${n === 1 ? 'person' : 'people'}`;
 const pageUrl = () => location.origin + location.pathname;
 const joinUrl = code => pageUrl() + '#join=' + code;
@@ -1206,8 +1339,7 @@ function applyRemote(data) {
   S = normalize({...d, ui: S.ui});
   lastSynced = data;
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {}
-  render();
-  maybeAskMe();
+  afterTeamData();
 }
 function blankLocal() {  // fresh planner, personal view settings kept ("which member am I" reset)
   const ui = S.ui; S = blank(); S.ui = {...ui, collapsed: {}, hidden: {}, me: '', meAsked: false};
@@ -1238,6 +1370,7 @@ function startPlan(id) {
       } else if (!data) {
         pushNow();  // team has no planner yet: seed it with this browser's copy
       }
+      if (!data || data === sharedJSON(S)) setTimeout(afterTeamData);
     }
     if (data && data !== lastSynced && !pushT) applyRemote(data);
     setSync('live');
@@ -1271,6 +1404,7 @@ function onUser(u) {
   if (teamsUnsub) teamsUnsub();
   if (invitesUnsub) invitesUnsub();
   teamsUnsub = invitesUnsub = null; myTeams = []; myInvites = []; teamsLoaded = false; seenInvites.clear();
+  remPref = null; remBusy = false;
   if (!u) {
     stopPlan(); curTeamId = '';
     for (const d of document.querySelectorAll('dialog.acctdlg[open]')) d.close();
@@ -1283,6 +1417,8 @@ function onUser(u) {
 function afterSignIn() {
   const u = authUser;
   renderAcct();
+  loadReminderPref(u);
+  S.ui.me = u.uid; render();
   const last = lsGet(LAST_TEAM_KEY);
   if (last && safeId(last)) { hideGate(); startPlan(last); } else showGate('loading');
   teamsUnsub = db.collection('teams').where('memberUids', 'array-contains', u.uid).onSnapshot(onTeams, err => {
@@ -1297,6 +1433,7 @@ function afterSignIn() {
   }
 }
 function onTeams(snap) {
+  teamsFromServer = !snap.metadata.fromCache;
   myTeams = snap.docs.map(d => ({id: d.id, ...d.data()}))
     .sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
   teamsLoaded = true;
@@ -1315,6 +1452,7 @@ function onTeams(snap) {
   }
   if (syncReady) setSync('live');
   refreshAcctUI();
+  if (curTeam()) afterTeamData();
   handlePendingJoin();
   if (lsGet(DEL_KEY)) { lsSet(DEL_KEY, null); setTimeout(deleteAccount, 300); }
 }
@@ -1389,7 +1527,7 @@ function renderGate() {
       <label class="gate-opt"><input type="radio" name="gAge" value="13"${ageOk ? ' checked' : ''}>I’m 13 or older</label>
       <label class="gate-opt"><input type="radio" name="gAge" value="u13">I’m under 13</label>
     </div>
-    <p class="gate-note" id="gUnder" hidden>If you’re under 13, ask a parent or guardian to sign in with their own email. You can still be on the team chart — names on the chart don’t need an account.</p>`;
+    <p class="gate-note" id="gUnder" hidden>If you’re under 13, ask a parent or guardian to sign in for you.</p>`;
   const legal = `<p class="gate-fine muted">By continuing you agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>`;
   const emailInput = `<input type="email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required aria-label="Email address">`;
   let h = '';
@@ -1403,7 +1541,7 @@ function renderGate() {
       <form class="gate-form" data-form="email">${emailInput}<button type="submit" class="btn gate-wide">Email me a sign-in link</button></form>
     </div>
     ${legal}
-    <p class="gate-fine muted">Only people who edit the planner need to sign in. Names on the team chart are separate from accounts, so younger teammates can be on the chart without one.</p>`;
+    <p class="gate-fine muted">Everyone on the chart signs in with their own account. If you’re under 13, ask a parent or guardian to sign in for you.</p>`;
   else if (st === 'emailSent') h = `<p class="gate-lead"><b>Check your email</b></p>
     <p class="acct-text">We sent a sign-in link to <b>${esc(gateArg)}</b>. Open it on this device to finish signing in. It can take a minute — check your spam folder too.</p>
     <button type="button" class="btn ghost gate-wide" data-act="restart">Use a different email</button>`;
@@ -1411,7 +1549,7 @@ function renderGate() {
     ${ageOk ? '' : age}
     <div class="gate-form" id="gSignin"><form class="gate-form" data-form="finish">${emailInput}<button type="submit" class="btn primary gate-wide">Finish signing in</button></form></div>
     ${legal}`;
-  else if (st === 'name') h = `<p class="gate-lead">Welcome! What should your teammates call you?</p>
+  else if (st === 'name') h = `<p class="gate-lead"><b>Your profile</b><br>Welcome! What should your teammates call you? You can add a picture once you’re on a team.</p>
     <form class="gate-form" data-form="name"><input type="text" name="name" maxlength="40" placeholder="First name or nickname" autocomplete="given-name" required aria-label="Your name"><button type="submit" class="btn primary gate-wide">Continue</button></form>
     <p class="gate-fine muted">This name is shown to people on your teams.</p>
     <button type="button" class="btn ghost gate-wide" data-act="signout">Sign out</button>`;
@@ -1444,7 +1582,7 @@ function renderAcct() {
   const slot = $('#acctSlot');
   if (!authUser) { slot.innerHTML = ''; return; }
   const t = curTeam();
-  slot.innerHTML = `<button type="button" class="acct-btn" data-act="account" title="${esc(myName() + (t ? ' · ' + t.name : ''))}" aria-label="Account and teams"><span class="acct-av">${esc(initials(myName()))}</span>${myInvites.length ? '<span class="acct-dot" aria-hidden="true"></span>' : ''}</button>`;
+  slot.innerHTML = `<button type="button" class="acct-btn" data-act="account" title="${esc(myName() + (t ? ' · ' + t.name : ''))}" aria-label="Account and teams">${acctAv()}${myInvites.length ? '<span class="acct-dot" aria-hidden="true"></span>' : ''}</button>`;
 }
 function refreshAcctUI() {
   renderAcct();
@@ -1463,7 +1601,7 @@ function renderAcctDlg() {
       <div><b>${esc(x.name)}</b><small>${isOwnerOf(x) ? 'Owner' : 'Member'} · ${people((x.memberUids || []).length)}</small></div>
       ${x.id === curTeamId ? '<span class="acct-check" aria-label="Current team">✓</span>' : ''}</button>`).join('');
   $('#acctBody').innerHTML = `
-    <div class="acct-me"><span class="acct-av lg">${esc(initials(myName()))}</span><div><b>${esc(myName())}</b><small>${esc(authUser.email || '')}</small></div></div>
+    <div class="acct-me">${acctAv(' lg')}<div><b>${esc(myName())}</b><small>${esc(authUser.email || '')}</small></div><button type="button" class="btn ghost" data-act="profile">Edit profile</button></div>
     ${myInvites.length ? `<div class="set-group"><h3>Invitations</h3>${myInvites.map(inviteCard).join('')}</div>` : ''}
     <div class="set-group"><h3>Your teams</h3>
       <div class="acct-list">${teams || '<span class="muted">You’re not on a team yet.</span>'}</div>
@@ -1472,12 +1610,45 @@ function renderAcctDlg() {
     ${t ? `<div class="set-group"><h3>${esc(t.name)}</h3><div class="btn-row">
       <button type="button" class="btn ghost" data-act="people">${isOwnerOf(t) ? 'People &amp; invites' : 'People'}</button>
       ${isOwnerOf(t) ? '' : '<button type="button" class="btn ghost danger" data-act="leave">Leave team</button>'}</div></div>` : ''}
+    <div class="set-group"><h3>Email reminders</h3>
+      <label class="switch-row" for="remToggle"><span><b>Email me when I miss a deadline on a task I took</b><small>Sent once per task, the day after the deadline, from the team’s email.</small></span>
+        <span class="toggle"><input type="checkbox" id="remToggle"${remPref !== false ? ' checked' : ''}${remPref === null || remBusy ? ' disabled' : ''}><span></span></span></label>
+      ${remLinkNote()}
+    </div>
     <div class="set-group"><h3>Account</h3>
       <div class="btn-row"><button type="button" class="btn ghost" data-act="signout">Sign out</button><button type="button" class="btn ghost danger" data-act="deleteAccount">Delete my account</button></div>
-      <span class="muted" style="font-size:12px">We keep only your name, email and when you joined each team. Profile photos aren’t saved.</span>
+      <span class="muted" style="font-size:12px">We keep your name, email, profile picture and when you joined each team. Your teammates can see your name and picture.</span>
     </div>`;
 }
 function openAcct() { renderAcctDlg(); if (!acctDlg.open) acctDlg.showModal(); }
+/* --- reminder preference: users/{uid} = {emailReminders: boolean}, default on --- */
+let remPref = null, remBusy = false;  // null = still loading
+const userDoc = u => db.collection('users').doc(u);
+function loadReminderPref(u) {
+  userDoc(u.uid).get().then(snap => {
+    if (authUser !== u) return;
+    const v = snap.exists ? snap.get('emailReminders') : undefined;
+    remPref = typeof v === 'boolean' ? v : true;
+    if (acctDlg.open) renderAcctDlg();
+  }).catch(err => {
+    console.error(err);
+    if (authUser !== u) return;
+    remPref = true;  // can't read it; show the default and let a save try again
+    if (acctDlg.open) renderAcctDlg();
+  });
+}
+function remLinkNote() {
+  return `<span class="muted" style="font-size:12px">Reminders go to ${esc(authUser?.email || 'your email')}.</span>`;
+}
+acctDlg.addEventListener('change', e => {
+  if (e.target.id !== 'remToggle' || !authUser) return;
+  const u = authUser, v = e.target.checked, prev = remPref;
+  remPref = v; remBusy = true; e.target.disabled = true;
+  userDoc(u.uid).set({emailReminders: v}, {merge: true})
+    .then(() => { if (authUser === u) toast(v ? 'Deadline reminders on' : 'Deadline reminders off'); })
+    .catch(err => { if (authUser === u) { remPref = prev; fsError(err); } })
+    .finally(() => { if (authUser !== u) return; remBusy = false; if (acctDlg.open) renderAcctDlg(); });
+});
 
 /* --- people & invites --- */
 function renderPeople() {
@@ -1487,7 +1658,7 @@ function renderPeople() {
   $('#peopleTitle').textContent = own ? 'People & invites' : 'People';
   const members = Object.entries(t.members || {})
     .sort(([, a], [, b]) => (a.role === 'owner' ? -1 : b.role === 'owner' ? 1 : String(a.name).localeCompare(String(b.name))))
-    .map(([uid, m]) => `<div class="acct-row"><div><b>${esc(m.name || 'Teammate')}${uid === me ? ' (you)' : ''}</b><small>${esc(m.email || '')}</small></div>
+    .map(([uid, m]) => `<div class="acct-row"><span class="acct-av">${esc(initials(m.name || 'Teammate'))}${avImg(safePhoto(m.photo))}</span><div><b>${esc(m.name || 'Teammate')}${uid === me ? ' (you)' : ''}</b><small>${esc(m.email || '')}</small></div>
       <span class="acct-tag">${m.role === 'owner' ? 'Owner' : 'Member'}</span>
       ${own && uid !== me ? `<button type="button" class="btn ghost danger" data-act="removeMember" data-uid="${esc(uid)}">Remove</button>` : ''}</div>`).join('');
   const pending = (t.invitedEmails || []).map(em => `<div class="acct-row"><div><b>${esc(em)}</b><small>Invited · not joined yet</small></div>
@@ -1655,7 +1826,7 @@ async function createTeam() {
     const ref = db.collection('teams').doc(), uid = authUser.uid;
     await ref.set({
       name, ownerUid: uid, ownerName: myName(), memberUids: [uid],
-      members: {[uid]: {name: myName(), email: myEmail(), role: 'owner', joinedAt: ts()}},
+      members: {[uid]: {name: myName(), email: myEmail(), role: 'owner', joinedAt: ts(), photo: myPhoto()}},
       invitedEmails: [], removedUids: [], linkCode: null, createdAt: ts(),
     });
     await ref.collection('plan').doc('main').set({data, at: ts(), by: uid});
@@ -1667,7 +1838,7 @@ async function createTeam() {
     startPlan(ref.id); render(); hideGate();
     createDlg.close();
     toast(`Created ${name} — now invite your team`);
-    setTimeout(() => { if (curTeam() && !document.querySelector('dialog[open]')) openPeople(); }, 900);
+    setTimeout(() => openProfile({teamId: ref.id, then: () => { if (curTeam() && !document.querySelector('dialog[open]')) openPeople(); }}), 600);
   } catch (e) { if (e && e.msg) toast(e.msg); else fsError(e); }
   finally { btn.disabled = false; }
 }
@@ -1724,12 +1895,13 @@ function showJoin(ctx) {
   $('#joinFoot').innerHTML = foot;
   if (!joinDlg.open) joinDlg.showModal();
 }
-const selfEntry = () => ({name: myName(), email: myEmail(), role: 'member', joinedAt: ts()});
+const selfEntry = () => ({name: myName(), email: myEmail(), role: 'member', joinedAt: ts(), photo: myPhoto()});
 function joined(id, name) {
   if (joinDlg.open) joinDlg.close();
   graceId = id; graceUntil = Date.now() + 15000;
   startPlan(id); hideGate(); refreshAcctUI();
   toast(`Welcome to ${name}!`);
+  setTimeout(() => openProfile({teamId: id}), 500);
 }
 async function acceptLink() {
   const {code, link} = joinCtx || {};
@@ -1791,6 +1963,7 @@ async function deleteAccount() {
   for (const t of owned) expectGone.add(t.id);
   clearTimeout(pushT); pushT = null; stopPlan(); curTeamId = '';
   try {
+    await userDoc(u.uid).delete();  // reminder preference (users/{uid})
     for (const t of owned) await deleteTeamBatch(t).commit();
     for (const t of others) await teamDoc(t.id).update({memberUids: FV.arrayRemove(u.uid), ['members.' + u.uid]: FV.delete()});
     for (const t of myInvites) await teamDoc(t.id).update({invitedEmails: FV.arrayRemove(myEmail())}).catch(() => {});
@@ -1809,6 +1982,91 @@ async function deleteAccount() {
   } finally { quietDrops = false; }
 }
 
+/* --- your profile: name + picture, stored in your entry of every team you're on --- */
+const profDlg = $('#profDlg');
+let profPhoto = '', profThen = null, profTeam = '';
+const PHOTO_MAX = 25000;  // characters of data URL (rules allow up to 30000)
+function profPreview() {
+  const n = $('#profName').value.trim() || myName();
+  $('#profAv').innerHTML = `${esc(initials(n))}${avImg(profPhoto)}`;
+  const g = safePhoto(authUser?.photoURL);
+  $('#profGoogle').hidden = !g || profPhoto === g;
+  $('#profRm').hidden = !profPhoto;
+}
+function openProfile({then = null, teamId = ''} = {}) {
+  if (!authUser) return;
+  profThen = then; profTeam = teamId;
+  $('#profName').value = myName().slice(0, 40);
+  profPhoto = myPhoto();
+  profPreview();
+  for (const d of [acctDlg, peopleDlg]) if (d.open) d.close();
+  if (!profDlg.open) profDlg.showModal();
+}
+// Any image the browser can read -> 128x128 center-cropped JPEG data URL under PHOTO_MAX.
+function photoFromFile(file) {
+  return new Promise((res, rej) => {
+    if (!file || !/^image\//.test(file.type || 'image/')) return rej(new Error('type'));
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const w = img.naturalWidth, h = img.naturalHeight; if (!w || !h) return rej(new Error('size'));
+      const side = Math.min(w, h), sx = (w - side) / 2, sy = (h - side) / 2;
+      for (const px of [128, 96, 72]) {
+        const c = document.createElement('canvas'); c.width = c.height = px;
+        const g = c.getContext('2d');
+        g.fillStyle = '#fff'; g.fillRect(0, 0, px, px);
+        g.drawImage(img, sx, sy, side, side, 0, 0, px, px);
+        for (const q of [0.8, 0.7, 0.6, 0.5, 0.4]) {
+          const d = c.toDataURL('image/jpeg', q);
+          if (d.startsWith('data:image/jpeg;base64,') && d.length <= PHOTO_MAX) return res(d);
+        }
+      }
+      rej(new Error('big'));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('read')); };
+    img.src = url;
+  });
+}
+$('#profName').addEventListener('input', profPreview);
+$('#profUp').onclick = () => $('#profFile').click();
+$('#profFile').onchange = e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  photoFromFile(f).then(d => { profPhoto = d; profPreview(); })
+    .catch(() => toast('Couldn’t read that picture — try a JPG or PNG'));
+};
+$('#profRm').onclick = () => { profPhoto = ''; profPreview(); };
+$('#profGoogle').onclick = () => { profPhoto = safePhoto(authUser?.photoURL); profPreview(); };
+profDlg.addEventListener('close', () => { const f = profThen; profThen = null; if (f) setTimeout(f, 50); });
+$('#profForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const u = authUser; if (!u) return;
+  const n = $('#profName').value.trim().replace(/\s+/g, ' ').slice(0, 40);
+  if (!n) return toast('Please type your name');
+  const photo = safePhoto(profPhoto);
+  const ids = new Set(myTeams.map(t => t.id));
+  if (curTeamId) ids.add(curTeamId);
+  if (profTeam) ids.add(profTeam);
+  const btn = $('#profSave'); btn.disabled = true;
+  try {
+    // Your own entry on every team you're on (Firestore rules: editSelf / owner update).
+    await Promise.all([...ids].filter(safeId).map(id => {
+      const t = myTeams.find(x => x.id === id), cur = t?.members?.[u.uid];
+      // Unchanged entries are skipped: the rules only accept an edit that changes something.
+      if (cur && cur.name === n && cur.photo === photo && (!isOwnerOf(t) || t.ownerName === n)) return null;
+      const upd = {['members.' + u.uid + '.name']: n, ['members.' + u.uid + '.photo']: photo};
+      if (t && isOwnerOf(t) && t.ownerName !== n) upd.ownerName = n;
+      return teamDoc(id).update(upd);
+    }));
+    if (u.displayName !== n) await u.updateProfile({displayName: n}).catch(() => {});
+    profDlg.close();
+    toast('Profile saved');
+  } catch (err) { fsError(err); }
+  finally { btn.disabled = false; }
+});
+
+// A profile picture that fails to load falls back to the initials underneath.
+document.addEventListener('error', e => { if (e.target?.classList?.contains('av-img')) e.target.remove(); }, true);
 /* --- confirm / input dialog --- */
 const askForm = $('#askForm');
 function askUser({title, html = '', input = '', ok = 'OK', danger = false, check = null}) {
@@ -1835,7 +2093,7 @@ function askUser({title, html = '', input = '', ok = 'OK', danger = false, check
 
 /* --- wiring --- */
 const ACT = {
-  account: openAcct, google: googleSignIn, signout: signOut, create: openCreate, people: openPeople,
+  account: openAcct, profile: () => openProfile(), google: googleSignIn, signout: signOut, create: openCreate, people: openPeople,
   restart: () => { lsSet(EMAIL_KEY, null); showGate('signin'); },
   joinPrompt: async () => {
     const v = await askUser({title: 'Join with a link', html: '<p>Paste the invite link your team owner sent you.</p>', input: 'Invite link', ok: 'Continue'});
@@ -1920,12 +2178,46 @@ function save() {
 save();
 
 /* ---------- derived ---------- */
-const membersOf = t => t.memberIds.map(id => S.members.find(m => m.id === id)).filter(Boolean);
+const membersOf = t => { const ms = M(); return t.memberIds.map(id => ms.find(m => m.id === id)).filter(Boolean); };
 // In a member's row, their own color wins; elsewhere a shared task takes its first assignee's color.
 const colorOf = (t, m) => (m || membersOf(t)[0])?.color || (t.category ? catColor(t.category) : TEAM_COLOR);
 const firstName = m => (m.name || 'Unnamed').split(' ')[0];
-const meMember = () => S.members.find(m => m.id === S.ui.me);
+const meId = () => authUser?.uid || '';
+const meMember = () => { const u = meId(); return u ? M().find(m => m.id === u) || null : null; };
 const isOverdue = t => t.status !== 'done' && t.end < TODAY;
+/* claimable tasks: unassigned work in a subsystem is "up for grabs"; people take it themselves */
+const subOf = t => t.category ? S.subsystems.find(x => x.name === t.category) || null : null;
+const subByName = n => S.subsystems.find(x => x.name === n) || null;
+const subMembers = x => { const ms = M(); return (x?.memberIds || []).map(id => ms.find(m => m.id === id)).filter(Boolean); };
+const isOpenTask = t => !t.milestone && !t.memberIds.length && !!subOf(t);
+const isClaimed = t => !!t.claimedBy && t.memberIds.includes(t.claimedBy);
+const claimer = t => isClaimed(t) ? M().find(m => m.id === t.claimedBy) || null : null;
+// Anyone in the subsystem can take its open tasks; a subsystem with no members is open to everyone.
+const canTake = (t, mid) => !!mid && isOpenTask(t) && (!subOf(t).memberIds.length || subOf(t).memberIds.includes(mid));
+const claimDay = t => { const d = new Date(t.claimedAt); return isNaN(d) ? '' : fmt(`${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`); };
+const mySubs = mid => S.subsystems.filter(x => x.memberIds.includes(mid));
+function takeTask(t) {
+  const me = meMember();
+  if (!me) return needMe();
+  if (!isOpenTask(t)) return toast('Someone already has this task');
+  if (!canTake(t, me.id)) return toast(`Only ${subOf(t).name} members can take this`);
+  t.memberIds = [me.id]; t.claimedBy = me.id; t.claimedAt = new Date().toISOString();
+  save(); render();
+  toast(`You took “${t.title}” · due ${fmt(t.end, {weekday: 'short', month: 'short', day: 'numeric'})}`);
+  return true;
+}
+function giveBack(t) {
+  if (!isClaimed(t) || t.claimedBy !== meId()) return;
+  t.memberIds = t.memberIds.filter(x => x !== t.claimedBy); t.claimedBy = ''; t.claimedAt = '';
+  save(); render();
+  toast(`Gave back “${t.title}”`);
+  return true;
+}
+// "Take it" needs to know who's using this device.
+function needMe() {
+  toast(authUser ? 'You’re not on this team’s chart yet — try again in a moment' : 'Sign in to take tasks');
+  return false;
+}
 // "Recent only": hide tasks that ended more than RECENT_DAYS ago and start the timeline near that cutoff.
 const RECENT_DAYS = 30;
 const recentCutoff = () => addDays(TODAY, -RECENT_DAYS);
@@ -1998,6 +2290,7 @@ function renderTop() {
     $('#favicon').href = $('#touchIcon').href = S.team.logo;
   }
 }
+const CAL_ICON = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2" y="3" width="12" height="11" rx="2.2"/><path d="M2 6.5h12M5.2 1.6v2.6M10.8 1.6v2.6M5 9.5h2M9 9.5h2M5 11.8h2"/></svg>';
 const SLIDES_ICON = `<svg viewBox="0 0 16 16"><path d="M3.5 1h6.3L13 4.2v9.6a1.2 1.2 0 0 1-1.2 1.2H3.5a1.2 1.2 0 0 1-1.2-1.2V2.2A1.2 1.2 0 0 1 3.5 1z" fill="#F4B400"/><path d="M9.8 1v2.4c0 .5.3.8.8.8H13z" fill="#F8D57E"/><rect x="4.6" y="7" width="6.2" height="4.4" rx=".5" fill="none" stroke="#fff" stroke-width="1.2"/></svg>`;
 const DEFAULT_LOGO = `<svg width="26" height="26" viewBox="0 0 26 26" fill="none">
   <line x1="13" y1="2.5" x2="13" y2="6.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="13" cy="2.4" r="1.6" fill="#fff"/>
@@ -2014,7 +2307,7 @@ function renderStats() {
   const over = ts.filter(isOverdue).length;
   const soon = ts.filter(t => t.status !== 'done' && t.end >= TODAY && diff(TODAY, t.end) <= 14).length;
   $('#stats').innerHTML =
-    stat('Members', S.members.length, '#007AFF') +
+    stat('Members', M().length, '#007AFF') +
     stat(S.ui.recentOnly ? 'Recent tasks' : 'Tasks', `${done}<small>/ ${ts.length} done</small>`, '#5856D6') +
     stat('Progress', `${avg}<small>%</small>`, '#34C759', `<div class="meter"><i style="width:${avg}%"></i></div>`) +
     stat('Overdue', over, over ? '#FF3B30' : '#8E8E93') +
@@ -2038,9 +2331,11 @@ function compCard() {
 }
 
 function renderChips() {
-  const hasTeam = S.tasks.some(t => isRecent(t) && !membersOf(t).length);
-  const list = [...(hasTeam ? [{id: '_team', name: 'Team-wide', color: TEAM_COLOR}] : []), ...S.members];
-  $('#chips').innerHTML = list.map(m => `<button class="chip${S.ui.hidden[m.id] ? ' off' : ''}" data-chip="${m.id}" style="--c:${m.color}" title="Show / hide (Alt-click to solo)"><i></i>${esc((m.name || 'Unnamed').split(' ')[0])}</button>`).join('');
+  const hasTeam = S.tasks.some(t => isRecent(t) && !membersOf(t).length && !isOpenTask(t));
+  const hasOpen = S.tasks.some(t => isRecent(t) && isOpenTask(t));
+  const list = [...(hasOpen ? [{id: '_open', name: 'Up for grabs', color: OPEN_COLOR}] : []), ...(hasTeam ? [{id: '_team', name: 'Team-wide', color: TEAM_COLOR}] : []), ...M()];
+  $('#chips').innerHTML = list.map(m => `<button class="chip${S.ui.hidden[m.id] ? ' off' : ''}" data-chip="${esc(m.id)}" style="--c:${m.color}" title="Show / hide (Alt-click to solo)">${m.id[0] === '_' ? '<i></i>' : avatarHTML(m, 'xs')}${esc(m.id === '_open' ? m.name : (m.name || 'Unnamed').split(' ')[0])}</button>`).join('');
+  const d = $('#delAllBtn'); if (d) d.hidden = !S.tasks.length;
 }
 
 function buildGroups() {
@@ -2050,9 +2345,9 @@ function buildGroups() {
     if (!isRecent(t)) return false;
     if (shotRange && (t.end < shotRange.start || t.start > shotRange.end)) return false;
     const ms = membersOf(t);
-    if (ms.length ? ms.every(m => S.ui.hidden[m.id]) : S.ui.hidden._team) return false;
+    if (ms.length ? ms.every(m => S.ui.hidden[m.id]) : S.ui.hidden[isOpenTask(t) ? '_open' : '_team']) return false;
     if (q) {
-      const hay = [t.title, t.category, t.notes, ...ms.map(m => m.name), STATUS[t.status]].join(' ').toLowerCase();
+      const hay = [t.title, t.category, t.notes, ...ms.map(m => m.name), STATUS[t.status], isOpenTask(t) ? 'up for grabs unassigned' : ''].join(' ').toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -2060,18 +2355,24 @@ function buildGroups() {
 
   const G = [];
   if (S.ui.group === 'member') {
-    const team = vis.filter(t => !membersOf(t).length);
+    const open = vis.filter(t => !membersOf(t).length && isOpenTask(t));
+    const team = vis.filter(t => !membersOf(t).length && !isOpenTask(t));
+    if (open.length) G.push({key: '_open', header: true, title: 'Up for grabs', sub: 'Unassigned · free to take', color: OPEN_COLOR, memberId: '', avatar: 'UP', tasks: open, open: true});
     if (team.length) G.push({key: '_team', header: true, title: 'Team-wide', sub: 'Milestones & shared work', color: TEAM_COLOR, memberId: '', avatar: '★', tasks: team});
-    for (const m of S.members) {
+    for (const m of M()) {
       if (S.ui.hidden[m.id]) continue;
       const ts = vis.filter(t => t.memberIds.includes(m.id));
       if (q && !ts.length) continue;
-      G.push({key: m.id, header: true, title: m.name || 'Unnamed', sub: m.role, color: m.color, memberId: m.id, avatar: initials(m.name), tasks: ts});
+      G.push({key: m.id, header: true, title: m.name || 'Unnamed', sub: m.role, color: m.color, memberId: m.id, avatar: initials(m.name), avHTML: avatarHTML(m), tasks: ts});
     }
   } else if (S.ui.group === 'category') {
     const order = c => { const i = S.subsystems.findIndex(x => x.name === c); return c === 'General' ? 1e9 : i < 0 ? 1e8 : i; };
     const cats = [...new Set(vis.map(t => t.category || 'General'))].sort((a, b) => order(a) - order(b) || a.localeCompare(b));
-    for (const c of cats) G.push({key: 'c:' + c, header: true, title: c, sub: '', color: catColor(c), cat: c === 'General' ? '' : c, avatar: c[0].toUpperCase(), square: true, tasks: vis.filter(t => (t.category || 'General') === c)});
+    for (const c of cats) {
+      const sx = subByName(c);
+      G.push({key: 'c:' + c, header: true, title: c, sub: sx ? namesList(subMembers(sx), 3) : '', color: catColor(c), cat: c === 'General' ? '' : c, avatar: c[0].toUpperCase(), square: true,
+        plan: !!sx, tasks: vis.filter(t => (t.category || 'General') === c)});
+    }
   } else {
     G.push({key: 'all', header: false, tasks: vis});
   }
@@ -2102,11 +2403,14 @@ function namesList(ms, max = 2) {
 }
 function taskRow(t, g) {
   const ms = membersOf(t), over = isOverdue(t);
-  const rowM = g?.memberId ? S.members.find(m => m.id === g.memberId) : null, c = colorOf(t, rowM);
+  const rowM = g?.memberId ? M().find(m => m.id === g.memberId) : null, c = colorOf(t, rowM);
   const due = t.milestone ? fmt(t.end, {weekday: 'short', month: 'short', day: 'numeric'}) : `Due ${fmt(t.end)}`;
-  const bits = [];
-  if (S.ui.group !== 'member') bits.push(esc(ms.length ? namesList(ms) : 'Team'));
-  else if (rowM && ms.length > 1) bits.push('with ' + esc(namesList(ms.filter(m => m !== rowM))));
+  const bits = [], cl = claimer(t);
+  if (S.ui.group !== 'member') bits.push(isOpenTask(t) ? '<span class="otag">Unassigned</span>' : cl && ms.length === 1 ? 'Claimed by ' + esc(firstName(cl)) : esc(ms.length ? namesList(ms) : 'Team'));
+  else {
+    if (cl) bits.push(cl === rowM ? 'Claimed' : 'Claimed by ' + esc(firstName(cl)));
+    if (rowM && ms.length > 1) bits.push('with ' + esc(namesList(ms.filter(m => m !== rowM))));
+  }
   if (S.ui.group !== 'category' && t.category) bits.push(esc(t.category));
   bits.push(over ? `<span class="red">${due} · ${plural(diff(t.end, TODAY), 'day')} late</span>` : due);
   return `<div class="row task" style="--c:${c}">
@@ -2130,9 +2434,10 @@ function groupRow(g) {
   return `<div class="row group${S.ui.collapsed[g.key] ? ' collapsed' : ''}" style="--c:${g.color}">
     <div class="label" data-toggle="${esc(g.key)}">
       <svg class="chev" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span class="avatar${g.square ? ' sq' : ''}">${esc(g.avatar)}</span>
+      ${g.avHTML || `<span class="avatar${g.square ? ' sq' : ''}">${esc(g.avatar)}</span>`}
       <div class="gtext"><div class="gname">${esc(g.title)}</div><div class="gsub">${sub}</div></div>
       ${g.tasks.some(t => !t.milestone) ? `<span class="ring" style="--p:${pct}" title="${pct}% complete"><em>${pct}%</em></span>` : ''}
+      ${g.plan ? `<button class="add plan" data-plan="${esc(g.title)}" title="Plan the week for ${esc(g.title)}" aria-label="Plan the week for ${esc(g.title)}">${CAL_ICON}</button>` : ''}
       <button class="add" data-add="1" data-member="${esc(g.memberId ?? '')}" data-cat="${esc(g.cat ?? '')}" title="Add task">+</button>
     </div>
     <div class="track" data-member="${esc(g.memberId ?? '')}" data-cat="${esc(g.cat ?? '')}">${sum}</div></div>`;
@@ -2193,8 +2498,8 @@ function renderChart() {
   const older = S.ui.recentOnly && !document.body.classList.contains('shot') ? olderCount() : 0;
   const olderNote = older ? `${plural(older, 'older task')} hidden · <button class="lnk" data-show-all>Show all</button>` : '';
   if (isEmpty) {
-    rows = `<div class="empty" style="width:${L + W}px;max-width:100vw;position:sticky;left:0"><h3>${S.members.length || search ? 'Nothing to show' : 'Build your team'}</h3>${
-      S.members.length || search ? 'Try clearing the search or showing hidden members.' : 'Add your team members, then start assigning tasks.<br><br><button class="btn primary" data-open-members>Add team members</button> <button class="btn" data-new-task>+ New Task</button>'}${olderNote ? `<br><br>${olderNote}` : ''}</div>`;
+    rows = `<div class="empty" style="width:${L + W}px;max-width:100vw;position:sticky;left:0"><h3>${M().length || search ? 'Nothing to show' : 'Build your team'}</h3>${
+      M().length || search ? 'Try clearing the search or showing hidden members.' : 'Invite your teammates, then start assigning tasks.<br><br><button class="btn primary" data-open-members>Team members</button> <button class="btn" data-new-task>+ New Task</button>'}${olderNote ? `<br><br>${olderNote}` : ''}</div>`;
   }
 
   canvas.className = 'mode-' + S.ui.group;
@@ -2212,7 +2517,7 @@ function renderChart() {
 }
 
 function renderLegend() {
-  const ms = S.members.map(m => `<span class="lg"><span class="mdot" style="--c:${m.color}"></span>${esc(m.name)}${m.role ? ` <span style="opacity:.7">· ${esc(m.role)}</span>` : ''}</span>`).join('');
+  const ms = M().map(m => `<span class="lg"><span class="mdot" style="--c:${m.color}"></span>${esc(m.name)}${m.role ? ` <span style="opacity:.7">· ${esc(m.role)}</span>` : ''}</span>`).join('');
   $('#legend').innerHTML = ms + (ms ? '<span class="sep"></span>' : '') +
     `<span class="lg"><span class="sw"></span>Task</span>
      <span class="lg"><span class="sw dn"></span>Done</span>
@@ -2236,6 +2541,7 @@ function taskCard(t, me) {
   if (!done) bits.push(STATUS[t.status]);
   if (t.priority === 'high' && !done) bits.push('<span class="hi">HIGH</span>');
   if (others.length) bits.push('with ' + esc(others.map(firstName).join(', ')));
+  if (claimer(t) === me) bits.push('You took this');
   return `<div class="tcard${done ? ' done' : ''}" data-open="${t.id}" style="--c:${t.category ? catColor(t.category) : me.color}">
     <button class="ckbtn${done ? ' on' : ''}" data-done="${t.id}" title="${done ? 'Mark as not done' : 'Mark as done'}">${CHECK}</button>
     <div style="min-width:0"><div class="tt">${t.milestone ? '◆ ' : ''}${esc(t.title)}</div><div class="tm">${bits.join(' · ')}</div>
@@ -2243,15 +2549,23 @@ function taskCard(t, me) {
       ${t.notes ? `<div class="tn">${esc(t.notes)}</div>` : ''}</div>
     <div class="due ${cls}">${due}</div></div>`;
 }
+function grabCard(t) {
+  const left = diff(TODAY, t.end), sx = subOf(t);
+  const due = left < 0 ? `${plural(-left, 'day')} late` : left === 0 ? 'Due today' : `Due in ${plural(left, 'day')}`;
+  const bits = [`${fmt(t.start)} – ${fmt(t.end)}`, esc(sx.name), `<span class="${left < 0 ? 'hi' : ''}">${due}</span>`];
+  if (t.priority === 'high') bits.push('<span class="hi">HIGH</span>');
+  return `<div class="tcard grab" data-open="${esc(t.id)}" style="--c:${catColor(t.category)}">
+    <div style="min-width:0"><div class="tt">${esc(t.title)}</div><div class="tm">${bits.join(' · ')}</div>
+      ${t.notes ? `<div class="tn">${esc(t.notes)}</div>` : ''}</div>
+    <button class="btn primary take" data-take="${esc(t.id)}">Take it</button></div>`;
+}
 function renderMine() {
   const el = $('#mine');
   if (S.ui.view !== 'mine') { el.innerHTML = ''; return; }
   const me = meMember();
   if (!me) {
-    el.innerHTML = `<div class="mine-wrap"><div class="pick-head"><h2>Who are you?</h2><p>Pick your name to see the tasks assigned to you. This is saved on this device — you can change it anytime.</p></div>
-      ${S.members.length ? `<div class="melist">${S.members.map(m => `<button class="mepick" data-me="${m.id}" style="--c:${m.color}"><span class="avatar">${esc(initials(m.name))}</span><span><b>${esc(m.name || 'Unnamed')}</b><small>${esc(m.role)}</small></span></button>`).join('')}</div>`
-        : '<div class="mempty">No team members yet. Add them with the <b>Team</b> button first.</div>'}
-      <div style="text-align:center"><button class="lnk" data-view="team">Just browsing — show the whole team</button></div></div>`;
+    el.innerHTML = `<div class="mine-wrap"><div class="pick-head"><h2>My Tasks</h2><p>${authUser ? (curTeam() ? 'Loading your place on the team chart…' : 'Join or create a team to see your tasks here.') : 'Sign in to see the tasks assigned to you.'}</p></div>
+      <div style="text-align:center"><button class="lnk" data-view="team">Show the whole team</button></div></div>`;
     return;
   }
   const mine = S.tasks.filter(t => isRecent(t) && t.memberIds.includes(me.id)).sort((a, b) => a.end.localeCompare(b.end) || a.start.localeCompare(b.start));
@@ -2259,42 +2573,121 @@ function renderMine() {
   const late = open.filter(isOverdue), now = open.filter(t => !isOverdue(t) && t.start <= TODAY), next = open.filter(t => t.start > TODAY);
   const avg = avgProgress(mine.filter(t => !t.milestone));
   const soon = open.filter(t => t.end >= TODAY && diff(TODAY, t.end) <= 14).length;
+  const subs = mySubs(me.id), subNames = new Set(subs.map(x => x.name));
+  const grabs = S.tasks.filter(t => isOpenTask(t) && t.status !== 'done' && isRecent(t) && subNames.has(t.category))
+    .sort((a, b) => a.end.localeCompare(b.end) || (a.priority === 'high' ? -1 : 0) - (b.priority === 'high' ? -1 : 0) || a.title.localeCompare(b.title));
   const sec = (title, list, extra = '') => list.length ? `<div class="msec"><h3${extra}>${title}<span class="n">${list.length}</span></h3><div class="tlist">${list.map(t => taskCard(t, me)).join('')}</div></div>` : '';
   const showDone = S.ui.collapsed['mine:done'] === false;
+  const gsub = [me.role && esc(me.role), plural(open.length, 'open task'), subs.length && esc(subs.map(x => x.name).join(', '))].filter(Boolean).join(' · ');
+  const grabSec = subs.length ? `<div class="msec"><h3>Up for grabs<span class="n">${grabs.length}</span><button data-plan-mine>Plan the week</button></h3>
+      ${grabs.length ? `<div class="tlist">${grabs.map(grabCard).join('')}</div>` : `<div class="mempty">No open tasks in ${esc(subs.map(x => x.name).join(', '))} right now.</div>`}</div>`
+    : `<div class="mempty">You’re not in a subsystem yet, so there’s nothing up for grabs. Ask your lead to add you under <b>Subsystems</b>.</div>`;
   el.innerHTML = `<div class="mine-wrap">
-    <div class="me-card" style="--c:${me.color}"><span class="avatar">${esc(initials(me.name))}</span>
-      <div class="gtext"><h2>Hi, ${esc(firstName(me))} 👋</h2><div class="gsub">${me.role ? esc(me.role) + ' · ' : ''}${plural(open.length, 'open task')}</div></div>
-      <button class="btn ghost" data-change-me>Not you? Change</button><button class="btn primary" data-new-mine>+ New Task</button></div>
+    <div class="me-card" style="--c:${me.color}">${avatarHTML(me)}
+      <div class="gtext"><h2>Hi, ${esc(firstName(me))}</h2><div class="gsub">${gsub}</div></div>
+      <button class="btn ghost" data-act-profile>Edit profile</button><button class="btn primary" data-new-mine>+ New Task</button></div>
+    ${grabSec}
     <div class="mstats">${stat('My tasks', `${done.length}<small>/ ${mine.length} done</small>`, me.color)}${stat('Progress', `${avg}<small>%</small>`, '#34C759', `<div class="meter"><i style="width:${avg}%"></i></div>`)}${stat('Overdue', late.length, late.length ? '#FF3B30' : '#8E8E93')}${stat('Due ≤ 14 days', soon, '#FF9500')}${compCard()}</div>
-    ${mine.length ? '' : '<div class="mempty">Nothing assigned to you yet. 🎉<br>Tasks you’re added to will show up here.</div>'}
+    ${mine.length ? '' : `<div class="mempty">Nothing assigned to you yet.<br>${grabs.length ? 'Take a task from Up for grabs above, or get added to one.' : 'Tasks you’re added to will show up here.'}</div>`}
     ${sec('Overdue', late, ' class="red"')}${sec('Working on now', now)}${sec('Coming up', next)}
     ${done.length ? `<div class="msec"><h3>Done<span class="n">${done.length}</span><button data-toggle-done>${showDone ? 'Hide' : 'Show'}</button></h3>${showDone ? `<div class="tlist">${done.map(t => taskCard(t, me)).join('')}</div>` : ''}</div>` : ''}
   </div>`;
 }
 $('#mine').addEventListener('click', e => {
   const q = s => e.target.closest(s);
-  if (q('[data-me]')) { S.ui.me = q('[data-me]').dataset.me; save(); render(); return; }
   if (q('[data-view]')) return setView(q('[data-view]').dataset.view);
-  if (q('[data-change-me]')) { S.ui.me = ''; save(); render(); return; }
+  if (q('[data-act-profile]')) return openProfile();
   if (q('[data-new-mine]')) return newTask();
+  if (q('[data-plan-mine]')) return openPlan();
   if (q('#compCard')) return openComp();
+  const tk = q('[data-take]');
+  if (tk) { const t = S.tasks.find(x => x.id === tk.dataset.take); if (t) takeTask(t); return; }
   if (q('[data-toggle-done]')) { S.ui.collapsed['mine:done'] = S.ui.collapsed['mine:done'] === false; save(); renderMine(); return; }
   const ck = q('[data-done]');
   if (ck) {
     const t = S.tasks.find(x => x.id === ck.dataset.done); if (!t) return;
     if (t.status === 'done') { t.status = t.progress > 0 && t.progress < 100 ? 'progress' : 'todo'; if (t.progress === 100) t.progress = 90; }
     else { t.status = 'done'; t.progress = 100; }
-    save(); render(); toast(t.status === 'done' ? `Done: ${t.title} 🎉` : `Reopened “${t.title}”`);
+    save(); render(); toast(t.status === 'done' ? `Done: ${t.title}` : `Reopened “${t.title}”`);
     return;
   }
   const op = q('[data-open]');
   if (op) openTask(op.dataset.open);
 });
-// First visit on a device: ask who's using it (once the team list is available).
-function maybeAskMe() {
-  if (S.ui.meAsked || meMember() || !S.members.length) return;
-  S.ui.meAsked = true; S.ui.view = 'mine'; save(); render();
+
+/* ---------- chart members = the team's accounts ---------- */
+// S.members (in the shared planner) keeps each account's chart settings, keyed by uid: {id: uid, uid,
+// name (copy of the profile name), role, color}. The team doc's members map is the source of truth
+// for who's on the team; anyone else left in the planner is a "legacy" name-only member.
+const teamMap = () => { const m = curTeam()?.members; return m && typeof m === 'object' ? m : null; };
+function M() {
+  const map = teamMap();
+  return map ? S.members.filter(m => Object.prototype.hasOwnProperty.call(map, m.id)) : S.members.filter(m => m.uid && m.uid === m.id);
 }
+const legacyMembers = () => { const map = teamMap(); return map ? S.members.filter(m => !Object.prototype.hasOwnProperty.call(map, m.id)) : []; };
+// Remove a member from the chart; their tasks become unassigned.
+function dropMembers(ids) {
+  const gone = new Set(ids); if (!gone.size) return;
+  S.members = S.members.filter(m => !gone.has(m.id));
+  for (const t of S.tasks) {
+    t.memberIds = t.memberIds.filter(x => !gone.has(x));
+    if (gone.has(t.claimedBy)) { t.claimedBy = ''; t.claimedAt = ''; }
+  }
+  for (const x of S.subsystems) x.memberIds = x.memberIds.filter(y => !gone.has(y));
+}
+function renameMemberId(from, to) {
+  const sw = id => id === from ? to : id;
+  for (const t of S.tasks) { t.memberIds = [...new Set(t.memberIds.map(sw))]; if (t.claimedBy === from) t.claimedBy = to; }
+  for (const x of S.subsystems) x.memberIds = [...new Set(x.memberIds.map(sw))];
+}
+let teamsFromServer = false;
+function reconcileMembers() {
+  const map = teamMap(); if (!map || !syncReady) return false;
+  const before = sharedJSON(S);
+  for (const u of Object.keys(map)) {
+    if (!safeId(u)) continue;
+    let m = S.members.find(x => x.id === u);
+    if (!m) {
+      // A name that was linked to this account earlier keeps its tasks and color.
+      m = S.members.find(x => x.uid === u && !Object.prototype.hasOwnProperty.call(map, x.id));
+      if (m) { renameMemberId(m.id, u); m.id = u; }
+      else {
+        const used = new Set(S.members.map(x => x.color));
+        S.members.push(m = {id: u, uid: u, name: '', role: '', color: PALETTE.find(c => !used.has(c)) || PALETTE[S.members.length % PALETTE.length]});
+      }
+    }
+    m.uid = u;
+    m.name = String(map[u]?.name || '').trim().slice(0, 80) || 'Teammate';
+  }
+  // Accounts that left or were removed disappear from the chart (only trust the server's list).
+  if (teamsFromServer) dropMembers(S.members.filter(m => m.uid && m.uid === m.id && !Object.prototype.hasOwnProperty.call(map, m.id)).map(m => m.id));
+  if (sharedJSON(S) === before) return false;
+  save();
+  return true;
+}
+// One-time question for the owner about members from before accounts.
+async function maybeCleanLegacy(force = false) {
+  const t = curTeam(), old = legacyMembers();
+  if (!isOwnerOf(t) || !old.length || !syncReady) return;
+  const k = 'lc-legacy-asked-' + t.id;
+  if (!force && (lsGet(k) || document.querySelector('dialog[open]'))) return;
+  lsSet(k, '1');
+  const ok = await askUser({title: 'Remove old members?', ok: 'Remove', danger: true,
+    html: `<p>Remove ${plural(old.length, 'old name-only member')}? Their tasks become unassigned.</p><p class="muted" style="font-size:13px">${esc(old.map(m => m.name || 'Unnamed').join(', '))}</p><p>Everyone on the chart now has their own account.</p>`});
+  if (!ok) return;
+  dropMembers(legacyMembers().map(m => m.id));
+  save(); render(); if (memDlg.open) renderMembers();
+  toast(`Removed ${plural(old.length, 'old member')}`);
+}
+function afterTeamData() {
+  if (authUser) S.ui.me = authUser.uid;
+  reconcileMembers();
+  render();
+  if (memDlg.open && !memDlg.querySelector('input:focus')) renderMembers();
+  setTimeout(() => maybeCleanLegacy(), 400);
+}
+// Kept for the startup call; the "who are you" picker is gone (you are your account).
+function maybeAskMe() { if (authUser) S.ui.me = authUser.uid; }
 
 /* ---------- theme ---------- */
 const mq = matchMedia('(prefers-color-scheme: dark)');
@@ -2342,7 +2735,7 @@ $('#monthJump').onchange = e => {
   scrollToDate(v, 0);
   $('#monthJump').selectedIndex = 0;
 };
-const newTask = () => openTask(null, S.ui.view === 'mine' && meMember() ? {memberIds: [S.ui.me]} : {});
+const newTask = () => openTask(null, S.ui.view === 'mine' && meMember() ? {memberIds: [meId()]} : {});
 $('#newTaskBtn').onclick = newTask;
 function setView(v) {
   S.ui.view = v; save(); render();
@@ -2357,7 +2750,7 @@ $('#recentOnly').onchange = e => setRecent(e.target.checked);
 $('#chips').addEventListener('click', e => {
   const id = e.target.closest('[data-chip]')?.dataset.chip; if (!id) return;
   if (e.altKey) {
-    const ids = ['_team', ...S.members.map(m => m.id)];
+    const ids = ['_open', '_team', ...M().map(m => m.id)];
     const solo = ids.every(x => x === id ? !S.ui.hidden[x] : S.ui.hidden[x]);
     S.ui.hidden = {}; if (!solo) for (const x of ids) if (x !== id) S.ui.hidden[x] = true;
   } else S.ui.hidden[id] = !S.ui.hidden[id];
@@ -2375,6 +2768,8 @@ addEventListener('orientationchange', () => { clearTimeout(rz); rz = setTimeout(
 canvas.addEventListener('click', e => {
   if (e.target.closest('[data-open-members]')) return openMembers();
   if (e.target.closest('[data-new-task]')) return openTask();
+  const pl = e.target.closest('[data-plan]');
+  if (pl) { e.stopPropagation(); return openPlan(pl.dataset.plan); }
   const add = e.target.closest('[data-add]');
   if (add) { e.stopPropagation(); return openTask(null, {memberId: add.dataset.member, category: add.dataset.cat}); }
   const tg = e.target.closest('[data-toggle]');
@@ -2483,7 +2878,8 @@ function showTip(t, e) {
   const when = t.status === 'done' ? 'Complete ✓' : left < 0 ? `<span style="color:var(--red)">${plural(-left, 'day')} overdue</span>` : left === 0 ? 'Due today' : `${plural(left, 'day')} left`;
   tip.style.setProperty('--c', colorOf(t));
   tip.innerHTML = `<h4>${t.milestone ? '◆ ' : ''}${esc(t.title)}</h4>
-    <div class="who"><i></i>${ms.length ? esc(ms.map(m => m.name).join(', ')) : 'Team-wide'}${ms.length === 1 && ms[0].role ? ` · ${esc(ms[0].role)}` : ''}</div>
+    <div class="who"><i></i>${ms.length ? esc(ms.map(m => m.name).join(', ')) : isOpenTask(t) ? 'Up for grabs' : 'Team-wide'}${ms.length === 1 && ms[0].role ? ` · ${esc(ms[0].role)}` : ''}</div>
+    ${claimTipHTML(t)}
     <dl>${t.milestone ? `<dt>Date</dt><dd>${fmt(t.end, {weekday: 'short', month: 'short', day: 'numeric', year: 'numeric'})}</dd>`
       : `<dt>Start</dt><dd>${fmt(t.start, {weekday: 'short', month: 'short', day: 'numeric'})}</dd><dt>Deadline</dt><dd>${fmt(t.end, {weekday: 'short', month: 'short', day: 'numeric'})}</dd><dt>Duration</dt><dd>${plural(len, 'day')}</dd>`}
       <dt>Status</dt><dd>${STATUS[t.status]}</dd><dt>Timing</dt><dd>${when}</dd>
@@ -2496,6 +2892,13 @@ function showTip(t, e) {
   if (y + r.height > innerHeight - 10) y = e.clientY - r.height - 16;
   tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, y) + 'px';
   tip.classList.add('show');
+}
+function claimTipHTML(t) {
+  const cl = claimer(t);
+  if (cl) return `<div class="tclaim">Claimed by ${esc(cl.name || 'Unnamed')}${t.claimedAt ? ` · ${claimDay(t)}` : ''}${cl.id === meId() ? ' · click to give it back' : ''}</div>`;
+  if (!isOpenTask(t)) return '';
+  const me = meMember();
+  return `<div class="tclaim open">Up for grabs${me && canTake(t, me.id) ? ' · click to take it' : !me ? ' · click to take it' : ` · for ${esc(subOf(t).name)} members`}</div>`;
 }
 const hideTip = () => tip.classList.remove('show');
 // Touch screens fire fake mousemoves after a tap — no hover tooltips for fingers.
@@ -2520,7 +2923,7 @@ const taskDlg = $('#taskDlg');
 let editing = null;
 const segVal = id => document.querySelector(`#${id} button.on`)?.dataset.v;
 const setSeg = (id, v) => document.querySelectorAll(`#${id} button`).forEach(b => b.classList.toggle('on', b.dataset.v === v));
-for (const id of ['fStatus', 'fPriority', 'sTheme']) {
+for (const id of ['fStatus', 'fPriority', 'sTheme', 'pPri']) {
   $('#' + id).addEventListener('click', e => {
     const v = e.target.closest('button')?.dataset.v; if (!v) return;
     setSeg(id, v);
@@ -2558,9 +2961,10 @@ function openTask(id, preset = {}) {
     progress: 0, status: 'todo', priority: 'med', milestone: false, notes: ''};
   $('#taskDlgTitle').textContent = t ? 'Edit Task' : 'New Task';
   $('#fTitle').value = base.title;
-  $('#fMembers').innerHTML = S.members.map(m => `<button type="button" class="pick${base.memberIds.includes(m.id) ? ' on' : ''}" data-pick="${m.id}" style="--c:${m.color}" title="${esc(m.role)}"><i></i>${esc(m.name || 'Unnamed')}</button>`).join('')
-    || '<span class="muted" style="font-size:12.5px;font-weight:500">No team members yet — add them with the Team button.</span>';
+  $('#fMembers').innerHTML = M().map(m => `<button type="button" class="pick${base.memberIds.includes(m.id) ? ' on' : ''}" data-pick="${esc(m.id)}" style="--c:${m.color}" title="${esc(m.role)}">${avatarHTML(m, 'xs')}${esc(m.name || 'Unnamed')}</button>`).join('')
+    || '<span class="muted" style="font-size:12.5px;font-weight:500">No teammates yet — invite people from the Team button.</span>';
   updateWho();
+  renderClaim();
   fillCatSelect(base.category);
   $('#fStart').value = base.start; $('#fEnd').value = base.end;
   for (const f of ['fStart', 'fEnd']) { $('#' + f).min = S.range.start; $('#' + f).max = S.range.end; }
@@ -2575,11 +2979,37 @@ function openTask(id, preset = {}) {
 }
 function updateWho() {
   const n = document.querySelectorAll('#fMembers .pick.on').length;
-  $('#fWhoHint').textContent = !S.members.length ? '' : n === 0 ? 'Nobody picked = Team-wide' : n === 1 ? '1 person' : `${n} people`;
+  $('#fWhoHint').textContent = !M().length ? '' : n === 0 ? 'Nobody picked = Team-wide' : n === 1 ? '1 person' : `${n} people`;
 }
 $('#fMembers').addEventListener('click', e => {
   const b = e.target.closest('[data-pick]'); if (!b) return;
   b.classList.toggle('on'); updateWho();
+});
+// Claim state of the task being edited (based on the saved task, acted on immediately).
+function renderClaim() {
+  const box = $('#fClaim'), t = editing && S.tasks.find(x => x.id === editing);
+  const cl = t && claimer(t), open = t && isOpenTask(t);
+  box.hidden = !(cl || open);
+  if (box.hidden) { box.innerHTML = ''; return; }
+  const me = meMember();
+  if (cl) {
+    box.innerHTML = `<span class="claim-t"><b>Claimed by ${esc(cl.name || 'Unnamed')}</b><small>${t.claimedAt ? `Took it ${claimDay(t)} · ` : ''}gets an email reminder if the deadline is missed</small></span>
+      ${cl.id === meId() ? '<button type="button" class="btn" data-giveback>Give it back</button>' : ''}`;
+    return;
+  }
+  const sx = subOf(t), who = subMembers(sx);
+  const ok = !me || canTake(t, me.id);
+  box.innerHTML = `<span class="claim-t"><b>Up for grabs</b><small>${who.length ? `For ${esc(sx.name)}: ${esc(namesList(who, 4))}` : `Anyone can take this ${esc(sx.name)} task`}</small></span>
+    ${ok ? '<button type="button" class="btn primary" data-take>Take it</button>' : ''}`;
+}
+$('#fClaim').addEventListener('click', e => {
+  const t = editing && S.tasks.find(x => x.id === editing); if (!t) return;
+  let done = false;
+  if (e.target.closest('[data-take]')) done = takeTask(t);
+  else if (e.target.closest('[data-giveback]')) done = giveBack(t);
+  if (!done || !taskDlg.open) return;
+  for (const b of document.querySelectorAll('#fMembers .pick')) b.classList.toggle('on', t.memberIds.includes(b.dataset.pick));
+  updateWho(); renderClaim();
 });
 $('#taskForm').addEventListener('submit', e => {
   e.preventDefault();
@@ -2593,8 +3023,13 @@ $('#taskForm').addEventListener('submit', e => {
   const memberIds = [...document.querySelectorAll('#fMembers .pick.on')].map(b => b.dataset.pick);
   const data = {title: $('#fTitle').value.trim() || 'Untitled', memberIds, category: $('#fCat').value,
     start, end, progress, status, priority: segVal('fPriority') || 'med', milestone: ms, notes: $('#fNotes').value.trim()};
-  if (editing) Object.assign(S.tasks.find(x => x.id === editing), data);
-  else S.tasks.push({id: uid(), ...data});
+  if (editing) {
+    const t = S.tasks.find(x => x.id === editing);
+    if (!t) { taskDlg.close(); return toast('That task was deleted by a teammate'); }
+    Object.assign(t, data);
+    // Someone took the claimer off the task: it's no longer self-assigned.
+    if (t.claimedBy && !t.memberIds.includes(t.claimedBy)) { t.claimedBy = ''; t.claimedAt = ''; }
+  } else S.tasks.push({id: uid(), ...data, claimedBy: '', claimedAt: ''});
   save(); render(); taskDlg.close();
   toast(editing ? 'Task updated' : `Added “${data.title}”`);
 });
@@ -2605,7 +3040,7 @@ $('#fDelete').onclick = () => {
 };
 $('#fDup').onclick = () => {
   const t = S.tasks.find(x => x.id === editing); if (!t) return;
-  const c = {...t, id: uid(), memberIds: [...t.memberIds], title: t.title + ' (copy)', progress: 0, status: 'todo'};
+  const c = {...t, id: uid(), memberIds: [...t.memberIds], claimedBy: '', claimedAt: '', title: t.title + ' (copy)', progress: 0, status: 'todo'};
   S.tasks.push(c); save(); render(); taskDlg.close(); openTask(c.id);
 };
 
@@ -2620,16 +3055,19 @@ $('#fCatManage').onclick = () => openSubs();
 /* ---------- subsystems dialog ---------- */
 const subDlg = $('#subDlg');
 function renderSubs() {
-  $('#subList').innerHTML = S.subsystems.map((x, i) => `
+  $('#subList').innerHTML = S.subsystems.map((x, i, _a, n = S.tasks.filter(t => t.category === x.name).length) => `
     <div class="mrow" data-sid="${x.id}" style="--c:${x.color}">
       <span class="avatar sq">${esc(x.name[0].toUpperCase())}</span>
       <div class="mfields">
         <input data-f="name" value="${esc(x.name)}" placeholder="Subsystem name" autocomplete="off" style="grid-column:1/-1">
         <div class="palette">${PALETTE.map(c => `<button type="button" class="pc${c === x.color ? ' on' : ''}" data-color="${c}" style="--s:${c}" title="${c}"></button>`).join('')}</div>
+        <div class="sfield"><span class="flabel">Members<span class="muted">${x.memberIds.length ? 'Only they can take its open tasks' : 'Nobody yet · anyone can take its open tasks'}</span></span>
+          <div class="picks">${M().map(m => `<button type="button" class="pick${x.memberIds.includes(m.id) ? ' on' : ''}" data-smem="${esc(m.id)}" style="--c:${m.color}">${avatarHTML(m, 'xs')}${esc(m.name || 'Unnamed')}</button>`).join('') || '<span class="muted" style="font-size:12.5px">Add team members first (Team button).</span>'}</div></div>
+        <div class="btn-row sbtns"><button type="button" class="btn sm" data-plan>${CAL_ICON}Plan the week</button>${n ? `<button type="button" class="btn sm destroy" data-delall>Delete all tasks in ${esc(x.name)} (${n})</button>` : ''}</div>
       </div>
       <div class="mbtns">
         <div style="display:flex;gap:4px"><button class="tiny" data-move="-1" ${i === 0 ? 'disabled' : ''} title="Move up">↑</button><button class="tiny" data-move="1" ${i === S.subsystems.length - 1 ? 'disabled' : ''} title="Move down">↓</button><button class="tiny del" data-del title="Delete subsystem">✕</button></div>
-        <span class="mcount">${plural(S.tasks.filter(t => t.category === x.name).length, 'task')}</span>
+        <span class="mcount">${plural(n, 'task')}</span>
       </div>
     </div>`).join('') || '<p class="muted" style="margin:0">No subsystems yet. Add one above.</p>';
 }
@@ -2647,10 +3085,21 @@ $('#subList').addEventListener('change', e => {
 $('#subList').addEventListener('click', e => {
   const row = e.target.closest('.mrow'); if (!row) return;
   const i = S.subsystems.findIndex(y => y.id === row.dataset.sid), x = S.subsystems[i];
-  const c = e.target.closest('[data-color]'), mv = e.target.closest('[data-move]');
+  const c = e.target.closest('[data-color]'), mv = e.target.closest('[data-move]'), sm = e.target.closest('[data-smem]');
   if (c) x.color = c.dataset.color;
   else if (mv) { const j = i + +mv.dataset.move; [S.subsystems[i], S.subsystems[j]] = [S.subsystems[j], S.subsystems[i]]; }
-  else if (e.target.closest('[data-del]')) {
+  else if (sm) {
+    const id = sm.dataset.smem;
+    x.memberIds = x.memberIds.includes(id) ? x.memberIds.filter(y => y !== id) : [...x.memberIds, id];
+  } else if (e.target.closest('[data-plan]')) return openPlan(x.name);
+  else if (e.target.closest('[data-delall]')) {
+    const ts = S.tasks.filter(t => t.category === x.name), n = ts.length; if (!n) return;
+    const taken = ts.filter(isClaimed).length;
+    if (!confirm(`Delete all ${plural(n, 'task')} in ${x.name}?${taken ? `\n\n${plural(taken, 'task')} someone took will be deleted too.` : ''}\n\nThe subsystem and its members are kept. This deletes the tasks for everyone on the team and cannot be undone.`)) return;
+    S.tasks = S.tasks.filter(t => t.category !== x.name);
+    save(); renderSubs(); render(); toast(`Deleted ${plural(n, 'task')} in ${x.name}`);
+    return;
+  } else if (e.target.closest('[data-del]')) {
     const n = S.tasks.filter(t => t.category === x.name).length;
     if (!confirm(`Delete the “${x.name}” subsystem?${n ? `\n\n${plural(n, 'task')} will be set to no subsystem (the tasks are kept).` : ''}`)) return;
     S.tasks.forEach(t => { if (t.category === x.name) t.category = ''; });
@@ -2663,10 +3112,107 @@ $('#subAdd').addEventListener('submit', e => {
   const name = $('#newSub').value.trim(); if (!name) return;
   if (S.subsystems.some(y => y.name.toLowerCase() === name.toLowerCase())) return toast(`“${name}” already exists`);
   const used = new Set(S.subsystems.map(y => y.color));
-  S.subsystems.push({id: uid(), name, color: PALETTE.find(c => !used.has(c)) || defaultCatColor(name)});
+  S.subsystems.push({id: uid(), name, color: PALETTE.find(c => !used.has(c)) || defaultCatColor(name), memberIds: []});
   $('#newSub').value = '';
   save(); renderSubs(); render(); $('#newSub').focus();
 });
+
+/* ---------- plan the week: a batch of unassigned tasks for one subsystem ---------- */
+const planDlg = $('#planDlg');
+const mondayOf = d => addDays(d, -((new Date(parse(d)).getUTCDay() + 6) % 7));
+// Mon–Fri of this week; on a weekend, plan the coming week.
+function defaultWeek() {
+  const wd = new Date(parse(TODAY)).getUTCDay(), m = mondayOf(wd === 0 || wd === 6 ? addDays(TODAY, 2) : TODAY);
+  return {start: m, end: addDays(m, 4)};
+}
+const planSub = () => subByName($('#pSub').value);
+const planWeekTasks = (sx, start, end) => sx ? S.tasks.filter(t => t.category === sx.name && t.start >= start && t.end <= end) : [];
+function planLines() {
+  return $('#pLines').value.split(/\r?\n/)
+    .map(l => l.replace(/^\s*(?:[-*•]|\d+[.)]|\[\s?\])\s+/, '').trim().slice(0, 200))
+    .filter(Boolean).slice(0, 100);
+}
+function openPlan(name) {
+  if (!S.subsystems.length) { toast('Add a subsystem first'); return openSubs(); }
+  const pick = subByName(name) || subByName(S.ui.planSub) || mySubs(meId())[0] || S.subsystems[0];
+  $('#pSub').innerHTML = S.subsystems.map(x => `<option value="${esc(x.name)}">${esc(x.name)}</option>`).join('');
+  $('#pSub').value = pick.name;
+  const w = defaultWeek();
+  $('#pStart').value = w.start; $('#pEnd').value = w.end;
+  $('#pLines').value = '';
+  setSeg('pPri', 'med');
+  planUpdate();
+  if (!planDlg.open) planDlg.showModal();
+  if (matchMedia('(hover:hover)').matches) $('#pLines').focus();
+}
+function planUpdate() {
+  const sx = planSub(), start = $('#pStart').value, end = $('#pEnd').value, n = planLines().length;
+  const who = subMembers(sx);
+  $('#pWho').textContent = !sx ? '' : who.length ? `${namesList(who, 4)} can take these` : 'No members yet, so anyone can take these. Use Edit members to add people.';
+  const ok = isDate(start) && isDate(end) && end >= start;
+  const wd = {weekday: 'short', month: 'short', day: 'numeric'};
+  $('#pWeek').textContent = ok ? `${fmt(start, wd)} – ${fmt(end, wd)}` : 'Pick dates';
+  const k = ok ? diff(mondayOf(TODAY), mondayOf(start)) / 7 : NaN;
+  $('#pRel').textContent = k === 0 ? 'This week' : k === 1 ? 'Next week' : k === -1 ? 'Last week' : '';
+  const outside = ok && (start < S.range.start || end > S.range.end);
+  $('#pInfo').innerHTML = !ok ? '<span style="color:var(--red)">The deadline must be on or after the start date.</span>'
+    : outside ? `<span style="color:var(--red)">These dates are outside the season (${esc(fmtY(S.range.start))} – ${esc(fmtY(S.range.end))}). Change them in Settings.</span>`
+    : n ? `<b>${plural(n, 'task')}</b> for ${esc(sx?.name || '')} · up for grabs until <b>${esc(fmt(end, {weekday: 'long', month: 'short', day: 'numeric'}))}</b>` : 'Type one task per line.';
+  const ex = ok ? planWeekTasks(sx, start, end) : [];
+  $('#pClearWrap').hidden = !ex.length;
+  if (ex.length) {
+    const taken = ex.filter(t => t.memberIds.length).length;
+    $('#pExisting').textContent = `${plural(ex.length, 'task')} in ${sx.name} for these dates · ${taken} taken · ${ex.length - taken} up for grabs`;
+    $('#pClear').textContent = `Clear this week’s tasks for ${sx.name} (${ex.length})`;
+  }
+  $('#pGo').textContent = n ? `Add ${plural(n, 'task')}` : 'Add tasks';
+  $('#pGo').disabled = !n || !ok || outside;
+}
+function shiftWeek(d) {
+  const s = $('#pStart').value, e = $('#pEnd').value;
+  if (isDate(s) && isDate(e) && e >= s) { $('#pStart').value = addDays(s, d); $('#pEnd').value = addDays(e, d); }
+  else { const w = defaultWeek(); $('#pStart').value = w.start; $('#pEnd').value = w.end; }
+  planUpdate();
+}
+$('#pPrev').onclick = () => shiftWeek(-7);
+$('#pNext').onclick = () => shiftWeek(7);
+$('#pThis').onclick = () => { const m = mondayOf(TODAY); $('#pStart').value = m; $('#pEnd').value = addDays(m, 4); planUpdate(); };
+['pStart', 'pEnd', 'pLines'].forEach(id => $('#' + id).addEventListener('input', planUpdate));
+$('#pSub').onchange = planUpdate;
+$('#pSubManage').onclick = () => openSubs();
+subDlg.addEventListener('close', () => {
+  if (!planDlg.open) return;
+  const cur = $('#pSub').value;
+  $('#pSub').innerHTML = S.subsystems.map(x => `<option value="${esc(x.name)}">${esc(x.name)}</option>`).join('');
+  if (subByName(cur)) $('#pSub').value = cur;
+  planUpdate();
+});
+$('#planForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const sx = planSub(), start = $('#pStart').value, end = $('#pEnd').value, lines = planLines();
+  if (!sx) return toast('Pick a subsystem');
+  if (!isDate(start) || !isDate(end) || end < start) return toast('Please choose valid dates');
+  if (start < S.range.start || end > S.range.end) return toast('Those dates are outside the season — change it in Settings');
+  if (!lines.length) return toast('Type at least one task');
+  const priority = segVal('pPri') || 'med';
+  for (const title of lines) S.tasks.push({id: uid(), title, memberIds: [], claimedBy: '', claimedAt: '', category: sx.name,
+    start, end, progress: 0, status: 'todo', priority, milestone: false, notes: ''});
+  S.ui.planSub = sx.name;
+  save(); render(); if (subDlg.open) renderSubs();
+  planDlg.close();
+  toast(`Added ${plural(lines.length, 'task')} for ${sx.name}`);
+});
+$('#pClear').onclick = () => {
+  const sx = planSub(), start = $('#pStart').value, end = $('#pEnd').value;
+  const ex = planWeekTasks(sx, start, end); if (!ex.length) return planUpdate();
+  const taken = ex.filter(isClaimed).length;
+  if (!confirm(`Delete ${plural(ex.length, 'task')} in ${sx.name} from ${fmt(start)} to ${fmt(end)}?${taken ? `\n\n${plural(taken, 'task')} someone took will be deleted too.` : ''}\n\nThis deletes them for everyone on the team and cannot be undone.`)) return;
+  const ids = new Set(ex.map(t => t.id));
+  S.tasks = S.tasks.filter(t => !ids.has(t.id));
+  save(); render(); if (subDlg.open) renderSubs(); planUpdate();
+  toast(`Cleared ${plural(ex.length, 'task')} for ${sx.name}`);
+};
+$('#planBtn').onclick = () => openPlan();
 
 /* ---------- competition countdown ---------- */
 const compDlg = $('#compDlg');
@@ -2718,53 +3264,59 @@ $('#logoFile').onchange = e => { setLogo(e.target.files[0]); e.target.value = ''
 $('#sLogo').onclick = () => $('#logoFile').click();
 $('#sLogoRm').onclick = () => { S.team.logo = ''; save(); render(); toast('Logo removed'); };
 
-/* ---------- members dialog ---------- */
+/* ---------- members dialog: the team's accounts, with their chart role and color ---------- */
 const memDlg = $('#memDlg');
 function renderMembers() {
-  $('#memList').innerHTML = S.members.map((m, i) => `
-    <div class="mrow" data-mid="${m.id}" style="--c:${m.color}">
-      <span class="avatar">${esc(initials(m.name))}</span>
+  const t = curTeam(), own = isOwnerOf(t), list = M(), old = legacyMembers();
+  $('#memList').innerHTML = list.map((m, i) => {
+    const subs = mySubs(m.id), acct = teamMap()?.[m.id] || {}, me = m.id === meId();
+    return `
+    <div class="mrow" data-mid="${esc(m.id)}" style="--c:${m.color}">
+      ${avatarHTML(m)}
       <div class="mfields">
-        <input data-f="name" value="${esc(m.name)}" placeholder="Name" autocomplete="off">
-        <input data-f="role" value="${esc(m.role)}" placeholder="Role" autocomplete="off">
+        <div class="mname"><b>${esc(m.name || 'Teammate')}${me ? ' (you)' : ''}</b><small>${acct.role === 'owner' ? 'Owner · ' : ''}${esc(acct.email || '')}</small></div>
+        <input data-f="role" value="${esc(m.role)}" placeholder="Role on the team (e.g. Builder)" maxlength="60" autocomplete="off" aria-label="Role">
         <div class="palette">${PALETTE.map(c => `<button type="button" class="pc${c === m.color ? ' on' : ''}" data-color="${c}" style="--s:${c}" title="${c}"></button>`).join('')}</div>
+        <div class="mextra"><span class="msubs">${subs.length ? esc(subs.map(x => x.name).join(' · ')) : 'No subsystem'}</span>
+          ${me ? '<button type="button" class="lnk" data-profile>Edit my profile</button>' : ''}
+          ${own && !me && acct.role !== 'owner' ? '<button type="button" class="lnk danger-lnk" data-remove>Remove from team</button>' : ''}</div>
       </div>
       <div class="mbtns">
-        <div style="display:flex;gap:4px"><button class="tiny" data-move="-1" ${i === 0 ? 'disabled' : ''} title="Move up">↑</button><button class="tiny" data-move="1" ${i === S.members.length - 1 ? 'disabled' : ''} title="Move down">↓</button><button class="tiny del" data-del title="Remove member">✕</button></div>
+        <div style="display:flex;gap:4px"><button class="tiny" data-move="-1" ${i === 0 ? 'disabled' : ''} title="Move up">↑</button><button class="tiny" data-move="1" ${i === list.length - 1 ? 'disabled' : ''} title="Move down">↓</button></div>
         <span class="mcount">${plural(S.tasks.filter(t => t.memberIds.includes(m.id)).length, 'task')}</span>
       </div>
-    </div>`).join('') || '<p class="muted" style="margin:0">No members yet. Add your first teammate below.</p>';
+    </div>`;
+  }).join('') || `<p class="muted" style="margin:0">${authUser ? 'Loading your team…' : 'Sign in to see your team.'}</p>`;
+  $('#memLegacy').hidden = !(own && old.length);
+  $('#memLegacy').textContent = `Remove ${plural(old.length, 'old name-only member')}`;
+  $('#memInvite').hidden = !t;
+  $('#memInvite').textContent = own ? 'Invite people' : 'People on this team';
 }
 function openMembers() { renderMembers(); memDlg.showModal(); }
 $('#membersBtn').onclick = openMembers;
+$('#memInvite').onclick = () => { memDlg.close(); openPeople(); };
+$('#memLegacy').onclick = () => maybeCleanLegacy(true);
 $('#memList').addEventListener('input', e => {
-  const row = e.target.closest('.mrow'), f = e.target.dataset.f; if (!row || !f) return;
-  const m = S.members.find(x => x.id === row.dataset.mid); m[f] = e.target.value;
-  if (f === 'name') row.querySelector('.avatar').textContent = initials(m.name);
+  const row = e.target.closest('.mrow'); if (!row || e.target.dataset.f !== 'role') return;
+  const m = S.members.find(x => x.id === row.dataset.mid); if (!m) return;
+  m.role = e.target.value.slice(0, 60);
   save(); render();
 });
 $('#memList').addEventListener('click', e => {
   const row = e.target.closest('.mrow'); if (!row) return;
-  const i = S.members.findIndex(x => x.id === row.dataset.mid), m = S.members[i];
+  const m = S.members.find(x => x.id === row.dataset.mid); if (!m) return;
   const c = e.target.closest('[data-color]'), mv = e.target.closest('[data-move]');
   if (c) m.color = c.dataset.color;
-  else if (mv) { const j = i + +mv.dataset.move; [S.members[i], S.members[j]] = [S.members[j], S.members[i]]; }
-  else if (e.target.closest('[data-del]')) {
-    const n = S.tasks.filter(t => t.memberIds.includes(m.id)).length;
-    if (!confirm(`Remove ${m.name || 'this member'}?${n ? `\n\nThey'll be unassigned from ${plural(n, 'task')}. Tasks with nobody left move to Team-wide.` : ''}`)) return;
-    S.tasks.forEach(t => { t.memberIds = t.memberIds.filter(x => x !== m.id); });
-    S.members.splice(i, 1);
-  } else return;
+  else if (mv) {
+    // Reorder among the visible members; legacy entries keep their place at the end.
+    const list = M(), i = list.indexOf(m), j = i + +mv.dataset.move;
+    if (j < 0 || j >= list.length) return;
+    [list[i], list[j]] = [list[j], list[i]];
+    S.members = [...list, ...S.members.filter(x => !list.includes(x))];
+  } else if (e.target.closest('[data-profile]')) return openProfile();
+  else if (e.target.closest('[data-remove]')) return removeMember(m.id);
+  else return;
   save(); renderMembers(); render();
-});
-$('#memAdd').addEventListener('submit', e => {
-  e.preventDefault();
-  const used = new Set(S.members.map(m => m.color));
-  const color = PALETTE.find(c => !used.has(c)) || PALETTE[S.members.length % PALETTE.length];
-  S.members.push({id: uid(), name: $('#newName').value.trim(), role: $('#newRole').value.trim(), color});
-  $('#newName').value = $('#newRole').value = '';
-  save(); renderMembers(); render(); $('#newName').focus();
-  toast('Member added');
 });
 
 /* ---------- settings dialog ---------- */
@@ -2812,10 +3364,10 @@ $('#sFile').onchange = e => {
   f.text().then(txt => {
     const d = JSON.parse(txt);
     if (!Array.isArray(d.members) || !Array.isArray(d.tasks)) throw new Error();
-    S = normalize(d); save(); render(); setDlg.close(); toast('Imported ' + plural(S.tasks.length, 'task'));
+    S = normalize(d); reconcileMembers(); save(); render(); setDlg.close(); toast('Imported ' + plural(S.tasks.length, 'task'));
   }).catch(() => toast('That file doesn’t look like a planner export')).finally(() => { e.target.value = ''; });
 };
-$('#sClear').onclick = () => { if (confirm(`Erase all members and tasks${syncReady ? ' for everyone on the team' : ''}? This cannot be undone (export first if unsure).`)) { const ui = S.ui, logo = S.team.logo; S = blank(); S.team.logo = logo; S.ui = {...ui, collapsed: {}, hidden: {}}; save(); render(); setDlg.close(); openMembers(); } };
+$('#sClear').onclick = () => { if (confirm(`Erase the whole planner (tasks, subsystems, roles and colors)${syncReady ? ' for everyone on the team' : ''}? This cannot be undone (export first if unsure).`)) { const ui = S.ui, logo = S.team.logo; S = blank(); S.team.logo = logo; S.ui = {...ui, collapsed: {}, hidden: {}}; reconcileMembers(); save(); render(); setDlg.close(); openMembers(); } };
 function syncDelBtns() {
   const n = olderCount();
   $('#sDelOld').hidden = !n;
@@ -2829,7 +3381,8 @@ $('#sDelOld').onclick = () => {
   S.tasks = S.tasks.filter(t => t.end >= c); save(); render(); syncDelBtns();
   toast(`Deleted ${plural(n, 'old task')}`);
 };
-$('#sDelAll').onclick = () => {
+// Also reachable from the toolbar ("Delete all tasks" next to Recent only).
+$('#sDelAll').onclick = $('#delAllBtn').onclick = () => {
   const n = S.tasks.length; if (!n) return syncDelBtns();
   if (!confirm(`Delete all ${plural(n, 'task')}?\n\nMembers, subsystems and settings are kept. This deletes the tasks for everyone on the team and cannot be undone (export first if unsure).`)) return;
   S.tasks = []; save(); render(); syncDelBtns();

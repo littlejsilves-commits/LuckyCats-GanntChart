@@ -157,8 +157,8 @@ so do **step 4** again: paste the whole file into **Firestore Database → Rules
   Vercel, not in Firebase Cloud Functions. Vercel's free Hobby plan allows one run per day.
 - **Gmail's limit** is about 500 emails a day. The job sends at most 200 per run, which is
   far more than a team needs.
-- **Who gets emails.** Only people whose chart name is linked to an account that's still on
-  the team, and only for tasks they took themselves. Tasks someone else assigned to them,
+- **Who gets emails.** Everyone on the chart is a team account (chart member `id` = `uid` =
+  their Firebase user ID), so reminders go to people still on the team, and only for tasks they took themselves. Tasks someone else assigned to them,
   milestones, and finished tasks never send email.
 - **The log.** To avoid repeats, the job saves a small record in `reminderLog` in Firestore
   (team, task, email address, deadline, time sent). The website itself can't read it.
@@ -171,10 +171,14 @@ so do **step 4** again: paste the whole file into **Firestore Database → Rules
   to send. The invite itself is stored when you click **Invite**. The person sees it as soon as
   they sign in with that email, even if the email is never sent.
 - **Under-13s.** The sign-in screen asks for an age confirmation and won't continue for anyone
-  under 13. They're asked to have a parent or guardian sign in instead. Names on the chart
-  (Team → members) don't need accounts, so younger teammates can still be on the chart.
-- **What's stored about each account.** User ID, display name, lowercase email, and join or
-  create timestamps on the teams they belong to. Profile photos are not stored.
+  under 13. They're asked to have a parent or guardian sign in instead. Everyone on the chart
+  signs in with their own account; the chart's member list comes from the team's accounts.
+- **What's stored about each account.** User ID, display name, lowercase email, profile
+  picture (`photo` in the team's member entry: their Google picture link by default, or a small
+  uploaded image under 30 KB; removable any time), join or create timestamps on the teams they
+  belong to, and the `users/{uid}` reminder setting.
+- **Publish the updated `firestore.rules` before deploying the new site.** Joining, creating a
+  team and editing your profile now write a `photo` field, which the old rules reject.
 - **Home-screen app on iPhone.** Google sign-in uses a full-page redirect there instead of a
   popup. If that doesn't work in your browser, use the email link instead. Email links open in
   Safari, not in the home-screen app. Sign in in Safari, or type the email when asked.
