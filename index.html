@@ -12,7 +12,8 @@
 <meta name="theme-color" content="#0f0e0c" media="(prefers-color-scheme: dark)">
 <title>Robotics Season Planner</title>
 <link rel="icon" id="favicon" href="favicon.png">
-<link rel="apple-touch-icon" id="touchIcon" href="favicon.png">
+<link rel="apple-touch-icon" id="touchIcon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3521,6 +3522,12 @@ maybeAskMe();
 initAccounts();
 requestAnimationFrame(() => scrollToDate(TODAY, .12, false));
 })();
+</script>
+<script>
+// Home-screen app: register the offline helper (sw.js). Skipped on file:// and old browsers.
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+}
 </script>
 </body>
 </html>

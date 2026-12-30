@@ -184,3 +184,13 @@ so do **step 4** again: paste the whole file into **Firestore Database → Rules
   Safari, not in the home-screen app. Sign in in Safari, or type the email when asked.
 - **Deleting an account** removes the person from their teams and deletes the teams they own.
   If the last sign-in was more than a few minutes ago, they're asked to sign in again first.
+
+## 7. Install as a home-screen app (free)
+
+The planner is a web app you can add to your home screen. It gets its own icon, opens full screen, and
+updates automatically whenever new code is pushed.
+
+- **iPhone / iPad:** open the site in **Safari** → tap **Share** → **Add to Home Screen** → **Add**.
+  Sign in once in Safari first (email sign-in links always open in Safari).
+- **Android:** open it in Chrome → **⋮** → **Install app** (or **Add to Home screen**).
+- **Mac / PC (Chrome or Edge):** click the install icon at the right end of the address bar.
