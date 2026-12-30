@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<!--
+  TODO before publishing: replace every "CONTACT_EMAIL_PLACEHOLDER" in this file
+  (both the link text and the mailto: address) with the team's real contact email.
+  This isn't legal advice; the team should have an adult (coach/parent) review this page.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy Policy - Lucky Cats Planner</title>
+<meta name="description" content="How the Lucky Cats Planner collects, uses, and protects your information.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;display=swap">
+<style>
+  :root {
+    --bg: #f6f5f2;
+    --surface: #fff;
+    --ink: #0f0e0c;
+    --muted: #858178;
+    --line: #e5e2db;
+    --gold: #ffb000;
+    --link: #8a5f00;
+    --sans: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f0e0c;
+      --surface: #1a1916;
+      --ink: #f6f5f2;
+      --muted: #a09b90;
+      --line: #2e2c27;
+      --link: #ffb000;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    padding: 0 max(20px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(20px, env(safe-area-inset-left));
+  }
+  .wrap { max-width: 680px; margin: 0 auto; }
+  header.site {
+    display: flex;
+    align-items: center;
+    padding: max(18px, env(safe-area-inset-top)) 0 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  header.site a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+  }
+  header.site img { width: 36px; height: 36px; border-radius: 8px; object-fit: contain; }
+  main { padding: 36px 0 24px; }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  h1 {
+    font-size: 40px;
+    line-height: 1.1;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    margin: 0 0 12px;
+  }
+  h2 {
+    font-size: 22px;
+    line-height: 1.3;
+    font-weight: 700;
+    margin: 40px 0 10px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+  h3 { font-size: 18px; font-weight: 700; margin: 22px 0 6px; }
+  p, li { font-size: 17px; }
+  p { margin: 0 0 14px; }
+  ul { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  strong { font-weight: 700; }
+  a { color: var(--link); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 3px; }
+  .lede { font-size: 19px; color: var(--ink); }
+  .meta { color: var(--muted); font-size: 16px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--gold);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin: 20px 0;
+  }
+  .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+  .toc { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 24px 0; }
+  .toc ol { margin: 0; padding-left: 22px; }
+  .toc li { margin-bottom: 4px; }
+  footer.site {
+    border-top: 1px solid var(--line);
+    padding: 22px 0 max(28px, env(safe-area-inset-bottom));
+    color: var(--muted);
+    font-size: 16px;
+  }
+  footer.site nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 8px; }
+  footer.site a { color: var(--ink); font-weight: 500; }
+  @media (max-width: 480px) {
+    h1 { font-size: 32px; }
+    h2 { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <a href="index.html"><img src="luckycatslogo.png" alt="" width="36" height="36">Lucky Cats Planner</a>
+  </header>
+
+  <main>
+    <p class="eyebrow">Privacy Policy</p>
+    <h1>Your privacy</h1>
+    <p class="meta">Effective date: December 30, 2026</p>
+    <p class="lede">The Lucky Cats Planner is a free season planner made by the Lucky Cats team (VEX robotics team 20850C, a middle school team in AOE Robotics Club). We are a student team, not a company. This page explains, in plain language, what information the planner keeps, why, and what you can do about it.</p>
+
+    <div class="card">
+      <p><strong>The short version:</strong> we only keep what the planner needs to work. No ads, no analytics, no tracking cookies, and we never sell your information. People on your team can see your name and email. You can leave a team or delete your account at any time.</p>
+    </div>
+
+    <nav class="toc" aria-label="On this page">
+      <ol>
+        <li><a href="#collect">What we collect</a></li>
+        <li><a href="#why">Why we collect it</a></li>
+        <li><a href="#who">Who can see it</a></li>
+        <li><a href="#where">Where it is stored</a></li>
+        <li><a href="#how-long">How long we keep it</a></li>
+        <li><a href="#choices">Your choices and rights</a></li>
+        <li><a href="#children">Children under 13</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#changes">Changes to this policy</a></li>
+        <li><a href="#contact">Contact us</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="collect">1. What we collect</h2>
+    <h3>When you sign in</h3>
+    <p>You can sign in with your Google account or with a one-time sign-in link sent to your email. Sign-in is handled by Google Firebase Authentication. We keep:</p>
+    <ul>
+      <li>Your Firebase user ID (a random code that identifies your account)</li>
+      <li>Your display name</li>
+      <li>Your email address (stored in lowercase)</li>
+    </ul>
+    <h3>When you use teams</h3>
+    <ul>
+      <li>Which teams you belong to and your role (for example, owner or member)</li>
+      <li>Invites: the email addresses a team owner invites, and whether the invite was accepted or declined</li>
+      <li>Timestamps, like when a team was created or when you joined</li>
+    </ul>
+    <h3>What you and your teammates type into the planner</h3>
+    <ul>
+      <li>Tasks, dates, and notes</li>
+      <li>Team member names, roles, and colors shown on the chart</li>
+      <li>Links you add</li>
+      <li>A team logo image, if someone uploads one</li>
+    </ul>
+    <h3>On your own device</h3>
+    <p>Your browser saves a copy of the planner and your view settings (using something called <em>localStorage</em>) so the page loads quickly. This stays on your device. You can clear it by clearing your browser's site data.</p>
+    <h3>What we do <em>not</em> collect</h3>
+    <ul>
+      <li>Profile photos</li>
+      <li>Birthdates</li>
+      <li>Your location</li>
+      <li>Payment information (the planner is free)</li>
+    </ul>
+    <p>We do not use ads, analytics, or tracking cookies.</p>
+
+    <h2 id="why">2. Why we collect it</h2>
+    <ul>
+      <li><strong>To sign you in</strong> and keep your account secure.</li>
+      <li><strong>To run teams</strong>, so owners can invite people and members can see the team's plan.</li>
+      <li><strong>To save the planner</strong>, so your team's work is there next time and is shared with your teammates.</li>
+    </ul>
+    <p>That's it. We don't use your information for advertising or to build a profile about you.</p>
+
+    <h2 id="who">3. Who can see it</h2>
+    <ul>
+      <li><strong>Your teammates.</strong> People in a team you join can see your name and email address, and everything typed into that team's planner.</li>
+      <li><strong>Team owners.</strong> The owner of a team can see who is in the team and who has been invited.</li>
+      <li><strong>Google.</strong> We use Google Firebase (Authentication and Cloud Firestore) to run the planner. Google stores and processes the data for us as our infrastructure provider.</li>
+      <li><strong>The Lucky Cats team.</strong> The students and adults who maintain the planner may be able to access stored data when needed to fix problems, keep the service safe, or respond to a request from you or your parent.</li>
+    </ul>
+    <p>We never sell your information, and we don't share it with anyone else, unless the law requires it.</p>
+    <h3>Email</h3>
+    <p>The planner does not send marketing emails. When a team owner invites you, the owner sends that invite from their own email app. The only email the system sends is the sign-in link, and only when you ask for one.</p>
+    <h3>Files loaded from other websites</h3>
+    <p>To work and look nice, the planner loads files from a few other services: Google Firebase (from gstatic.com), jsDelivr (a tool for saving the chart as an image), Fontshare and Google Fonts (for fonts), and Google's favicon service (for the Onshape icon). Like any website, these services may see your device's IP address when they send those files. Their own privacy policies apply to that.</p>
+
+    <h2 id="where">4. Where it is stored</h2>
+    <p>Account and team data is stored in Google Cloud Firestore and Firebase Authentication, which run on Google's servers. Google may store this data in data centers in the United States or other countries. A cached copy of the planner is also stored in your own browser.</p>
+
+    <h2 id="how-long">5. How long we keep it</h2>
+    <ul>
+      <li>Your account information is kept until you delete your account.</li>
+      <li>A team's planner content is kept until the team owner deletes the team (or the owner deletes their account, which also deletes teams they own).</li>
+      <li>After something is deleted, copies may remain in Google's backups for a limited time, following Google's own retention policies.</li>
+    </ul>
+
+    <h2 id="choices">6. Your choices and rights</h2>
+    <h3>Things you can do yourself in the planner</h3>
+    <ul>
+      <li><strong>Decline an invite</strong> you don't want.</li>
+      <li><strong>Leave a team</strong> at any time.</li>
+      <li><strong>Delete your account.</strong> This removes you from all teams, deletes any teams you own (including their planner content), and deletes your sign-in account.</li>
+    </ul>
+    <h3>Things you can ask us to do</h3>
+    <p>No matter where you live, you can email us to:</p>
+    <ul>
+      <li><strong>See</strong> the information we have about you</li>
+      <li><strong>Correct</strong> information that is wrong</li>
+      <li><strong>Delete</strong> your information</li>
+    </ul>
+    <p>People in some places, like California or the European Union, have legal rights like these. We offer them to everyone. We'll do our best to answer within 30 days. We may need to confirm the request really comes from you (for example, by replying from the email on the account).</p>
+    <p>If your name was added to a team's chart by someone else and you want it removed, you can ask the team owner or contact us.</p>
+
+    <h2 id="children">7. Children under 13</h2>
+    <p><strong>Accounts are only for people 13 or older.</strong> If you are under 13, please don't create an account. Instead, a parent or guardian can sign in with <em>their own</em> email and manage the planner for you.</p>
+    <p>Younger students can still appear on a team's chart by name, without having an account. Their name is typed in by a team member who has an account. Please only enter what's needed, like a first name.</p>
+    <h3>For parents and guardians</h3>
+    <p>We do not knowingly collect personal information from children under 13 through accounts. If you think your child under 13 created an account, or if your child's name was added to a chart and you want it changed or removed, contact us. You have the right to:</p>
+    <ul>
+      <li>Review the information we have about your child</li>
+      <li>Ask us to delete it</li>
+      <li>Ask us to stop collecting it</li>
+    </ul>
+    <p>When we learn that an account belongs to a child under 13, we will delete it.</p>
+
+    <h2 id="security">8. Security</h2>
+    <p>We use Firebase security rules so that only members of a team can read or change that team's data, and sign-in is handled by Google. Your connection to the planner is encrypted (HTTPS).</p>
+    <p>Still, no website or app is perfectly secure, so we can't promise that nothing will ever go wrong. Please don't put sensitive information (like passwords, home addresses, or phone numbers) into the planner.</p>
+
+    <h2 id="changes">9. Changes to this policy</h2>
+    <p>We might update this page as the planner changes. When we do, we'll change the effective date at the top. If we make a big change in how we use your information, we'll try to let users know in the planner.</p>
+
+    <h2 id="contact">10. Contact us</h2>
+    <p>Questions, or want to make a request? Email the Lucky Cats team at <a href="mailto:CONTACT_EMAIL_PLACEHOLDER">CONTACT_EMAIL_PLACEHOLDER</a>.</p>
+
+    <div class="card">
+      <p><strong>Note:</strong> This isn't legal advice; the team should have an adult (coach/parent) review these pages.</p>
+    </div>
+  </main>
+
+  <footer class="site">
+    <nav aria-label="Footer">
+      <a href="index.html">Back to the planner</a>
+      <a href="privacy.html" aria-current="page">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+    </nav>
+    <p>Lucky Cats 20850C, AOE Robotics Club</p>
+  </footer>
+</div>
+</body>
+</html>
