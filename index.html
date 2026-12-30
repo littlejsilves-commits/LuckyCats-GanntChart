@@ -398,6 +398,11 @@ body.mine .nav,body.mine #zoomSeg,body.mine #groupSeg,body.mine .subbar,body.min
 .mepick small{color:var(--muted);font-size:12px}
 @media (max-width:640px){ .grid3{grid-template-columns:1fr 1fr} #mine{padding:4px 12px 24px} }
 </style>
+<style id="recent-css">
+#canvas .bar{touch-action:manipulation;-webkit-touch-callout:none}
+#canvas .track{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.corner .cc .lnk{font-size:11px}
+</style>
 </head>
 <body>
 
@@ -449,6 +454,7 @@ body.mine .nav,body.mine #zoomSeg,body.mine #groupSeg,body.mine .subbar,body.min
     </div>
     <div class="chips" id="chips"></div>
     <label class="toggle"><input type="checkbox" id="hideDone"><span></span>Hide done</label>
+    <label class="toggle" title="Hide tasks that ended more than 30 days ago"><input type="checkbox" id="recentOnly"><span></span>Recent only</label>
   </div>
 </section>
 
@@ -561,6 +567,8 @@ body.mine .nav,body.mine #zoomSeg,body.mine #groupSeg,body.mine .subbar,body.min
       </div>
       <div class="btn-row">
         <button class="btn ghost danger" id="sClear" type="button">Start fresh (erase all)</button>
+        <button class="btn ghost danger" id="sDelOld" type="button">Delete old tasks</button>
+        <button class="btn ghost danger" id="sDelAll" type="button">Delete all tasks</button>
       </div>
       <span class="muted" style="font-size:12px">Everything saves automatically. With team sync on, changes (including imports and erasing) apply for everyone. Export a JSON file to keep a backup.</span>
     </div>
@@ -673,7 +681,7 @@ function defaultCatColor(c) {
 }
 
 /* ---------- state ---------- */
-function defaultUI() { return {zoom:'week', group:'member', theme:'auto', collapsed:{}, hidden:{}, hideDone:false, view:'team', me:'', meAsked:false}; }
+function defaultUI() { return {zoom:'week', group:'member', theme:'auto', collapsed:{}, hidden:{}, hideDone:false, recentOnly:true, view:'team', me:'', meAsked:false}; }
 const safeUrl = u => typeof u === 'string' && /^https?:\/\/[^\s"'<>]+$/i.test(u.trim()) ? u.trim() : '';
 
 // Placeholder data from the first version — stripped out when migrating saved data.
@@ -834,7 +842,19 @@ const colorOf = (t, m) => (m || membersOf(t)[0])?.color || (t.category ? catColo
 const firstName = m => (m.name || 'Unnamed').split(' ')[0];
 const meMember = () => S.members.find(m => m.id === S.ui.me);
 const isOverdue = t => t.status !== 'done' && t.end < TODAY;
-const totalDays = () => diff(S.range.start, S.range.end) + 1;
+// "Recent only": hide tasks that ended more than RECENT_DAYS ago and start the timeline near that cutoff.
+const RECENT_DAYS = 30;
+const recentCutoff = () => addDays(TODAY, -RECENT_DAYS);
+const isRecent = t => !S.ui.recentOnly || t.end >= recentCutoff();
+const olderCount = () => S.tasks.filter(t => t.end < recentCutoff()).length;
+// Visible date range of the timeline. S.range stays the saved season (a screenshot range swaps it temporarily).
+function V() {
+  const r = S.range;
+  if (!S.ui.recentOnly || shotRange) return r;
+  const c = recentCutoff(), s = addDays(c, -((new Date(parse(c)).getUTCDay() + 6) % 7));  // Monday on/before the cutoff
+  return s > r.start && s < r.end ? {start: s, end: r.end} : r;
+}
+const totalDays = () => { const v = V(); return diff(v.start, v.end) + 1; };
 const avgProgress = ts => ts.length ? Math.round(ts.reduce((a, t) => a + (t.status === 'done' ? 100 : +t.progress), 0) / ts.length) : 0;
 
 /* ---------- elements ---------- */
@@ -872,10 +892,12 @@ function renderTop() {
     (nb ? `<a class="btn linkbtn" href="${esc(nb)}" target="_blank" rel="noopener" title="Open the Engineering Notebook">${SLIDES_ICON}Engineering Notebook</a>`
         : `<button class="btn linkbtn unset" data-setlink="sNotebook" title="Add your Engineering Notebook link">${SLIDES_ICON}Engineering Notebook</button>`);
   $('#hideDone').checked = !!S.ui.hideDone;
+  $('#recentOnly').checked = !!S.ui.recentOnly;
   // month jump
-  let opts = '<option value="" disabled selected>Jump to…</option>', cur = S.range.start.slice(0, 8) + '01';
-  while (cur <= S.range.end) {
-    const v = cur < S.range.start ? S.range.start : cur;
+  const vr = V();
+  let opts = '<option value="" disabled selected>Jump to…</option>', cur = vr.start.slice(0, 8) + '01';
+  while (cur <= vr.end) {
+    const v = cur < vr.start ? vr.start : cur;
     opts += `<option value="${v}">${fmt(cur, {month: 'long', year: 'numeric'})}</option>`;
     const [y, m] = cur.split('-').map(Number);
     cur = m === 12 ? `${y + 1}-01-01` : `${y}-${pad(m + 1)}-01`;
@@ -902,14 +924,14 @@ const DEFAULT_LOGO = `<svg width="26" height="26" viewBox="0 0 26 26" fill="none
 
 const stat = (k, v, c, extra = '') => `<div class="stat" style="--c:${c}"><div class="k"><i></i>${k}</div><div class="v">${v}</div>${extra}</div>`;
 function renderStats() {
-  const ts = S.tasks, work = ts.filter(t => !t.milestone);
+  const ts = S.tasks.filter(isRecent), work = ts.filter(t => !t.milestone);
   const done = ts.filter(t => t.status === 'done').length;
   const avg = avgProgress(work);
   const over = ts.filter(isOverdue).length;
   const soon = ts.filter(t => t.status !== 'done' && t.end >= TODAY && diff(TODAY, t.end) <= 14).length;
   $('#stats').innerHTML =
     stat('Members', S.members.length, '#007AFF') +
-    stat('Tasks', `${done}<small>/ ${ts.length} done</small>`, '#5856D6') +
+    stat(S.ui.recentOnly ? 'Recent tasks' : 'Tasks', `${done}<small>/ ${ts.length} done</small>`, '#5856D6') +
     stat('Progress', `${avg}<small>%</small>`, '#34C759', `<div class="meter"><i style="width:${avg}%"></i></div>`) +
     stat('Overdue', over, over ? '#FF3B30' : '#8E8E93') +
     stat('Due ≤ 14 days', soon, '#FF9500') +
@@ -932,7 +954,7 @@ function compCard() {
 }
 
 function renderChips() {
-  const hasTeam = S.tasks.some(t => !membersOf(t).length);
+  const hasTeam = S.tasks.some(t => isRecent(t) && !membersOf(t).length);
   const list = [...(hasTeam ? [{id: '_team', name: 'Team-wide', color: TEAM_COLOR}] : []), ...S.members];
   $('#chips').innerHTML = list.map(m => `<button class="chip${S.ui.hidden[m.id] ? ' off' : ''}" data-chip="${m.id}" style="--c:${m.color}" title="Show / hide (Alt-click to solo)"><i></i>${esc((m.name || 'Unnamed').split(' ')[0])}</button>`).join('');
 }
@@ -941,6 +963,7 @@ function buildGroups() {
   const q = search.toLowerCase().trim();
   const vis = S.tasks.filter(t => {
     if (S.ui.hideDone && t.status === 'done') return false;
+    if (!isRecent(t)) return false;
     if (shotRange && (t.end < shotRange.start || t.start > shotRange.end)) return false;
     const ms = membersOf(t);
     if (ms.length ? ms.every(m => S.ui.hidden[m.id]) : S.ui.hidden._team) return false;
@@ -972,7 +995,7 @@ function buildGroups() {
 }
 
 function barHTML(t, c = colorOf(t)) {
-  const a = diff(S.range.start, t.start), b = diff(S.range.start, t.end);
+  const a0 = diff(V().start, t.start), a = Math.max(0, a0), b = diff(V().start, t.end);  // clip bars that begin before the view
   const over = isOverdue(t);
   const cls = `bar st-${t.status}${over ? ' over' : ''}`;
   if (t.milestone) {
@@ -986,7 +1009,7 @@ function barHTML(t, c = colorOf(t)) {
     (t.status === 'done' ? '<svg class="ck" viewBox="0 0 12 12"><path d="M2.5 6.3l2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '') +
     `<span class="bl">${esc(t.title)}</span>${showPct ? `<span class="pct">${t.progress}%</span>` : ''}` +
     `<span class="prog"><i style="width:${t.status === 'done' ? 100 : t.progress}%"></i></span>` +
-    `<span class="h l"></span><span class="h r"></span>${over ? '<span class="flag">!</span>' : ''}</div>`;
+    `${a0 < 0 ? '' : '<span class="h l"></span>'}<span class="h r"></span>${over ? '<span class="flag">!</span>' : ''}</div>`;
 }
 
 function namesList(ms, max = 2) {
@@ -1014,8 +1037,9 @@ function groupRow(g) {
   const over = g.tasks.filter(isOverdue).length;
   let sum = '';
   if (g.tasks.length) {
-    const a = Math.min(...g.tasks.map(t => diff(S.range.start, t.start)));
-    const b = Math.max(...g.tasks.map(t => diff(S.range.start, t.end)));
+    const vs = V().start;
+    const a = Math.max(0, Math.min(...g.tasks.map(t => diff(vs, t.start))));
+    const b = Math.max(...g.tasks.map(t => diff(vs, t.end)));
     sum = `<div class="sum" style="left:${a * dw}px;width:${Math.max((b - a + 1) * dw, 6)}px"><i style="width:${pct}%"></i></div>`;
   }
   const sub = [g.sub && esc(g.sub), plural(g.tasks.length, 'task'), over ? `<span class="red">${over} overdue</span>` : ''].filter(Boolean).join(' · ');
@@ -1031,16 +1055,16 @@ function groupRow(g) {
 }
 
 function renderChart() {
-  const total = totalDays(), W = Math.round(total * dw), L = labelW();
-  const wd0 = new Date(parse(S.range.start)).getUTCDay();
+  const vs = V().start, total = totalDays(), W = Math.round(total * dw), L = labelW();
+  const wd0 = new Date(parse(vs)).getUTCDay();
   const showDays = dw >= 22;
 
   // header tiers
   let months = '', mlines = '', minor = '', weekends = '';
-  for (let i = 0, cur = S.range.start, first = true; i < total; first = false) {
+  for (let i = 0, cur = vs, first = true; i < total; first = false) {
     const [y, m] = cur.split('-').map(Number);
     const next = m === 12 ? `${y + 1}-01-01` : `${y}-${pad(m + 1)}-01`;
-    const j = Math.min(diff(S.range.start, next), total), w = (j - i) * dw;
+    const j = Math.min(diff(vs, next), total), w = (j - i) * dw;
     const name = new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString(undefined, {month: w > 95 ? 'long' : w > 34 ? 'short' : 'narrow', timeZone: 'UTC'});
     months += `<div class="mcell" style="left:${i * dw}px;width:${w}px"><b>${name}</b>${(first || m === 1) && w > 60 ? `<span>${y}</span>` : ''}</div>`;
     if (i > 0) mlines += `<div class="mline" style="left:${i * dw}px"></div>`;
@@ -1048,13 +1072,13 @@ function renderChart() {
   }
   if (showDays) {
     for (let k = 0; k < total; k++) {
-      const wd = (wd0 + k) % 7, d = addDays(S.range.start, k);
+      const wd = (wd0 + k) % 7, d = addDays(vs, k);
       minor += `<div class="dcell${wd === 0 || wd === 6 ? ' we' : ''}${d === TODAY ? ' now' : ''}" style="left:${k * dw}px;width:${dw}px"><b>${+d.slice(8)}</b><i>${'SMTWTFS'[wd]}</i></div>`;
     }
   } else {
     for (let k = 0; k < total;) {
       const wd = (wd0 + k) % 7, len = Math.min(((8 - wd) % 7) || 7, total - k), w = len * dw;
-      minor += `<div class="wcell" style="left:${k * dw}px;width:${w}px">${w >= 20 ? +addDays(S.range.start, k).slice(8) : ''}</div>`;
+      minor += `<div class="wcell" style="left:${k * dw}px;width:${w}px">${w >= 20 ? +addDays(vs, k).slice(8) : ''}</div>`;
       k += len;
     }
   }
@@ -1067,8 +1091,8 @@ function renderChart() {
   }
   const firstMon = (8 - wd0) % 7;
   const gridBg = `background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);background-size:${showDays ? dw : 7 * dw}px 100%;background-position:${showDays ? 0 : firstMon * dw}px 0`;
-  const tIdx = diff(S.range.start, TODAY), todayIn = tIdx >= 0 && tIdx < total;
-  const comp = S.competition, cIdx = comp.date ? diff(S.range.start, comp.date) : -1, compIn = comp.show && comp.date && cIdx >= 0 && cIdx < total;
+  const tIdx = diff(vs, TODAY), todayIn = tIdx >= 0 && tIdx < total;
+  const comp = S.competition, cIdx = comp.date ? diff(vs, comp.date) : -1, compIn = comp.show && comp.date && cIdx >= 0 && cIdx < total;
 
   // rows
   const G = buildGroups();
@@ -1079,18 +1103,20 @@ function renderChart() {
     if (g.header) rows += groupRow(g);
     if (g.header && S.ui.collapsed[g.key]) continue;
     for (const t of g.tasks) rows += taskRow(t, g);
-    if (g.header && !g.tasks.length) rows += `<div class="row empty-row"><div class="label">No tasks yet — click + or double-click the timeline</div><div class="track" data-member="${esc(g.memberId ?? '')}" data-cat="${esc(g.cat ?? '')}"></div></div>`;
+    if (g.header && !g.tasks.length) rows += `<div class="row empty-row"><div class="label">${S.ui.recentOnly ? 'No recent tasks' : 'No tasks yet'} — click + or double-click the timeline</div><div class="track" data-member="${esc(g.memberId ?? '')}" data-cat="${esc(g.cat ?? '')}"></div></div>`;
   }
   const isEmpty = !G.length || !rows;
+  const older = S.ui.recentOnly && !document.body.classList.contains('shot') ? olderCount() : 0;
+  const olderNote = older ? `${plural(older, 'older task')} hidden · <button class="lnk" data-show-all>Show all</button>` : '';
   if (isEmpty) {
     rows = `<div class="empty" style="width:${L + W}px;max-width:100vw;position:sticky;left:0"><h3>${S.members.length || search ? 'Nothing to show' : 'Build your team'}</h3>${
-      S.members.length || search ? 'Try clearing the search or showing hidden members.' : 'Add your team members, then start assigning tasks.<br><br><button class="btn primary" data-open-members>Add team members</button> <button class="btn" data-new-task>+ New Task</button>'}</div>`;
+      S.members.length || search ? 'Try clearing the search or showing hidden members.' : 'Add your team members, then start assigning tasks.<br><br><button class="btn primary" data-open-members>Add team members</button> <button class="btn" data-new-task>+ New Task</button>'}${olderNote ? `<br><br>${olderNote}` : ''}</div>`;
   }
 
   canvas.className = 'mode-' + S.ui.group;
   canvas.innerHTML =
     `<div class="head" style="width:${L + W}px">
-      <div class="corner"><span class="ct">${{member: 'Members & tasks', category: 'Subsystems', none: 'All tasks'}[S.ui.group]}</span><span class="cc">${plural(seen.size, 'task')}</span></div>
+      <div class="corner"><span class="ct">${{member: 'Members & tasks', category: 'Subsystems', none: 'All tasks'}[S.ui.group]}</span><span class="cc">${plural(seen.size, 'task')}${older ? ` · <button class="lnk" data-show-all title="${plural(older, 'older task')} hidden (ended over ${RECENT_DAYS} days ago) · click to show all">+${older} older</button>` : ''}</span></div>
       <div class="tiers" style="width:${W}px">${months}${minor}${todayIn && !showDays ? `<div class="tpill" style="left:${(tIdx + .5) * dw}px">TODAY</div>` : ''}${compIn ? `<div class="cpill" style="left:${(cIdx + .5) * dw}px">🏆 ${esc(comp.name || 'Competition')}</div>` : ''}</div>
     </div>
     <div class="body${isEmpty ? ' is-empty' : ''}" style="width:${L + W}px">
@@ -1144,7 +1170,7 @@ function renderMine() {
       <div style="text-align:center"><button class="lnk" data-view="team">Just browsing — show the whole team</button></div></div>`;
     return;
   }
-  const mine = S.tasks.filter(t => t.memberIds.includes(me.id)).sort((a, b) => a.end.localeCompare(b.end) || a.start.localeCompare(b.start));
+  const mine = S.tasks.filter(t => isRecent(t) && t.memberIds.includes(me.id)).sort((a, b) => a.end.localeCompare(b.end) || a.start.localeCompare(b.start));
   const open = mine.filter(t => t.status !== 'done'), done = mine.filter(t => t.status === 'done');
   const late = open.filter(isOverdue), now = open.filter(t => !isOverdue(t) && t.start <= TODAY), next = open.filter(t => t.start > TODAY);
   const avg = avgProgress(mine.filter(t => !t.milestone));
@@ -1197,7 +1223,7 @@ mq.addEventListener?.('change', () => S.ui.theme === 'auto' && render());
 /* ---------- navigation ---------- */
 const visibleW = () => scroller.clientWidth - labelW();
 function scrollToDate(d, frac = 0.12, smooth = true) {
-  const idx = Math.max(0, Math.min(totalDays() - 1, diff(S.range.start, d)));
+  const idx = Math.max(0, Math.min(totalDays() - 1, diff(V().start, d)));
   scrollToX(idx * dw - visibleW() * frac, smooth);
 }
 // Own easing animation — native smooth scrolling stalls on this sticky/backdrop layout in some browsers.
@@ -1217,7 +1243,7 @@ function scrollToX(x, smooth = true) {
 scroller.addEventListener('wheel', () => cancelAnimationFrame(scrollAnim), {passive: true});
 function setZoom(z) {
   const center = (scroller.scrollLeft + visibleW() / 2) / dw;
-  S.ui.zoom = z; save(); render();
+  S.ui.zoom = z; S.ui.zoomSet = true; save(); render();
   scroller.scrollLeft = center * dw - visibleW() / 2;
 }
 $('#zoomSeg').addEventListener('click', e => { const v = e.target.closest('button')?.dataset.v; if (v) setZoom(v); });
@@ -1242,6 +1268,8 @@ $('#viewSeg').addEventListener('click', e => { const v = e.target.closest('butto
 $('#subsBtn').onclick = () => openSubs();
 $('#search').addEventListener('input', e => { search = e.target.value; renderChart(); });
 $('#hideDone').onchange = e => { S.ui.hideDone = e.target.checked; save(); renderChart(); };
+function setRecent(on) { S.ui.recentOnly = on; save(); render(); requestAnimationFrame(() => scrollToDate(TODAY, .12, false)); }
+$('#recentOnly').onchange = e => setRecent(e.target.checked);
 $('#chips').addEventListener('click', e => {
   const id = e.target.closest('[data-chip]')?.dataset.chip; if (!id) return;
   if (e.altKey) {
@@ -1252,7 +1280,12 @@ $('#chips').addEventListener('click', e => {
   save(); renderChips(); renderChart();
 });
 $('#themeBtn').onclick = () => { S.ui.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; save(); render(); };
-let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => S.ui.zoom === 'fit' && render(), 80); });
+// Phones start in Week zoom unless this device has picked a zoom itself.
+if (innerWidth < 640 && !S.ui.zoomSet && S.ui.zoom !== 'week') S.ui.zoom = 'week';
+// Re-render when the label column width changes (CSS breakpoints) or the phone rotates.
+let rz, lastL = labelW();
+addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { const L = labelW(); if (S.ui.zoom === 'fit' || L !== lastL) { lastL = L; render(); } }, 80); });
+addEventListener('orientationchange', () => { clearTimeout(rz); rz = setTimeout(() => { lastL = labelW(); render(); }, 150); });
 
 /* ---------- chart interactions ---------- */
 canvas.addEventListener('click', e => {
@@ -1264,28 +1297,60 @@ canvas.addEventListener('click', e => {
   if (tg) { const k = tg.dataset.toggle; S.ui.collapsed[k] = !S.ui.collapsed[k]; save(); renderChart(); return; }
   const op = e.target.closest('[data-open]');
   if (op) openTask(op.dataset.open);
+  if (e.target.closest('[data-show-all]')) setRecent(false);
 });
+function newTaskAt(tr, clientX) {
+  const idx = Math.floor((clientX - tr.getBoundingClientRect().left) / dw);
+  const start = addDays(V().start, Math.max(0, Math.min(totalDays() - 1, idx)));
+  openTask(null, {memberId: tr.dataset.member, category: tr.dataset.cat, start, end: addDays(start, 6) > S.range.end ? S.range.end : addDays(start, 6)});
+}
 canvas.addEventListener('dblclick', e => {
   const tr = e.target.closest('.track');
   if (!tr || e.target.closest('.bar') || document.body.classList.contains('shot')) return;
-  const idx = Math.floor((e.clientX - tr.getBoundingClientRect().left) / dw);
-  const start = addDays(S.range.start, Math.max(0, Math.min(totalDays() - 1, idx)));
-  openTask(null, {memberId: tr.dataset.member, category: tr.dataset.cat, start, end: addDays(start, 6) > S.range.end ? S.range.end : addDays(start, 6)});
+  newTaskAt(tr, e.clientX);
 });
 
 // drag to move / resize
 let drag = null;
+// Touch: a pending long-press. Moving the finger first scrolls the chart; holding still ~350ms drags the bar
+// (or, on an empty track, opens New Task at that date). A quick tap on a bar opens it.
+let press = null;
+const LONG_MS = 350, SLOP = 8;
+function startDrag(t, bar, target, x, pointerId) {
+  const mode = t.milestone ? 'move' : target.classList.contains('l') ? 'l' : target.classList.contains('r') ? 'r' : 'move';
+  drag = {t, bar, mode, x0: x, s0: t.start, e0: t.end, moved: false};
+  try { bar.setPointerCapture(pointerId); } catch {}
+  bar.classList.add('dragging');
+}
 canvas.addEventListener('pointerdown', e => {
+  if (document.body.classList.contains('shot')) return;
   const bar = e.target.closest('.bar');
-  if (!bar || e.button !== 0 || document.body.classList.contains('shot')) return;
+  if (e.pointerType === 'touch') {
+    hideTip();
+    clearTimeout(press?.timer); press = null;
+    const tr = !bar && e.target.closest('.track');
+    if (drag || (!bar && !tr)) return;
+    const p = press = {id: e.pointerId, x: e.clientX, y: e.clientY, bar, tr, target: e.target};
+    p.timer = setTimeout(() => {
+      if (press !== p) return;
+      press = null;
+      navigator.vibrate?.(10);
+      if (p.tr) return newTaskAt(p.tr, p.x);
+      const t = S.tasks.find(x => x.id === p.bar.dataset.id);
+      if (t && p.bar.isConnected) { startDrag(t, p.bar, p.target, p.x, p.id); drag.touch = true; }
+    }, LONG_MS);
+    return;
+  }
+  if (!bar || e.button !== 0) return;
   const t = S.tasks.find(x => x.id === bar.dataset.id); if (!t) return;
   e.preventDefault();
-  const mode = t.milestone ? 'move' : e.target.classList.contains('l') ? 'l' : e.target.classList.contains('r') ? 'r' : 'move';
-  drag = {t, bar, mode, x0: e.clientX, s0: t.start, e0: t.end, moved: false};
-  bar.setPointerCapture(e.pointerId);
-  bar.classList.add('dragging');
+  startDrag(t, bar, e.target, e.clientX, e.pointerId);
 });
+// Once a touch drag has started, stop the browser from scrolling under the finger.
+canvas.addEventListener('touchmove', e => { if (drag) e.preventDefault(); }, {passive: false});
+canvas.addEventListener('contextmenu', e => { if (drag || press) e.preventDefault(); });
 addEventListener('pointermove', e => {
+  if (press && e.pointerId === press.id && Math.hypot(e.clientX - press.x, e.clientY - press.y) > SLOP) { clearTimeout(press.timer); press = null; }
   if (!drag) return;
   const dx = e.clientX - drag.x0;
   if (Math.abs(dx) > 3) drag.moved = true;
@@ -1294,19 +1359,37 @@ addEventListener('pointermove', e => {
   if (drag.mode === 'move') { t.start = addDays(s0, dd); t.end = addDays(e0, dd); }
   else if (drag.mode === 'l') { const s = addDays(s0, dd); t.start = s > e0 ? e0 : s; }
   else { const en = addDays(e0, dd); t.end = en < s0 ? s0 : en; }
-  const a = diff(S.range.start, t.start), b = diff(S.range.start, t.end);
+  const vs = V().start, a = Math.max(0, diff(vs, t.start)), b = diff(vs, t.end);
   if (t.milestone) bar.style.left = `${a * dw + dw / 2 - 11}px`;
   else { bar.style.left = `${a * dw}px`; bar.style.width = `${Math.max((b - a + 1) * dw, 8)}px`; }
   showTip(t, e);
 });
-addEventListener('pointerup', () => {
-  if (!drag) return;
-  const {t, moved, bar} = drag; drag = null;
-  bar.classList.remove('dragging');
-  if (moved) { save(); render(); toast(t.milestone ? `${t.title} → ${fmtY(t.end)}` : `${t.title}: ${fmt(t.start)} – ${fmt(t.end)}`); }
-  else { hideTip(); openTask(t.id); }
+function flushRemote(moved) {
   if (pendingRemote && !moved) { const d = pendingRemote; pendingRemote = null; applyRemote(d); }
   else pendingRemote = null;  // our drag wins; it was just pushed
+}
+addEventListener('pointerup', e => {
+  if (press && e.pointerId === press.id) {
+    // Quick tap (no long-press, no scroll): open the task.
+    const p = press; clearTimeout(p.timer); press = null;
+    if (p.bar && p.bar.isConnected) openTask(p.bar.dataset.id);
+    return;
+  }
+  if (!drag) return;
+  const {t, moved, bar, touch} = drag; drag = null;
+  bar.classList.remove('dragging');
+  if (touch) hideTip();
+  if (moved) { save(); render(); toast(t.milestone ? `${t.title} → ${fmtY(t.end)}` : `${t.title}: ${fmt(t.start)} – ${fmt(t.end)}`); }
+  else if (!touch) { hideTip(); openTask(t.id); }  // a long-press released without moving just cancels
+  flushRemote(moved);
+});
+addEventListener('pointercancel', e => {
+  if (press && e.pointerId === press.id) { clearTimeout(press.timer); press = null; }  // the browser took over to scroll
+  if (!drag) return;
+  const {t, s0, e0} = drag; drag = null;
+  t.start = s0; t.end = e0;  // cancelled: put the bar back
+  hideTip(); render();
+  flushRemote(false);
 });
 
 /* ---------- tooltip ---------- */
@@ -1331,8 +1414,13 @@ function showTip(t, e) {
   tip.classList.add('show');
 }
 const hideTip = () => tip.classList.remove('show');
+// Touch screens fire fake mousemoves after a tap — no hover tooltips for fingers.
+let touchAt = 0;
+const touchSeen = () => { touchAt = Date.now(); hideTip(); };
+addEventListener('touchstart', touchSeen, {passive: true});
+addEventListener('touchend', () => { touchAt = Date.now(); }, {passive: true});
 canvas.addEventListener('mousemove', e => {
-  if (drag || document.body.classList.contains('shot')) return;
+  if (drag || document.body.classList.contains('shot') || Date.now() - touchAt < 1000) return;
   const bar = e.target.closest('.bar');
   const t = bar && S.tasks.find(x => x.id === bar.dataset.id);
   t ? showTip(t, e) : hideTip();
@@ -1602,6 +1690,7 @@ $('#settingsBtn').onclick = () => {
   $('#sStart').value = S.range.start; $('#sEnd').value = S.range.end;
   $('#sOnshape').value = S.links.onshape; $('#sNotebook').value = S.links.notebook;
   setSeg('sTheme', S.ui.theme);
+  syncDelBtns();
   setDlg.showModal();
 };
 for (const [id, k] of [['sOnshape', 'onshape'], ['sNotebook', 'notebook']]) {
@@ -1643,6 +1732,25 @@ $('#sFile').onchange = e => {
   }).catch(() => toast('That file doesn’t look like a planner export')).finally(() => { e.target.value = ''; });
 };
 $('#sClear').onclick = () => { if (confirm(`Erase all members and tasks${syncReady ? ' for everyone on the team' : ''}? This cannot be undone (export first if unsure).`)) { const ui = S.ui, logo = S.team.logo; S = blank(); S.team.logo = logo; S.ui = {...ui, collapsed: {}, hidden: {}}; save(); render(); setDlg.close(); openMembers(); } };
+function syncDelBtns() {
+  const n = olderCount();
+  $('#sDelOld').hidden = !n;
+  $('#sDelOld').textContent = `Delete old tasks (${n})`;
+  $('#sDelOld').title = `Permanently delete tasks that ended more than ${RECENT_DAYS} days ago`;
+  $('#sDelAll').disabled = !S.tasks.length;
+}
+$('#sDelOld').onclick = () => {
+  const c = recentCutoff(), n = olderCount(); if (!n) return syncDelBtns();
+  if (!confirm(`Permanently delete ${plural(n, 'task')} that ended before ${fmtY(c)} (more than ${RECENT_DAYS} days ago)?\n\nThis deletes them for everyone on the team and cannot be undone (export first if unsure).`)) return;
+  S.tasks = S.tasks.filter(t => t.end >= c); save(); render(); syncDelBtns();
+  toast(`Deleted ${plural(n, 'old task')}`);
+};
+$('#sDelAll').onclick = () => {
+  const n = S.tasks.length; if (!n) return syncDelBtns();
+  if (!confirm(`Delete all ${plural(n, 'task')}?\n\nMembers, subsystems and settings are kept. This deletes the tasks for everyone on the team and cannot be undone (export first if unsure).`)) return;
+  S.tasks = []; save(); render(); syncDelBtns();
+  toast(`Deleted ${plural(n, 'task')}`);
+};
 $('#sPrint').onclick = () => { setDlg.close(); setShot(true); setTimeout(() => window.print(), 150); };
 
 for (const d of document.querySelectorAll('dialog')) {
@@ -1678,7 +1786,7 @@ function picUpdate() {
   const n = ms.indexOf(to) - ms.indexOf(from) + 1;
   for (const b of $('#picPreset').children) b.classList.toggle('on', b.dataset.v === picChoice);
   const r = picRange();
-  const count = S.tasks.filter(t => t.end >= r.start && t.start <= r.end).length;
+  const count = S.tasks.filter(t => isRecent(t) && t.end >= r.start && t.start <= r.end).length;
   $('#picNote').textContent = `${plural(n, 'month')} · ${fmtY(r.start)} – ${fmtY(r.end)} · ${plural(count, 'task')}`;
 }
 function picPreset(v) {
