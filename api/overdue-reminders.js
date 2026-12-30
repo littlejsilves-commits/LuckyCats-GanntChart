@@ -208,6 +208,16 @@ async function run({ dry }) {
         if (!(t.end < today && t.end >= earliest)) continue;
         if (t.id == null || t.claimedBy == null) continue;
         if (!Array.isArray(t.memberIds) || !t.memberIds.includes(t.claimedBy)) continue;
+        // Taken after the deadline had already passed: they didn't miss it, so no email.
+        if (typeof t.claimedAt === 'string') {
+          const at = new Date(t.claimedAt);
+          if (!isNaN(at)) {
+            let claimedDay;
+            try { claimedDay = new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(at); }
+            catch (e) { claimedDay = at.toISOString().slice(0, 10); }
+            if (claimedDay > t.end) continue;
+          }
+        }
         const list = byMember.get(t.claimedBy) || [];
         if (list.some((x) => String(x.id) === String(t.id))) continue; // duplicate task id
         list.push(t);
