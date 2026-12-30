@@ -471,8 +471,10 @@ body.mine .nav,body.mine #zoomSeg,body.mine #groupSeg,body.mine .subbar,body.min
 @media (max-width:640px), (max-height:540px){
   html,body{height:auto}
   body{display:block;overflow-x:hidden;overflow-y:auto;min-height:100vh;min-height:100dvh}
-  .board{height:calc(100vh - 64px);height:calc(100dvh - 64px - env(safe-area-inset-top));min-height:340px}
-  .scroller{overscroll-behavior-x:contain;overscroll-behavior-y:auto}
+  /* chart is only as tall as its rows (up to one screen), so a short list doesn't leave a big blank box */
+  .board{height:auto;min-height:0}
+  .card{height:auto}
+  .scroller{height:auto;max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px - env(safe-area-inset-top));overscroll-behavior-x:contain;overscroll-behavior-y:auto}
   #mine{overflow:visible}
 }
 
@@ -2238,11 +2240,24 @@ const recentCutoff = () => addDays(TODAY, -RECENT_DAYS);
 const isRecent = t => !S.ui.recentOnly || t.end >= recentCutoff();
 const olderCount = () => S.tasks.filter(t => t.end < recentCutoff()).length;
 // Visible date range of the timeline. S.range stays the saved season (a screenshot range swaps it temporarily).
+// With "Recent only" on, the timeline is trimmed to the weeks that actually have work in them
+// (from the earliest recent task, at most 30 days back, to a few weeks past the last deadline)
+// so phones don't show screens of empty grid. Cached per render; render() clears it.
+let vCache = null;
+const monday = d => addDays(d, -((new Date(parse(d)).getUTCDay() + 6) % 7));
 function V() {
   const r = S.range;
   if (!S.ui.recentOnly || shotRange) return r;
-  const c = recentCutoff(), s = addDays(c, -((new Date(parse(c)).getUTCDay() + 6) % 7));  // Monday on/before the cutoff
-  return s > r.start && s < r.end ? {start: s, end: r.end} : r;
+  if (vCache) return vCache;
+  const cut = recentCutoff(), ts = S.tasks.filter(isRecent);
+  let first = addDays(TODAY, -7), last = addDays(TODAY, 42);
+  for (const t of ts) { if (t.start < first) first = t.start; if (t.end > last) last = t.end; }
+  if (first < cut) first = cut;
+  let start = monday(first), end = addDays(monday(addDays(last, 14)), 6);  // through the Sunday ~2 weeks after
+  if (start < r.start) start = r.start;
+  if (end > r.end) end = r.end;
+  vCache = start < end ? {start, end} : r;
+  return vCache;
 }
 const totalDays = () => { const v = V(); return diff(v.start, v.end) + 1; };
 const avgProgress = ts => ts.length ? Math.round(ts.reduce((a, t) => a + (t.status === 'done' ? 100 : +t.progress), 0) / ts.length) : 0;
@@ -2263,6 +2278,7 @@ function computeDW() {
 
 /* ---------- render ---------- */
 function render() {
+  vCache = null;
   applyTheme();
   computeDW();
   document.body.classList.toggle('mine', S.ui.view === 'mine');
@@ -3537,24 +3553,44 @@ requestAnimationFrame(() => scrollToDate(TODAY, .12, false));
 })();
 </script>
 <script>
-// iPhone keyboard: iOS doesn't shrink the page when the keyboard opens, so popups pinned to the bottom
-// end up hidden behind it. Track the visible area and keep the focused field in view.
+// iPhone keyboard fixes.
+// 1) Safari puts the cursor in the first text box when a popup opens, which pops the keyboard up and
+//    shoves the popup off screen. On touch screens, open popups with nothing focused instead.
+// 2) iOS doesn't shrink the page for the keyboard, so while typing in a popup we pin the popup to the
+//    visible area above the keyboard (html.kb + --vvh/--vvtop) and keep the field centred.
 (() => {
-  const vv = window.visualViewport, root = document.documentElement;
-  if (!vv) return;
+  const touch = matchMedia('(hover:none)').matches || navigator.maxTouchPoints > 0;
+  const root = document.documentElement, vv = window.visualViewport;
+  const isField = el => el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) && !/^(checkbox|radio|range|button|submit|color|file)$/.test(el.type);
+  if (touch && window.HTMLDialogElement) {
+    const show = HTMLDialogElement.prototype.showModal;
+    HTMLDialogElement.prototype.showModal = function () {
+      if (!this.hasAttribute('tabindex')) this.setAttribute('tabindex', '-1');
+      this.setAttribute('autofocus', '');          // newer Safari/Chrome focus the dialog itself
+      show.call(this);
+      const a = document.activeElement;            // older Safari still focuses the first field
+      if (isField(a) && this.contains(a)) { a.blur(); this.focus({preventScroll: true}); }
+    };
+  }
+  let typing = false;
   const update = () => {
-    const kb = innerHeight - vv.height > 120;
-    root.classList.toggle('kb', kb);
-    root.style.setProperty('--vvh', vv.height + 'px');
-    root.style.setProperty('--vvtop', vv.offsetTop + 'px');
+    const h = vv ? vv.height : innerHeight, top = vv ? vv.offsetTop : 0;
+    const base = Math.max(root.clientHeight, innerHeight);
+    root.classList.toggle('kb', typing || base - h > 120);
+    root.style.setProperty('--vvh', h + 'px');
+    root.style.setProperty('--vvtop', top + 'px');
   };
-  vv.addEventListener('resize', update);
-  vv.addEventListener('scroll', update);
+  if (vv) { vv.addEventListener('resize', update); vv.addEventListener('scroll', update); }
+  addEventListener('resize', update);
   update();
   document.addEventListener('focusin', e => {
     const el = e.target;
-    if (!el.closest || !el.closest('dialog') || !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return;
-    setTimeout(() => { update(); el.scrollIntoView({block: 'center', behavior: 'smooth'}); }, 320);
+    if (!touch || !isField(el) || !el.closest('dialog')) return;
+    typing = true; update();
+    setTimeout(() => { update(); el.scrollIntoView({block: 'center'}); }, 350);
+  });
+  document.addEventListener('focusout', () => {
+    setTimeout(() => { if (!isField(document.activeElement)) { typing = false; update(); } }, 200);
   });
 })();
 </script>
