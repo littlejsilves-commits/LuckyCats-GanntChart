@@ -137,7 +137,7 @@
   <main>
     <p class="eyebrow">Privacy Policy</p>
     <h1>Your privacy</h1>
-    <p class="meta">Effective date: December 30, 2026</p>
+    <p class="meta">Effective date: December 30, 2026 &middot; Last updated: December 30, 2026</p>
     <p class="lede">The Lucky Cats Planner is a free season planner made by the Lucky Cats team (VEX robotics team 20850C, a middle school team in AOE Robotics Club). We are a student team, not a company. This page explains, in plain language, what information the planner keeps, why, and what you can do about it.</p>
 
     <div class="card">
@@ -180,6 +180,11 @@
       <li>Links you add</li>
       <li>A team logo image, if someone uploads one</li>
     </ul>
+    <h3>Deadline reminder emails</h3>
+    <ul>
+      <li>Your choice of whether you want deadline reminder emails (on unless you turn it off)</li>
+      <li>A small log of reminder emails we've sent: which team and task, the task's deadline, the email address it went to, and when it was sent. This is only used so you don't get the same reminder twice.</li>
+    </ul>
     <h3>On your own device</h3>
     <p>Your browser saves a copy of the planner and your view settings (using something called <em>localStorage</em>) so the page loads quickly. This stays on your device. You can clear it by clearing your browser's site data.</p>
     <h3>What we do <em>not</em> collect</h3>
@@ -196,6 +201,7 @@
       <li><strong>To sign you in</strong> and keep your account secure.</li>
       <li><strong>To run teams</strong>, so owners can invite people and members can see the team's plan.</li>
       <li><strong>To save the planner</strong>, so your team's work is there next time and is shared with your teammates.</li>
+      <li><strong>To remind you about missed deadlines.</strong> Once a day, our server reads each team's planner to find tasks that are past their deadline and not marked done. If you took one of those tasks yourself, it sends you one reminder email about it.</li>
     </ul>
     <p>That's it. We don't use your information for advertising or to build a profile about you.</p>
 
@@ -203,22 +209,30 @@
     <ul>
       <li><strong>Your teammates.</strong> People in a team you join can see your name and email address, and everything typed into that team's planner.</li>
       <li><strong>Team owners.</strong> The owner of a team can see who is in the team and who has been invited.</li>
-      <li><strong>Google.</strong> We use Google Firebase (Authentication and Cloud Firestore) to run the planner. Google stores and processes the data for us as our infrastructure provider.</li>
+      <li><strong>Google.</strong> We use Google Firebase (Authentication and Cloud Firestore) to run the planner. Google stores and processes the data for us as our infrastructure provider. Reminder emails are sent through Google's Gmail servers.</li>
+      <li><strong>Vercel.</strong> The planner website is hosted by Vercel, which also runs the once-a-day reminder job. Like any web host, Vercel receives your device's IP address and basic request information (for example, which page was loaded and when) and keeps it in its logs for a short time.</li>
       <li><strong>The Lucky Cats team.</strong> The students and adults who maintain the planner may be able to access stored data when needed to fix problems, keep the service safe, or respond to a request from you or your parent.</li>
     </ul>
     <p>We never sell your information, and we don't share it with anyone else, unless the law requires it.</p>
     <h3>Email</h3>
-    <p>The planner does not send marketing emails. When a team owner invites you, the owner sends that invite from their own email app. The only email the system sends is the sign-in link, and only when you ask for one.</p>
+    <p>The planner does not send marketing emails. When a team owner invites you, the owner sends that invite from their own email app. The system sends only two kinds of email:</p>
+    <ul>
+      <li><strong>Sign-in links</strong>, only when you ask for one.</li>
+      <li><strong>Deadline reminders.</strong> If you took a task yourself and its deadline passes without it being marked done, you get one email about it from the team's Gmail account, sent through Google's mail servers. You get at most one email per task (another one only if the deadline is moved and missed again). Tasks someone else assigned to you don't send reminders.</li>
+    </ul>
+    <p><strong>To turn off reminder emails:</strong> open the planner, go to your account, and turn off deadline emails.</p>
     <h3>Files loaded from other websites</h3>
     <p>To work and look nice, the planner loads files from a few other services: Google Firebase (from gstatic.com), jsDelivr (a tool for saving the chart as an image), Fontshare and Google Fonts (for fonts), and Google's favicon service (for the Onshape icon). Like any website, these services may see your device's IP address when they send those files. Their own privacy policies apply to that.</p>
 
     <h2 id="where">4. Where it is stored</h2>
-    <p>Account and team data is stored in Google Cloud Firestore and Firebase Authentication, which run on Google's servers. Google may store this data in data centers in the United States or other countries. A cached copy of the planner is also stored in your own browser.</p>
+    <p>Account and team data is stored in Google Cloud Firestore and Firebase Authentication, which run on Google's servers. Google may store this data in data centers in the United States or other countries. The reminder-email log and your reminder setting are stored in Firestore too. The website and the daily reminder job run on Vercel's servers, which may also be in the United States or other countries. A cached copy of the planner is also stored in your own browser.</p>
 
     <h2 id="how-long">5. How long we keep it</h2>
     <ul>
       <li>Your account information is kept until you delete your account.</li>
       <li>A team's planner content is kept until the team owner deletes the team (or the owner deletes their account, which also deletes teams they own).</li>
+      <li>The reminder-email log is kept so we don't send repeats. You can ask us to delete your entries at any time.</li>
+      <li>Vercel keeps its request logs for a limited time, following Vercel's own retention policies.</li>
       <li>After something is deleted, copies may remain in Google's backups for a limited time, following Google's own retention policies.</li>
     </ul>
 
@@ -227,6 +241,7 @@
     <ul>
       <li><strong>Decline an invite</strong> you don't want.</li>
       <li><strong>Leave a team</strong> at any time.</li>
+      <li><strong>Turn off deadline reminder emails</strong> in your account settings.</li>
       <li><strong>Delete your account.</strong> This removes you from all teams, deletes any teams you own (including their planner content), and deletes your sign-in account.</li>
     </ul>
     <h3>Things you can ask us to do</h3>

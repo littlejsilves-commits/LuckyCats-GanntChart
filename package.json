@@ -1,0 +1,12 @@
+{
+  "name": "lucky-cats-planner",
+  "private": true,
+  "description": "Static planner site plus one Vercel serverless function (api/overdue-reminders.js).",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.7.0",
+    "nodemailer": "^6.9.16"
+  }
+}

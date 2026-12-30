@@ -1,0 +1,5 @@
+.env*
+*service-account*.json
+*firebase-adminsdk*.json
+.claude
+.DS_Store

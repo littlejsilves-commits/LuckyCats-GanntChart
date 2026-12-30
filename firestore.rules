@@ -15,6 +15,8 @@ rules_version = '2';
 //   teams/{teamId}/plan/main   {data: string (planner JSON), at, by}
 //   joinLinks/{code}           {teamId, teamName, ownerName}
 //   planners/{code}            legacy team-code docs (read-only, for one-time import)
+//   users/{uid}                {emailReminders: bool}   (own settings; missing = reminders on)
+//   reminderLog/{id}           server-only log of reminder emails (no client access)
 //
 // Anything not matched below is denied.
 
@@ -203,5 +205,20 @@ service cloud.firestore {
     match /planners/{code} {
       allow get: if signedIn();
     }
+
+    // ---- per-account settings: you can read and write only your own doc, and it may only
+    // hold the emailReminders switch (a true/false value). No listing other people's docs.
+    match /users/{userId} {
+      function isMe() { return signedIn() && uid() == userId; }
+      allow get: if isMe();
+      allow create, update: if isMe()
+        && request.resource.data.keys().hasOnly(['emailReminders'])
+        && request.resource.data.emailReminders is bool;
+      allow delete: if isMe();
+    }
+
+    // ---- reminderLog/{id}: written only by the daily reminder job (Firebase Admin SDK, which
+    // bypasses these rules). There is deliberately no match block for it here, so every
+    // client read and write is denied.
   }
 }
