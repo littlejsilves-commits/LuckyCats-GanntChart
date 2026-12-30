@@ -1,6 +1,6 @@
 // Lucky Cats Planner service worker: makes the home-screen app open fast and work offline.
 // Bump VERSION whenever this file's caching rules change.
-const VERSION = 'lc-v2';
+const VERSION = 'lc-v3';
 const SHELL = ['/', '/index.html', '/privacy.html', '/terms.html', '/manifest.webmanifest',
   '/favicon.png', '/luckycatslogo.png', '/icons/icon-192.png', '/icons/apple-touch-icon.png'];
 // Versioned third-party files the page loads; safe to keep once fetched.

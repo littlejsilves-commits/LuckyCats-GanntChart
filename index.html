@@ -553,11 +553,13 @@ body.mine .nav,body.mine #zoomSeg,body.mine #groupSeg,body.mine .subbar,body.min
   .legend{padding:6px 16px calc(96px + env(safe-area-inset-bottom));gap:8px 14px}
 
   /* dialogs become bottom sheets */
-  dialog{width:100%!important;max-width:100%;margin:auto 0 0;max-height:92vh;max-height:92dvh;border-radius:22px 22px 0 0}
+  /* pinned to the bottom of the SCREEN explicitly — iPhone Safari otherwise drops the popup below the page content */
+  dialog{width:100%!important;max-width:100%;margin:0;max-height:92vh;max-height:92dvh;border-radius:22px 22px 0 0}
+  dialog[open]{position:fixed;top:auto;bottom:0;left:0;right:0;transform:none}
   dialog[open]{animation:sheet .4s var(--ease)}
   dialog[open]::before{content:"";flex:none;width:36px;height:5px;border-radius:3px;background:var(--line2);margin:8px auto 0}
   /* keyboard open (html.kb, set from visualViewport): the sheet fills exactly the visible area above the keyboard */
-  html.kb dialog[open]{inset:var(--vvtop,0px) 0 auto 0;margin:0;height:var(--vvh,100dvh);max-height:var(--vvh,100dvh);border-radius:0;animation:none}
+  html.kb dialog[open]{top:var(--vvtop,0px);bottom:auto;left:0;right:0;margin:0;height:var(--vvh,100dvh);max-height:var(--vvh,100dvh);border-radius:0;animation:none}
   html.kb dialog[open]::before{display:none}
   html.kb .dlg-foot{padding-bottom:10px}
   .dlg-head{padding:12px 18px 4px}
