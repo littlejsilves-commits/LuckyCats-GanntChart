@@ -1,0 +1,207 @@
+rules_version = '2';
+
+// Lucky Cats Planner — Firestore security rules.
+// Paste this whole file into Firebase console -> Firestore Database -> Rules, then Publish.
+//
+// Data model
+//   teams/{teamId}
+//     name, ownerUid, ownerName, createdAt
+//     memberUids:    [uid]                                  (for "my teams" queries)
+//     members:       {uid: {name, email, role, joinedAt}}   (role is 'owner' | 'member')
+//     invitedEmails: [lowercase email]                      (pending email invites)
+//     removedUids:   [uid]                                  (cannot rejoin by link)
+//     linkCode:      string | null                          (current invite-link code)
+//     joinVia:       string                                 (set by link joiners; must equal linkCode)
+//   teams/{teamId}/plan/main   {data: string (planner JSON), at, by}
+//   joinLinks/{code}           {teamId, teamName, ownerName}
+//   planners/{code}            legacy team-code docs (read-only, for one-time import)
+//
+// Anything not matched below is denied.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    // Google and email-link accounts both have verified emails. Missing fields make this false.
+    function verified() {
+      return signedIn() && request.auth.token.email_verified == true && request.auth.token.email is string;
+    }
+    function myEmail() { return request.auth.token.email.lower(); }
+    function teamPath(teamId) { return /databases/$(database)/documents/teams/$(teamId); }
+    function linkPath(code) { return /databases/$(database)/documents/joinLinks/$(code); }
+    function shortStr(s, max) { return s is string && s.size() <= max; }
+
+    match /teams/{teamId} {
+      function before() { return resource.data; }
+      function after() { return request.resource.data; }
+      function changed() { return after().diff(before()).affectedKeys(); }
+      function memberDiff() { return after().members.diff(before().members); }
+
+      function isMember() { return signedIn() && uid() in before().memberUids; }
+      function isOwner() { return signedIn() && before().ownerUid == uid(); }
+      function isInvited() { return verified() && myEmail() in before().invitedEmails; }
+
+      function validTeamName(n) { return n is string && n.size() > 0 && n.size() <= 80; }
+      function validEntry(e, role) {
+        return e is map
+          && e.keys().hasOnly(['name', 'email', 'role', 'joinedAt'])
+          && shortStr(e.name, 80) && shortStr(e.email, 254) && e.role == role;
+      }
+      // The entry a joining user adds for themselves: their own verified email, role 'member'.
+      function validSelfJoinEntry() {
+        let e = after().members[uid()];
+        return validEntry(e, 'member') && e.email == myEmail() && e.joinedAt == request.time;
+      }
+      // memberUids and the keys of members always describe the same people, with no duplicates.
+      function membersConsistent() {
+        return after().members.keys().toSet() == after().memberUids.toSet()
+          && after().memberUids.size() == after().members.size();
+      }
+      // memberUids gains exactly the caller; members gains exactly the caller's entry.
+      function addsOnlyMe() {
+        return after().memberUids.toSet() == before().memberUids.toSet().union([uid()].toSet())
+          && after().memberUids.size() == before().memberUids.size() + 1
+          && memberDiff().addedKeys() == [uid()].toSet()
+          && memberDiff().changedKeys().size() == 0
+          && memberDiff().removedKeys().size() == 0;
+      }
+
+      // ---- read: members, plus people with a pending email invite (so they can see who invited them).
+      allow read: if isMember() || isInvited();
+
+      // ---- create: caller is the sole owner and sole member; nothing else pre-filled.
+      allow create: if signedIn()
+        && after().keys().hasOnly(['name', 'ownerUid', 'ownerName', 'memberUids', 'members',
+                                   'invitedEmails', 'removedUids', 'linkCode', 'createdAt'])
+        && after().keys().hasAll(['name', 'ownerUid', 'ownerName', 'memberUids', 'members',
+                                  'invitedEmails', 'removedUids', 'linkCode', 'createdAt'])
+        && validTeamName(after().name)
+        && shortStr(after().ownerName, 80)
+        && after().ownerUid == uid()
+        && after().memberUids == [uid()]
+        && after().members.keys().hasOnly([uid()])
+        && validEntry(after().members[uid()], 'owner')
+        && after().members[uid()].joinedAt == request.time
+        && after().invitedEmails == []
+        && after().removedUids == []
+        && after().linkCode == null
+        && after().createdAt == request.time;
+
+      // ---- owner edits: rename, invite/cancel emails, set/clear the link code, remove members.
+      // ownerUid and joinVia can never change. The owner can only REMOVE people (never add
+      // anyone directly), must stay a member, and can only edit their own member entry.
+      function ownerUpdate() {
+        return isOwner()
+          && changed().hasOnly(['name', 'ownerName', 'linkCode', 'invitedEmails', 'removedUids',
+                                'memberUids', 'members'])
+          && validTeamName(after().name)
+          && shortStr(after().ownerName, 80)
+          && (after().linkCode == null
+              || (after().linkCode is string && after().linkCode.size() >= 20 && after().linkCode.size() <= 64))
+          && after().invitedEmails is list && after().invitedEmails.size() <= 200
+          && after().removedUids is list && after().removedUids.size() <= 500
+          && before().memberUids.toSet().hasAll(after().memberUids)
+          && uid() in after().memberUids
+          && membersConsistent()
+          && memberDiff().addedKeys().size() == 0
+          && memberDiff().changedKeys().hasOnly([uid()])
+          && validEntry(after().members[uid()], 'owner');
+      }
+
+      // ---- accept an email invite: verified email must be invited. Adds only yourself, removes
+      // your email from invitedEmails and your uid from removedUids (re-invite after removal).
+      function emailJoin() {
+        return isInvited()
+          && !(uid() in before().memberUids)
+          && changed().hasOnly(['memberUids', 'members', 'invitedEmails', 'removedUids'])
+          && addsOnlyMe()
+          && validSelfJoinEntry()
+          && after().invitedEmails.toSet() == before().invitedEmails.toSet().difference([myEmail()].toSet())
+          && after().removedUids.toSet() == before().removedUids.toSet().difference([uid()].toSet());
+      }
+
+      // ---- accept an invite link: joinVia must equal the team's current linkCode, and that
+      // joinLinks doc must exist and point at this team. Removed users are refused.
+      function linkJoin() {
+        return signedIn()
+          && !(uid() in before().memberUids)
+          && !(uid() in before().removedUids)
+          && changed().hasOnly(['memberUids', 'members', 'joinVia'])
+          && before().linkCode is string
+          && after().joinVia == before().linkCode
+          && exists(linkPath(after().joinVia))
+          && get(linkPath(after().joinVia)).data.teamId == teamId
+          && addsOnlyMe()
+          && validSelfJoinEntry();
+      }
+
+      // ---- decline an email invite: remove only your own email.
+      function declineInvite() {
+        return isInvited()
+          && changed().hasOnly(['invitedEmails'])
+          && after().invitedEmails.toSet() == before().invitedEmails.toSet().difference([myEmail()].toSet());
+      }
+
+      // ---- leave: a non-owner member removes only themselves.
+      function leaveTeam() {
+        return isMember()
+          && before().ownerUid != uid()
+          && changed().hasOnly(['memberUids', 'members'])
+          && after().memberUids.toSet() == before().memberUids.toSet().difference([uid()].toSet())
+          && memberDiff().removedKeys() == [uid()].toSet()
+          && memberDiff().addedKeys().size() == 0
+          && memberDiff().changedKeys().size() == 0;
+      }
+
+      allow update: if ownerUpdate() || emailJoin() || linkJoin() || declineInvite() || leaveTeam();
+
+      // ---- delete: owner only (the app also deletes plan/main and the joinLinks doc in the same batch).
+      allow delete: if isOwner();
+
+      // ---- the shared planner: members read and write; only data/at/by; size-bounded.
+      match /plan/{docId} {
+        function memberOfTeam() { return signedIn() && uid() in get(teamPath(teamId)).data.memberUids; }
+        allow read: if docId == 'main' && memberOfTeam();
+        allow create, update: if docId == 'main' && memberOfTeam()
+          && request.resource.data.keys().hasOnly(['data', 'at', 'by'])
+          && request.resource.data.data is string
+          && request.resource.data.data.size() <= 900000
+          && request.resource.data.at == request.time
+          && request.resource.data.by == uid();
+        // get() sees the state before a batch, so this works in the same batch that deletes the team.
+        allow delete: if signedIn() && get(teamPath(teamId)).data.ownerUid == uid();
+      }
+    }
+
+    // ---- invite links: anyone signed in who has the (unguessable) code may read it; no listing.
+    match /joinLinks/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      // Created by the team owner in the same batch that sets teams/{teamId}.linkCode to this code.
+      allow create: if signedIn()
+        && code.size() >= 20 && code.size() <= 64
+        && request.resource.data.keys().hasOnly(['teamId', 'teamName', 'ownerName'])
+        && request.resource.data.teamId is string
+        && shortStr(request.resource.data.teamName, 80)
+        && shortStr(request.resource.data.ownerName, 80)
+        && getAfter(teamPath(request.resource.data.teamId)).data.ownerUid == uid()
+        && getAfter(teamPath(request.resource.data.teamId)).data.linkCode == code;
+      // Owner may refresh the display names (after a rename); teamId can never change.
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['teamName', 'ownerName'])
+        && shortStr(request.resource.data.teamName, 80)
+        && shortStr(request.resource.data.ownerName, 80)
+        && get(teamPath(resource.data.teamId)).data.ownerUid == uid();
+      // Owner deletes (reset / turn off / delete team). Orphans of a deleted team may be cleaned up.
+      allow delete: if signedIn()
+        && (!exists(teamPath(resource.data.teamId))
+            || get(teamPath(resource.data.teamId)).data.ownerUid == uid());
+    }
+
+    // ---- legacy team-code planners: one-time import only. No writes, no listing.
+    match /planners/{code} {
+      allow get: if signedIn();
+    }
+  }
+}

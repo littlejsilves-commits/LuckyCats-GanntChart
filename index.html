@@ -633,6 +633,75 @@ body.capturing #exitShot{display:none}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style>
+<style id="acct-css">
+/* ---------- Accounts & teams ---------- */
+#acctSlot{order:99;display:flex;align-items:center}
+.acct-btn{border:0;background:transparent;padding:0;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;position:relative}
+.acct-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-size:13px;font-weight:700;letter-spacing:.02em;box-shadow:var(--shadow)}
+.acct-av.lg{width:48px;height:48px;font-size:17px;flex:none}
+.acct-dot{position:absolute;top:5px;right:5px;width:11px;height:11px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--bg)}
+#gate{position:fixed;inset:0;z-index:150;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--bg);display:flex;justify-content:center;align-items:flex-start;padding:max(24px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+#gate[hidden]{display:none}
+.gate-card{width:min(440px,100%);margin:auto 0;background:var(--surface);border-radius:22px;box-shadow:var(--shadow);padding:28px 22px 18px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.gate-logo{width:96px;height:96px;object-fit:contain}
+.gate-title{margin:0;font-size:24px;letter-spacing:-.02em}
+.gate-body{width:100%;display:flex;flex-direction:column;gap:12px;text-align:left}
+.gate-body p{margin:0}
+.gate-lead{text-align:center;color:var(--sec)}
+.gate-fine{font-size:12.5px;text-align:center}
+.gate-fine a,.gate-links a,.acct-legal{color:var(--accent);text-decoration:none}
+.gate-links{display:flex;gap:10px;font-size:13px;padding-top:6px}
+.gate-links a{min-height:44px;display:inline-flex;align-items:center}
+.gate-or{text-align:center;font-size:12.5px}
+.gate-note{background:var(--field);border-radius:12px;padding:12px 14px;font-size:14px}
+.gate-body input[type=email],.gate-body input[type=text],.gate-body input:not([type]){border:0;outline:0;background:var(--field);border-radius:12px;padding:11px 14px;font-size:16px;color:var(--text);width:100%;min-height:44px}
+.gate-body input:focus{box-shadow:0 0 0 3.5px color-mix(in srgb,var(--accent) 35%,transparent)}
+.gate-form{display:flex;flex-direction:column;gap:8px}
+.gate-body .btn,.acctdlg .btn{min-height:44px;font-size:15px;padding:10px 18px}
+.gate-wide{width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+.gate-age{display:flex;flex-direction:column;gap:8px}
+.gate-age-q{font-weight:650;font-size:14px}
+.acct-choices{display:flex;flex-direction:column;gap:8px}
+.gate-opt,.acctdlg .dlg-body .acct-choice{display:flex;flex-direction:row;align-items:center;gap:12px;min-height:44px;padding:10px 14px;border-radius:12px;background:var(--field);font-size:15px;font-weight:550;color:var(--text);cursor:pointer}
+.acctdlg .dlg-body .acct-choice{background:color-mix(in srgb,var(--field) 70%,transparent)}
+.acct-choice span{display:flex;flex-direction:column;gap:2px}
+.acct-choice small{font-size:12px;font-weight:450}
+.gate-opt input,.acctdlg .dlg-body .acct-choice input[type=radio]{width:20px;height:20px;margin:0;flex:none;accent-color:var(--accent);padding:0}
+.acctdlg .dlg-body input:not([type=checkbox]):not([type=range]):not([type=radio]){font-size:16px;min-height:44px}
+.acctdlg .dlg-foot{flex-wrap:wrap}
+.acctdlg .x{width:36px;height:36px}
+.acct-legal{font-size:13px;min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
+.acct-me{display:flex;align-items:center;gap:12px;min-width:0}
+.acct-me b{display:block;font-size:16px}
+.acct-me div{min-width:0}
+.acct-me small,.acct-row small{display:block;color:var(--muted);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct-list{display:flex;flex-direction:column;gap:6px}
+.acct-row{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border-radius:12px;background:var(--field);border:0;text-align:left;width:100%;color:var(--text)}
+.acct-row > div{flex:1;min-width:0}
+.acct-row b{display:block;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct-row.on{box-shadow:inset 0 0 0 2px var(--accent)}
+.acct-row .btn{flex:none}
+.acct-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);flex:none}
+.acct-check{color:var(--accent);font-weight:800;flex:none}
+.acct-text{font-size:15px;line-height:1.45;color:var(--text)}
+.acct-text p{margin:0 0 8px}
+.acct-invite{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:14px;background:var(--field)}
+.acct-linkbox{font-size:13px;word-break:break-all;background:var(--surface);border-radius:10px;padding:10px 12px;user-select:all;-webkit-user-select:all}
+.acct-inline{display:flex;gap:8px;flex-wrap:wrap}
+.acct-inline input{flex:1 1 180px}
+#gate [hidden],.acctdlg [hidden]{display:none!important}
+.btn.primary.acct-danger{background:var(--red);color:#fff;box-shadow:none}
+.acct-row{flex-wrap:wrap}
+.acct-row > div{flex:1 1 150px}
+@media (max-width:480px){
+  .acctdlg{width:100vw;max-width:100vw;max-height:92dvh;margin:auto 0 0;border-radius:22px 22px 0 0}
+  .acctdlg .dlg-head,.acctdlg .dlg-body,.acctdlg .dlg-foot{padding-left:16px;padding-right:16px}
+  .acctdlg .dlg-foot{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+  .acctdlg .dlg-foot .btn{flex:1 1 auto}
+  .gate-card{padding:22px 16px 14px}
+}
+</style>
 </head>
 <body>
 
@@ -785,7 +854,7 @@ body.capturing #exitShot{display:none}
     <div class="set-group">
       <h3>Team sync</h3>
       <span class="muted" id="syncStatus" style="font-size:12px"></span>
-      <div class="btn-row"><button class="btn ghost" id="sSync" type="button">Change team code…</button></div>
+      <div class="btn-row"><button class="btn ghost" id="sSync" type="button">Manage team…</button></div>
     </div>
     <div class="set-group">
       <h3>Data</h3>
@@ -856,7 +925,72 @@ body.capturing #exitShot{display:none}
   </form>
 </dialog>
 
+<!-- ===== Accounts & teams (sign-in gate + account dialogs) ===== -->
+<section id="gate" hidden aria-label="Sign in">
+  <div class="gate-card">
+    <img class="gate-logo" src="luckycatslogo.png" alt="Lucky Cats logo">
+    <h1 class="gate-title">Lucky Cats Planner</h1>
+    <div id="gateBody" class="gate-body"></div>
+    <nav class="gate-links muted"><a href="privacy.html">Privacy Policy</a><span aria-hidden="true">·</span><a href="terms.html">Terms</a></nav>
+  </div>
+</section>
+
+<!-- Account dialog -->
+<dialog id="acctDlg" class="acctdlg">
+  <div class="dlg-head"><h2>Account</h2><button type="button" class="x" data-close aria-label="Close">✕</button></div>
+  <div class="dlg-body" id="acctBody"></div>
+  <div class="dlg-foot"><a class="acct-legal muted" href="privacy.html">Privacy</a><a class="acct-legal muted" href="terms.html">Terms</a><span class="spacer"></span><button type="button" class="btn primary" data-close>Done</button></div>
+</dialog>
+
+<!-- People & invites dialog -->
+<dialog id="peopleDlg" class="acctdlg">
+  <div class="dlg-head"><h2 id="peopleTitle">People</h2><button type="button" class="x" data-close aria-label="Close">✕</button></div>
+  <div class="dlg-body" id="peopleBody"></div>
+  <div class="dlg-foot" id="peopleFoot"></div>
+</dialog>
+
+<!-- Create team dialog -->
+<dialog id="createDlg" class="acctdlg">
+  <form id="createForm">
+    <div class="dlg-head"><h2>Create a team</h2><button type="button" class="x" data-close aria-label="Close">✕</button></div>
+    <div class="dlg-body">
+      <label>Team name<input id="ctName" maxlength="80" required autocomplete="off" placeholder="e.g. Lucky Cats 1234A"></label>
+      <div class="field"><span class="flabel">Starting planner</span>
+        <div class="acct-choices" id="ctSource">
+          <label class="acct-choice" id="ctDeviceWrap"><input type="radio" name="ctSrc" value="device" checked><span><b id="ctDeviceLabel">Start with the planner saved on this device</b><small class="muted" id="ctDeviceSub"></small></span></label>
+          <label class="acct-choice"><input type="radio" name="ctSrc" value="blank"><span><b>Start with a blank planner</b></span></label>
+          <label class="acct-choice"><input type="radio" name="ctSrc" value="legacy"><span><b>Import from old team code</b><small class="muted">One-time copy from the planner you used to share with a team code.</small></span></label>
+        </div>
+      </div>
+      <label id="ctCodeWrap" hidden>Old team code<input id="ctCode" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Case-sensitive, 8+ characters"></label>
+      <span class="muted" style="font-size:12px">You’ll be the team owner. You can invite people by email or with a link next.</span>
+    </div>
+    <div class="dlg-foot"><span class="spacer"></span><button type="button" class="btn ghost" data-close>Cancel</button><button type="submit" class="btn primary" id="ctGo">Create team</button></div>
+  </form>
+</dialog>
+
+<!-- Join / invite dialog -->
+<dialog id="joinDlg" class="acctdlg">
+  <div class="dlg-head"><h2>Join a team</h2><button type="button" class="x" data-close aria-label="Close">✕</button></div>
+  <div class="dlg-body" id="joinBody"></div>
+  <div class="dlg-foot" id="joinFoot"></div>
+</dialog>
+
+<!-- Confirm / input dialog -->
+<dialog id="askDlg" class="acctdlg">
+  <form id="askForm">
+    <div class="dlg-head"><h2 id="askTitle"></h2><button type="button" class="x" data-close aria-label="Close">✕</button></div>
+    <div class="dlg-body">
+      <div id="askText" class="acct-text"></div>
+      <label id="askLabel" hidden><span id="askLabelText"></span><input id="askInput" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    </div>
+    <div class="dlg-foot"><span class="spacer"></span><button type="button" class="btn ghost" data-close>Cancel</button><button type="submit" class="btn primary" id="askOk">OK</button></div>
+  </form>
+</dialog>
+<!-- ===== end accounts & teams ===== -->
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
 <script>
@@ -962,9 +1096,9 @@ function normalize(s) {
   if (!isDate(s.competition.date)) s.competition.date = '';
   return s;
 }
-/* ---------- team sync (Firebase Firestore) ---------- */
-// Paste the firebaseConfig object from your Firebase project here to share the planner live.
-// Leave as null to keep everything in this browser only.
+/* ---------- accounts, teams & sync (Firebase Auth + Firestore) ---------- */
+// Everyone signs in once (Google or an email link) and belongs to one or more teams. Each team
+// holds one shared planner at teams/{id}/plan/main. Access is enforced by firestore.rules (SETUP.md).
 const FIREBASE_CONFIG = {
   apiKey: 'AIzaSyDgvj1PpDqwoRQq6aQAJoXcHkEjmXzHn_4',
   authDomain: 'luckycats-ganntchart.firebaseapp.com',
@@ -973,19 +1107,65 @@ const FIREBASE_CONFIG = {
   messagingSenderId: '687245297697',
   appId: '1:687245297697:web:dd80e059529b88b31ebb60',
 };
-const CODE_KEY = 'robotics-gantt-team-code';
+const LAST_TEAM_KEY = 'lc-last-team', EMAIL_KEY = 'lc-signin-email', JOIN_KEY = 'lc-pending-join',
+  AGE_KEY = 'lc-age-13plus', DEL_KEY = 'lc-pending-delete';
+const PLAN_MAX = 900000;  // characters; keep in step with firestore.rules
+const EMAIL_RE = /^[a-z0-9._%+'-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i;
 // View settings (zoom, theme, collapsed rows) stay personal; everything else is shared.
 const sharedJSON = s => { const {ui, ...rest} = s; return JSON.stringify(rest); };
-let syncRef = null, syncUnsub = null, syncReady = false, syncCode = '', lastSynced = null, pushT = null, pendingRemote = null;
+let syncRef = null, syncUnsub = null, syncReady = false, lastSynced = null, pushT = null, pendingRemote = null;
+let auth = null, db = null, FV = null, authUser = null;
+let myTeams = [], myInvites = [], curTeamId = '', teamsUnsub = null, invitesUnsub = null, teamsLoaded = false;
+let gateState = '', gateArg = '', gateHold = '', joinBusy = false, joinCtx = null, justInvited = '';
+let graceId = '', graceUntil = 0, quietDrops = false;
+const expectGone = new Set(), seenInvites = new Set();
+const curTeam = () => myTeams.find(t => t.id === curTeamId) || null;
+const isOwnerOf = t => !!(t && authUser && t.ownerUid === authUser.uid);
+const myEmail = () => String(authUser?.email || '').toLowerCase();
+const myName = () => String(authUser?.displayName || myEmail().split('@')[0] || 'Teammate').trim().slice(0, 80);
+const people = n => `${n} ${n === 1 ? 'person' : 'people'}`;
+const pageUrl = () => location.origin + location.pathname;
+const joinUrl = code => pageUrl() + '#join=' + code;
+const lsGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const lsSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} };
+const teamDoc = id => db.collection('teams').doc(id);
+const linkDoc = code => db.collection('joinLinks').doc(code);
+const ts = () => FV.serverTimestamp();
+const safeId = id => /^[A-Za-z0-9_-]{1,128}$/.test(id);
+const canShare = () => typeof navigator.share === 'function';
+function randCode(n = 24) {  // 24 URL-safe chars = 144 random bits
+  const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+  return Array.from(crypto.getRandomValues(new Uint8Array(n)), b => A[b & 63]).join('');
+}
+function fsError(e) {
+  console.error(e);
+  toast({'permission-denied': 'You don’t have permission to do that', unavailable: 'You’re offline — try again when connected'}[e?.code] || 'Something went wrong — please try again');
+}
+function authError(e) {
+  console.error(e);
+  const expired = 'That sign-in link expired or was already used — ask for a new one';
+  toast({
+    'auth/invalid-email': 'That email address doesn’t look right',
+    'auth/invalid-action-code': expired, 'auth/expired-action-code': expired,
+    'auth/network-request-failed': 'No connection — check your internet and try again',
+    'auth/too-many-requests': 'Too many tries — wait a bit and try again',
+    'auth/unauthorized-domain': 'Sign-in isn’t enabled for this website yet (see SETUP.md)',
+    'auth/operation-not-allowed': 'That sign-in method isn’t turned on yet (see SETUP.md)',
+    'auth/user-disabled': 'This account has been disabled',
+    'auth/account-exists-with-different-credential': 'This email signs in another way — try the email link',
+    'auth/quota-exceeded': 'Too many sign-in emails today — try Google, or try tomorrow',
+  }[e?.code] || 'Couldn’t sign in — please try again');
+}
+
+/* --- planner sync for the current team --- */
 function setSync(state) {
-  const el = $('#syncStatus'), btn = $('#sSync');
-  btn.hidden = state === 'unconfigured';
-  btn.textContent = syncCode ? 'Change team code…' : 'Join team…';
+  const el = $('#syncStatus'), btn = $('#sSync'), t = curTeam();
+  btn.hidden = !authUser;
   el.textContent = {
     unconfigured: 'Team sync isn’t set up yet — changes stay in this browser.',
-    off: 'Not connected — changes stay in this browser.',
+    off: 'Not signed in to a team — changes stay in this browser.',
     connecting: 'Connecting…',
-    live: `Live · shared with everyone using team code “${syncCode}”.`,
+    live: `Live · shared with everyone on ${t ? `“${t.name}”` : 'your team'}.`,
     error: 'Couldn’t reach team sync — changes are saved in this browser for now.',
   }[state];
 }
@@ -996,12 +1176,19 @@ function queuePush() {
 }
 function pushNow() {
   pushT = null;
+  if (!syncRef || !authUser) return;
   const data = sharedJSON(S);
   if (data === lastSynced) return;
+  if (data.length > PLAN_MAX) { setSync('error'); return toast('Planner is too big to sync — try a smaller logo'); }
   lastSynced = data;
-  syncRef.set({data, at: firebase.firestore.FieldValue.serverTimestamp()})
-    .then(() => setSync('live'))
-    .catch(() => { lastSynced = null; setSync('error'); toast('Couldn’t sync — check your connection'); });
+  const ref = syncRef;
+  ref.set({data, at: ts(), by: authUser.uid})
+    .then(() => { if (ref === syncRef && syncReady) setSync('live'); })
+    .catch(err => {
+      if (ref !== syncRef) return;
+      lastSynced = null; setSync('error');
+      toast(err.code === 'permission-denied' ? 'You don’t have access to this team anymore' : 'Couldn’t sync — saved on this device for now');
+    });
 }
 function applyRemote(data) {
   if (drag) { pendingRemote = data; return; }  // don't yank a bar out from under the mouse
@@ -1014,44 +1201,705 @@ function applyRemote(data) {
   render();
   maybeAskMe();
 }
-function startSync(code) {
+function blankLocal() {  // fresh planner, personal view settings kept ("which member am I" reset)
+  const ui = S.ui; S = blank(); S.ui = {...ui, collapsed: {}, hidden: {}, me: '', meAsked: false};
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {}
+  render();
+}
+function stopPlan() {
+  if (pushT) { clearTimeout(pushT); pushNow(); }  // flush edits to the team we're leaving
   if (syncUnsub) syncUnsub();
-  clearTimeout(pushT); pushT = null;
-  syncCode = code; syncReady = false; lastSynced = null;
-  syncRef = firebase.firestore().collection('planners').doc(code);
-  setSync('connecting');
-  syncUnsub = syncRef.onSnapshot(snap => {
-    if (snap.metadata.hasPendingWrites) return;
+  syncUnsub = syncRef = null; syncReady = false; lastSynced = null; pendingRemote = null;
+}
+function startPlan(id) {
+  if (id === curTeamId && syncRef) return;
+  stopPlan();
+  const prev = lsGet(LAST_TEAM_KEY);
+  if (prev && prev !== id) blankLocal();  // this device's copy belongs to another team
+  curTeamId = id; lsSet(LAST_TEAM_KEY, id);
+  const ref = syncRef = teamDoc(id).collection('plan').doc('main');
+  setSync('connecting'); renderAcct();
+  syncUnsub = ref.onSnapshot(snap => {
+    if (ref !== syncRef || snap.metadata.hasPendingWrites) return;
     const data = snap.exists ? snap.get('data') : null;
     if (!syncReady) {
       syncReady = true;
-      if (data && data !== sharedJSON(S)) {
+      if (data && data !== sharedJSON(S) && (S.tasks.length || S.members.length)) {
         // Joining replaces this browser's copy with the team's — keep a backup just in case.
         try { localStorage.setItem(KEY + '-backup', JSON.stringify(S)); } catch {}
-      } else if (!data && (S.tasks.length || S.members.length)) {
-        pushNow();  // first one in: seed the team copy with this browser's planner
+      } else if (!data) {
+        pushNow();  // team has no planner yet: seed it with this browser's copy
       }
     }
     if (data && data !== lastSynced && !pushT) applyRemote(data);
     setSync('live');
   }, err => {
+    if (ref !== syncRef) return;
+    console.error(err);
     setSync('error');
-    toast(err.code === 'permission-denied' ? 'That team code isn’t allowed' : 'Couldn’t connect to team sync');
+    if (err.code !== 'permission-denied') toast('Couldn’t connect to team sync — working offline');
+    else if (teamsLoaded && curTeam()) toast('You don’t have access to this team');
   });
 }
-function initSync(ask) {
-  if (!FIREBASE_CONFIG) return setSync('unconfigured');
-  if (!window.firebase) return setSync('error');
-  if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
-  let code = localStorage.getItem(CODE_KEY) || '';
-  if (!code || ask) {
-    const v = prompt('Enter your team code to share this planner live.\nEveryone on the team uses the same code (8+ letters, numbers, - or _).', code);
-    if (v === null) return setSync(syncReady ? 'live' : 'off');
-    if (!/^[A-Za-z0-9_-]{8,64}$/.test(v.trim())) { toast('Team code must be 8+ letters, numbers, - or _'); return setSync(syncReady ? 'live' : 'off'); }
-    code = v.trim();
-    localStorage.setItem(CODE_KEY, code);
+// The current team went away (left, removed, deleted): stop syncing and clear its planner here.
+function dropTeam(id) {
+  if (curTeamId === id) {
+    clearTimeout(pushT); pushT = null;
+    stopPlan(); curTeamId = '';
+    blankLocal();
+    setSync('off');
   }
-  startSync(code);
+  if (lsGet(LAST_TEAM_KEY) === id) lsSet(LAST_TEAM_KEY, null);
+}
+function goNextTeam(skipId) {
+  const next = myTeams.find(t => t.id !== skipId);
+  if (next) { startPlan(next.id); hideGate(); } else showGate('noteam');
+  refreshAcctUI();
+}
+
+/* --- auth --- */
+function onUser(u) {
+  authUser = u;
+  if (teamsUnsub) teamsUnsub();
+  if (invitesUnsub) invitesUnsub();
+  teamsUnsub = invitesUnsub = null; myTeams = []; myInvites = []; teamsLoaded = false; seenInvites.clear();
+  if (!u) {
+    stopPlan(); curTeamId = '';
+    for (const d of document.querySelectorAll('dialog.acctdlg[open]')) d.close();
+    renderAcct(); setSync('off');
+    return showGate(gateHold || 'signin', gateHold ? gateArg : '');
+  }
+  if (!String(u.displayName || '').trim()) return showGate('name');
+  afterSignIn();
+}
+function afterSignIn() {
+  const u = authUser;
+  renderAcct();
+  const last = lsGet(LAST_TEAM_KEY);
+  if (last && safeId(last)) { hideGate(); startPlan(last); } else showGate('loading');
+  teamsUnsub = db.collection('teams').where('memberUids', 'array-contains', u.uid).onSnapshot(onTeams, err => {
+    console.error(err);
+    teamsLoaded = true;
+    if (!curTeamId) showGate('noteam');
+    toast('Couldn’t load your teams — check your connection');
+  });
+  if (u.email && u.emailVerified) {
+    invitesUnsub = db.collection('teams').where('invitedEmails', 'array-contains', myEmail())
+      .onSnapshot(onInvites, err => console.error(err));
+  }
+}
+function onTeams(snap) {
+  myTeams = snap.docs.map(d => ({id: d.id, ...d.data()}))
+    .sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+  teamsLoaded = true;
+  if (curTeamId && !curTeam() && !snap.metadata.fromCache && !(curTeamId === graceId && Date.now() < graceUntil)) {
+    const id = curTeamId;
+    dropTeam(id);
+    if (!expectGone.has(id) && !quietDrops) toast('You’re no longer on that team');
+  }
+  for (const id of expectGone) if (!myTeams.some(t => t.id === id)) expectGone.delete(id);
+  if (!quietDrops) {
+    if (!curTeamId && myTeams.length) {
+      const last = lsGet(LAST_TEAM_KEY);
+      startPlan((myTeams.find(t => t.id === last) || myTeams[0]).id);
+    }
+    if (curTeamId) hideGate(); else showGate('noteam');
+  }
+  if (syncReady) setSync('live');
+  refreshAcctUI();
+  handlePendingJoin();
+  if (lsGet(DEL_KEY)) { lsSet(DEL_KEY, null); setTimeout(deleteAccount, 300); }
+}
+function onInvites(snap) {
+  myInvites = snap.docs.map(d => ({id: d.id, ...d.data()}))
+    .filter(t => !(t.memberUids || []).includes(authUser?.uid));
+  refreshAcctUI();
+  if (!gate.hidden) return;  // the gate lists invites itself
+  const t = myInvites.find(x => !seenInvites.has(x.id));
+  if (t && !document.querySelector('dialog[open]')) { seenInvites.add(t.id); showJoin({invite: t}); }
+}
+async function googleSignIn() {
+  if (lsGet(AGE_KEY) !== '1') return toast('Please confirm your age first');
+  const p = new firebase.auth.GoogleAuthProvider();
+  p.setCustomParameters({prompt: 'select_account'});
+  const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  if (standalone) return auth.signInWithRedirect(p).catch(authError);  // popups don't work in home-screen apps
+  try { await auth.signInWithPopup(p); }
+  catch (e) {
+    if (['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment', 'auth/web-storage-unsupported'].includes(e.code))
+      return auth.signInWithRedirect(p).catch(authError);
+    if (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request') return;
+    authError(e);
+  }
+}
+async function sendEmailLink(raw) {
+  if (lsGet(AGE_KEY) !== '1') return toast('Please confirm your age first');
+  const email = String(raw || '').trim().toLowerCase();
+  if (!EMAIL_RE.test(email)) return toast('Please check the email address');
+  try {
+    await auth.sendSignInLinkToEmail(email, {url: pageUrl(), handleCodeInApp: true});
+    lsSet(EMAIL_KEY, email);
+    showGate('emailSent', email);
+  } catch (e) { authError(e); }
+}
+async function finishEmailLink(raw) {
+  const email = String(raw || lsGet(EMAIL_KEY) || '').trim().toLowerCase();
+  if (!email) { gateHold = 'needEmail'; return showGate('needEmail'); }  // link opened on another device
+  gateHold = 'loading'; showGate('loading');
+  try {
+    await auth.signInWithEmailLink(email, location.href);
+    lsSet(EMAIL_KEY, null);
+  } catch (e) {
+    authError(e);
+    if (!authUser) showGate('signin');
+  } finally {
+    gateHold = '';
+    history.replaceState(null, '', pageUrl());  // drop the one-time code from the address bar
+  }
+}
+async function saveName(raw) {
+  const n = String(raw || '').trim().replace(/\s+/g, ' ').slice(0, 40);
+  if (!n) return toast('Please type a name');
+  try { await authUser.updateProfile({displayName: n}); afterSignIn(); }
+  catch (e) { fsError(e); }
+}
+async function signOut() {
+  if (pushT) { clearTimeout(pushT); pushNow(); }
+  lsSet(LAST_TEAM_KEY, null);
+  for (const d of document.querySelectorAll('dialog[open]')) d.close();
+  try { await auth.signOut(); toast('Signed out'); } catch { toast('Couldn’t sign out — try again'); }
+}
+
+/* --- welcome gate (signed out / no team yet) --- */
+const gate = $('#gate'), gateBody = $('#gateBody');
+function showGate(state, arg = '') { gateState = state; gateArg = arg; gate.hidden = false; renderGate(); }
+function hideGate() { gate.hidden = true; gateState = ''; }
+function renderGate() {
+  const st = gateState, ageOk = lsGet(AGE_KEY) === '1';
+  const age = `<div class="gate-age" role="radiogroup" aria-labelledby="gAgeQ">
+      <span class="gate-age-q" id="gAgeQ">First, how old are you?</span>
+      <label class="gate-opt"><input type="radio" name="gAge" value="13"${ageOk ? ' checked' : ''}>I’m 13 or older</label>
+      <label class="gate-opt"><input type="radio" name="gAge" value="u13">I’m under 13</label>
+    </div>
+    <p class="gate-note" id="gUnder" hidden>If you’re under 13, ask a parent or guardian to sign in with their own email. You can still be on the team chart — names on the chart don’t need an account.</p>`;
+  const legal = `<p class="gate-fine muted">By continuing you agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>`;
+  const emailInput = `<input type="email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required aria-label="Email address">`;
+  let h = '';
+  if (st === 'loading') h = `<p class="gate-lead">Loading…</p>`;
+  else if (st === 'signin') h = `<p class="gate-lead">Plan the robotics season together. Sign in once and this device remembers you.</p>
+    ${lsGet(JOIN_KEY) ? '<p class="gate-note">Sign in to accept your team invite.</p>' : ''}
+    ${age}
+    <div class="gate-form" id="gSignin">
+      <button type="button" class="btn primary gate-wide" data-act="google">Continue with Google</button>
+      <div class="gate-or muted">or get a sign-in link by email</div>
+      <form class="gate-form" data-form="email">${emailInput}<button type="submit" class="btn gate-wide">Email me a sign-in link</button></form>
+    </div>
+    ${legal}
+    <p class="gate-fine muted">Only people who edit the planner need to sign in. Names on the team chart are separate from accounts, so younger teammates can be on the chart without one.</p>`;
+  else if (st === 'emailSent') h = `<p class="gate-lead"><b>Check your email</b></p>
+    <p class="acct-text">We sent a sign-in link to <b>${esc(gateArg)}</b>. Open it on this device to finish signing in. It can take a minute — check your spam folder too.</p>
+    <button type="button" class="btn ghost gate-wide" data-act="restart">Use a different email</button>`;
+  else if (st === 'needEmail') h = `<p class="gate-lead">To finish signing in, type the email address the link was sent to.</p>
+    ${ageOk ? '' : age}
+    <div class="gate-form" id="gSignin"><form class="gate-form" data-form="finish">${emailInput}<button type="submit" class="btn primary gate-wide">Finish signing in</button></form></div>
+    ${legal}`;
+  else if (st === 'name') h = `<p class="gate-lead">Welcome! What should your teammates call you?</p>
+    <form class="gate-form" data-form="name"><input type="text" name="name" maxlength="40" placeholder="First name or nickname" autocomplete="given-name" required aria-label="Your name"><button type="submit" class="btn primary gate-wide">Continue</button></form>
+    <p class="gate-fine muted">This name is shown to people on your teams.</p>
+    <button type="button" class="btn ghost gate-wide" data-act="signout">Sign out</button>`;
+  else if (st === 'noteam') {
+    const inv = myInvites.map(t => `<div class="acct-invite"><div class="acct-text">You’re invited to <b>${esc(t.name)}</b> by ${esc(t.ownerName)}</div>
+      <div class="acct-inline"><button type="button" class="btn primary" data-act="acceptInvite" data-id="${esc(t.id)}">Accept</button><button type="button" class="btn ghost" data-act="declineInvite" data-id="${esc(t.id)}">Decline</button></div></div>`).join('');
+    h = `<p class="gate-lead">Hi, ${esc(myName())}!${myInvites.length ? '' : ' You’re not on a team yet.'}</p>
+      ${inv}
+      <button type="button" class="btn primary gate-wide" data-act="create">Create a team</button>
+      <form class="gate-form" data-form="joinlink"><input type="text" name="link" placeholder="Paste an invite link" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Invite link"><button type="submit" class="btn gate-wide">Join with a link</button></form>
+      <p class="gate-fine muted">Signed in as ${esc(authUser?.email || '')}. Waiting for an invite? Ask your team owner to invite this email.</p>
+      <button type="button" class="btn ghost gate-wide" data-act="signout">Sign out</button>
+      <button type="button" class="btn ghost danger gate-wide" data-act="deleteAccount">Delete my account</button>`;
+  }
+  gateBody.innerHTML = h;
+  syncAge();
+}
+function syncAge() {
+  const radios = gateBody.querySelectorAll('input[name=gAge]');
+  const v = gateBody.querySelector('input[name=gAge]:checked')?.value;
+  const ok = !radios.length || v === '13';
+  const under = gateBody.querySelector('#gUnder'), box = gateBody.querySelector('#gSignin');
+  if (under) under.hidden = v !== 'u13';
+  if (box) { box.hidden = v === 'u13'; box.querySelectorAll('button,input').forEach(el => { el.disabled = !ok; }); }
+}
+
+/* --- account button & dialog --- */
+const acctDlg = $('#acctDlg'), peopleDlg = $('#peopleDlg'), createDlg = $('#createDlg'), joinDlg = $('#joinDlg'), askDlg = $('#askDlg');
+function renderAcct() {
+  const slot = $('#acctSlot');
+  if (!authUser) { slot.innerHTML = ''; return; }
+  const t = curTeam();
+  slot.innerHTML = `<button type="button" class="acct-btn" data-act="account" title="${esc(myName() + (t ? ' · ' + t.name : ''))}" aria-label="Account and teams"><span class="acct-av">${esc(initials(myName()))}</span>${myInvites.length ? '<span class="acct-dot" aria-hidden="true"></span>' : ''}</button>`;
+}
+function refreshAcctUI() {
+  renderAcct();
+  if (acctDlg.open) renderAcctDlg();
+  if (peopleDlg.open && !peopleDlg.querySelector('input:focus')) renderPeople();
+  if (gateState === 'noteam' && !gateBody.querySelector('input:focus')) renderGate();
+}
+function inviteCard(t) {
+  return `<div class="acct-invite"><div class="acct-text">You’re invited to <b>${esc(t.name)}</b> by ${esc(t.ownerName)}</div>
+    <div class="acct-inline"><button type="button" class="btn primary" data-act="acceptInvite" data-id="${esc(t.id)}">Accept</button><button type="button" class="btn ghost" data-act="declineInvite" data-id="${esc(t.id)}">Decline</button></div></div>`;
+}
+function renderAcctDlg() {
+  if (!authUser) return acctDlg.close();
+  const t = curTeam();
+  const teams = myTeams.map(x => `<button type="button" class="acct-row${x.id === curTeamId ? ' on' : ''}" data-act="switch" data-id="${esc(x.id)}">
+      <div><b>${esc(x.name)}</b><small>${isOwnerOf(x) ? 'Owner' : 'Member'} · ${people((x.memberUids || []).length)}</small></div>
+      ${x.id === curTeamId ? '<span class="acct-check" aria-label="Current team">✓</span>' : ''}</button>`).join('');
+  $('#acctBody').innerHTML = `
+    <div class="acct-me"><span class="acct-av lg">${esc(initials(myName()))}</span><div><b>${esc(myName())}</b><small>${esc(authUser.email || '')}</small></div></div>
+    ${myInvites.length ? `<div class="set-group"><h3>Invitations</h3>${myInvites.map(inviteCard).join('')}</div>` : ''}
+    <div class="set-group"><h3>Your teams</h3>
+      <div class="acct-list">${teams || '<span class="muted">You’re not on a team yet.</span>'}</div>
+      <div class="btn-row"><button type="button" class="btn ghost" data-act="create">Create a team</button><button type="button" class="btn ghost" data-act="joinPrompt">Join with a link</button></div>
+    </div>
+    ${t ? `<div class="set-group"><h3>${esc(t.name)}</h3><div class="btn-row">
+      <button type="button" class="btn ghost" data-act="people">${isOwnerOf(t) ? 'People &amp; invites' : 'People'}</button>
+      ${isOwnerOf(t) ? '' : '<button type="button" class="btn ghost danger" data-act="leave">Leave team</button>'}</div></div>` : ''}
+    <div class="set-group"><h3>Account</h3>
+      <div class="btn-row"><button type="button" class="btn ghost" data-act="signout">Sign out</button><button type="button" class="btn ghost danger" data-act="deleteAccount">Delete my account</button></div>
+      <span class="muted" style="font-size:12px">We keep only your name, email and when you joined each team. Profile photos aren’t saved.</span>
+    </div>`;
+}
+function openAcct() { renderAcctDlg(); if (!acctDlg.open) acctDlg.showModal(); }
+
+/* --- people & invites --- */
+function renderPeople() {
+  const t = curTeam();
+  if (!t) { if (peopleDlg.open) peopleDlg.close(); return; }
+  const own = isOwnerOf(t), me = authUser.uid;
+  $('#peopleTitle').textContent = own ? 'People & invites' : 'People';
+  const members = Object.entries(t.members || {})
+    .sort(([, a], [, b]) => (a.role === 'owner' ? -1 : b.role === 'owner' ? 1 : String(a.name).localeCompare(String(b.name))))
+    .map(([uid, m]) => `<div class="acct-row"><div><b>${esc(m.name || 'Teammate')}${uid === me ? ' (you)' : ''}</b><small>${esc(m.email || '')}</small></div>
+      <span class="acct-tag">${m.role === 'owner' ? 'Owner' : 'Member'}</span>
+      ${own && uid !== me ? `<button type="button" class="btn ghost danger" data-act="removeMember" data-uid="${esc(uid)}">Remove</button>` : ''}</div>`).join('');
+  const pending = (t.invitedEmails || []).map(em => `<div class="acct-row"><div><b>${esc(em)}</b><small>Invited · not joined yet</small></div>
+      <button type="button" class="btn ghost" data-act="mailInvite" data-email="${esc(em)}">Email</button>
+      <button type="button" class="btn ghost danger" data-act="cancelInvite" data-email="${esc(em)}">Cancel</button></div>`).join('');
+  const share = canShare();
+  const ownerHtml = !own ? '' : `
+    <div class="set-group"><h3>Invite by email</h3>
+      <form class="acct-inline" data-form="invite"><input type="email" name="email" placeholder="teammate@example.com" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="email" required aria-label="Email to invite"><button type="submit" class="btn primary">Invite</button></form>
+      ${justInvited ? `<div class="acct-invite"><div class="acct-text">Invited <b>${esc(justInvited)}</b>. They’ll see the invite when they sign in with that email. Let them know:</div>
+        <div class="acct-inline"><button type="button" class="btn primary" data-act="mailInvite" data-email="${esc(justInvited)}">Send invite email</button>
+        <button type="button" class="btn ghost" data-act="copyInvite">Copy link</button>
+        ${share ? `<button type="button" class="btn ghost" data-act="shareInvite" data-email="${esc(justInvited)}">Share…</button>` : ''}</div></div>` : ''}
+      <span class="muted" style="font-size:12px">“Send invite email” opens your own mail app with a message ready to send.</span>
+    </div>
+    <div class="set-group"><h3>Invite link</h3>
+      ${t.linkCode ? `<div class="acct-linkbox">${esc(joinUrl(t.linkCode))}</div>
+        <div class="btn-row"><button type="button" class="btn primary" data-act="copyLink">Copy link</button>
+        ${share ? '<button type="button" class="btn ghost" data-act="shareLink">Share…</button>' : ''}
+        <button type="button" class="btn ghost" data-act="linkReset">Reset link</button><button type="button" class="btn ghost danger" data-act="linkOff">Turn off</button></div>
+        <span class="muted" style="font-size:12px">Anyone signed in who opens this link can ask to join and gets access when they accept. Reset it to make the old link stop working.</span>`
+      : `<span class="muted" style="font-size:13px">The invite link is off.</span><div class="btn-row"><button type="button" class="btn ghost" data-act="linkOn">Turn on invite link</button></div>`}
+    </div>
+    <div class="set-group"><h3>Team name</h3>
+      <form class="acct-inline" data-form="rename"><input type="text" name="name" maxlength="80" value="${esc(t.name)}" required aria-label="Team name"><button type="submit" class="btn ghost">Save</button></form>
+    </div>`;
+  $('#peopleBody').innerHTML = ownerHtml + `
+    <div class="set-group"><h3>Members · ${(t.memberUids || []).length}</h3><div class="acct-list">${members}</div>
+      <span class="muted" style="font-size:12px">These are the accounts that can open and edit this planner. Names shown on the chart are managed separately under Team.</span></div>
+    ${own && pending ? `<div class="set-group"><h3>Pending invites</h3><div class="acct-list">${pending}</div></div>` : ''}`;
+  $('#peopleFoot').innerHTML = (own
+    ? '<button type="button" class="btn ghost danger" data-act="deleteTeam">Delete team</button>'
+    : '<button type="button" class="btn ghost danger" data-act="leave">Leave team</button>')
+    + '<span class="spacer"></span><button type="button" class="btn primary" data-close>Done</button>';
+}
+function openPeople() {
+  if (!curTeam()) return openAcct();
+  justInvited = '';
+  if (acctDlg.open) acctDlg.close();
+  renderPeople(); peopleDlg.showModal();
+}
+async function copyText(s, msg = 'Link copied') {
+  try { await navigator.clipboard.writeText(s); toast(msg); }
+  catch { window.prompt('Copy this link:', s); }
+}
+async function shareIt(data) {
+  try { await navigator.share(data); } catch (e) { if (e?.name !== 'AbortError') copyText(data.url); }
+}
+function inviteText(t, email) {
+  return `${myName()} invited you to join the team “${t.name}” on Lucky Cats Planner.\n\n1. Open ${pageUrl()}\n2. Sign in with this email address: ${email}\n3. Tap Accept on the invite.`;
+}
+function mailInvite(email) {
+  const t = curTeam(); if (!t || !EMAIL_RE.test(email)) return;
+  const subject = `Join ${t.name} on Lucky Cats Planner`;
+  location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent('Hi!\n\n' + inviteText(t, email) + '\n\nSee you there!')}`;
+}
+async function inviteEmail(raw) {
+  const t = curTeam(); if (!isOwnerOf(t)) return;
+  const email = String(raw || '').trim().toLowerCase();
+  if (!EMAIL_RE.test(email)) return toast('Please check the email address');
+  if (Object.values(t.members || {}).some(m => String(m.email || '').toLowerCase() === email)) return toast('They’re already on the team');
+  if ((t.invitedEmails || []).length >= 200) return toast('Too many pending invites — cancel some first');
+  try {
+    await teamDoc(t.id).update({invitedEmails: FV.arrayUnion(email)});
+    justInvited = email; renderPeople(); toast('Invite added');
+  } catch (e) { fsError(e); }
+}
+async function cancelInvite(email) {
+  const t = curTeam(); if (!isOwnerOf(t)) return;
+  try { await teamDoc(t.id).update({invitedEmails: FV.arrayRemove(email)}); if (justInvited === email) justInvited = ''; toast('Invite cancelled'); }
+  catch (e) { fsError(e); }
+}
+async function setLink(on) {
+  const t = curTeam(); if (!isOwnerOf(t)) return;
+  if (on && t.linkCode && !await askUser({title: 'Reset invite link?', html: '<p>The current link will stop working right away. People already on the team stay on it.</p>', ok: 'Reset link'})) return;
+  if (!on && !await askUser({title: 'Turn off invite link?', html: '<p>Nobody new can join with the link. People already on the team stay on it.</p>', ok: 'Turn off'})) return;
+  const b = db.batch(), code = on ? randCode() : null;
+  if (t.linkCode) b.delete(linkDoc(t.linkCode));
+  if (code) b.set(linkDoc(code), {teamId: t.id, teamName: String(t.name).slice(0, 80), ownerName: String(t.ownerName || myName()).slice(0, 80)});
+  b.update(teamDoc(t.id), {linkCode: code});
+  try { await b.commit(); toast(!on ? 'Invite link turned off' : t.linkCode ? 'New link ready — the old one no longer works' : 'Invite link is on'); }
+  catch (e) { fsError(e); }
+}
+async function renameTeam(raw) {
+  const t = curTeam(), n = String(raw || '').trim().slice(0, 80);
+  if (!isOwnerOf(t) || !n || n === t.name) return;
+  const b = db.batch();
+  b.update(teamDoc(t.id), {name: n});
+  if (t.linkCode) b.update(linkDoc(t.linkCode), {teamName: n});
+  try { await b.commit(); toast('Team renamed'); } catch (e) { fsError(e); }
+}
+async function removeMember(uid) {
+  const t = curTeam(), m = t?.members?.[uid];
+  if (!isOwnerOf(t) || !m || uid === t.ownerUid || !safeId(uid)) return;
+  if (!await askUser({title: 'Remove from team?', ok: 'Remove', danger: true,
+    html: `<p><b>${esc(m.name)}</b> (${esc(m.email)}) will lose access to <b>${esc(t.name)}</b>.</p><p>They can only come back if you invite their email again — the invite link won’t work for them.</p>`})) return;
+  const upd = {memberUids: FV.arrayRemove(uid), ['members.' + uid]: FV.delete(), removedUids: FV.arrayUnion(uid)};
+  if (m.email) upd.invitedEmails = FV.arrayRemove(String(m.email).toLowerCase());
+  try { await teamDoc(t.id).update(upd); toast(`Removed ${m.name}`); } catch (e) { fsError(e); }
+}
+async function leaveTeam() {
+  const t = curTeam(); if (!t || isOwnerOf(t)) return;
+  if (!await askUser({title: 'Leave team?', ok: 'Leave team', danger: true,
+    html: `<p>You’ll lose access to <b>${esc(t.name)}</b> and its planner. To come back you’ll need a new invite.</p>`})) return;
+  if (pushT) { clearTimeout(pushT); pushNow(); }  // save your last edits while you still can
+  const uid = authUser.uid;
+  expectGone.add(t.id);
+  try {
+    await teamDoc(t.id).update({memberUids: FV.arrayRemove(uid), ['members.' + uid]: FV.delete()});
+    for (const d of [peopleDlg, acctDlg]) if (d.open) d.close();
+    dropTeam(t.id); toast(`You left ${t.name}`); goNextTeam(t.id);
+  } catch (e) { expectGone.delete(t.id); fsError(e); }
+}
+function deleteTeamBatch(t) {
+  const b = db.batch();
+  b.delete(teamDoc(t.id).collection('plan').doc('main'));
+  if (t.linkCode) b.delete(linkDoc(t.linkCode));
+  b.delete(teamDoc(t.id));
+  return b;
+}
+async function deleteTeam() {
+  const t = curTeam(); if (!isOwnerOf(t)) return;
+  const v = await askUser({title: 'Delete team?', ok: 'Delete team', danger: true, input: 'Type the team name to confirm',
+    html: `<p>This permanently deletes <b>${esc(t.name)}</b> and its planner for everyone (${people((t.memberUids || []).length)}). This can’t be undone — use Settings → Export JSON first if you want a backup.</p>`,
+    check: x => x.trim() === String(t.name).trim()});
+  if (v === null) return;
+  expectGone.add(t.id);
+  dropTeam(t.id);  // stop syncing first so a pending save can't recreate the planner
+  try {
+    await deleteTeamBatch(t).commit();
+    for (const d of [peopleDlg, acctDlg]) if (d.open) d.close();
+    toast(`Deleted ${t.name}`); goNextTeam(t.id);
+  } catch (e) { expectGone.delete(t.id); fsError(e); startPlan(t.id); }
+}
+
+/* --- create a team --- */
+const createForm = $('#createForm');
+function openCreate() {
+  const hasLocal = S.tasks.length || S.members.length, viewing = !!curTeamId;
+  $('#ctName').value = !viewing && S.team.name && S.team.name !== 'Robotics Team' ? S.team.name : '';
+  $('#ctDeviceLabel').textContent = viewing ? 'Copy the planner I’m viewing now' : 'Start with the planner saved on this device';
+  $('#ctDeviceSub').textContent = hasLocal ? `${plural(S.members.length, 'member')} · ${plural(S.tasks.length, 'task')}` : 'Nothing saved here yet';
+  createForm.querySelector(`input[name=ctSrc][value=${hasLocal ? 'device' : 'blank'}]`).checked = true;
+  $('#ctCodeWrap').hidden = true; $('#ctCode').value = '';
+  for (const d of [acctDlg, peopleDlg]) if (d.open) d.close();
+  createDlg.showModal();
+}
+async function createTeam() {
+  const name = $('#ctName').value.trim().slice(0, 80);
+  if (!name) return toast('Give your team a name');
+  const src = createForm.querySelector('input[name=ctSrc]:checked')?.value || 'device';
+  const btn = $('#ctGo'); btn.disabled = true;
+  try {
+    let data;
+    if (src === 'legacy') {
+      const code = $('#ctCode').value.trim();
+      if (!/^[A-Za-z0-9_-]{8,64}$/.test(code)) throw {msg: 'Old team codes are 8+ letters, numbers, - or _'};
+      const snap = await db.collection('planners').doc(code).get();
+      const d = snap.exists ? snap.get('data') : null;
+      let ok = false; try { ok = validData(JSON.parse(d)); } catch {}
+      if (!ok) throw {msg: 'No planner found for that code (codes are case-sensitive)'};
+      data = d;
+    } else data = sharedJSON(src === 'blank' ? blank() : S);
+    if (data.length > PLAN_MAX) throw {msg: 'That planner is too big to share — try removing the logo first'};
+    const ref = db.collection('teams').doc(), uid = authUser.uid;
+    await ref.set({
+      name, ownerUid: uid, ownerName: myName(), memberUids: [uid],
+      members: {[uid]: {name: myName(), email: myEmail(), role: 'owner', joinedAt: ts()}},
+      invitedEmails: [], removedUids: [], linkCode: null, createdAt: ts(),
+    });
+    await ref.collection('plan').doc('main').set({data, at: ts(), by: uid});
+    stopPlan();
+    const ui = S.ui;
+    S = normalize({...JSON.parse(data), ui: src === 'device' ? ui : {...ui, collapsed: {}, hidden: {}, me: '', meAsked: false}});
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {}
+    lsSet(LAST_TEAM_KEY, ref.id); graceId = ref.id; graceUntil = Date.now() + 15000;
+    startPlan(ref.id); render(); hideGate();
+    createDlg.close();
+    toast(`Created ${name} — now invite your team`);
+    setTimeout(() => { if (curTeam() && !document.querySelector('dialog[open]')) openPeople(); }, 900);
+  } catch (e) { if (e && e.msg) toast(e.msg); else fsError(e); }
+  finally { btn.disabled = false; }
+}
+
+/* --- joining: invite links and email invites --- */
+function readJoinHash() {
+  const m = /^#join=([A-Za-z0-9_-]{20,64})$/.exec(location.hash);
+  if (!m) return false;
+  lsSet(JOIN_KEY, m[1]);
+  history.replaceState(null, '', location.pathname + location.search);
+  return true;
+}
+function joinFromText(text) {
+  const s = String(text || '');
+  const m = /#join=([A-Za-z0-9_-]{20,64})/.exec(s) || /^\s*([A-Za-z0-9_-]{20,64})\s*$/.exec(s);
+  if (!m) return toast('That doesn’t look like an invite link');
+  lsSet(JOIN_KEY, m[1]); handlePendingJoin();
+}
+async function handlePendingJoin() {
+  const code = lsGet(JOIN_KEY);
+  if (!code || !authUser || !teamsLoaded || joinBusy || !String(authUser.displayName || '').trim()) return;
+  joinBusy = true; lsSet(JOIN_KEY, null);
+  try {
+    const snap = await linkDoc(code).get();
+    if (!snap.exists) return showJoin({dead: true});
+    const l = snap.data();
+    if (myTeams.some(t => t.id === l.teamId)) {
+      startPlan(l.teamId); hideGate(); refreshAcctUI();
+      return toast(`You’re already on ${l.teamName}`);
+    }
+    showJoin({code, link: l});
+  } catch (e) { fsError(e); }
+  finally { joinBusy = false; }
+}
+function showJoin(ctx) {
+  joinCtx = ctx;
+  const who = `<p class="muted" style="font-size:13px">Joining as ${esc(myName())} (${esc(authUser?.email || '')}). You’ll be able to see and edit this team’s planner.</p>`;
+  let body, foot = '<span class="spacer"></span>';
+  if (ctx.dead) {
+    body = '<p>This invite link isn’t working anymore. It may have been reset or turned off — ask your team owner for a new one.</p>';
+    foot += '<button type="button" class="btn primary" data-close>OK</button>';
+  } else if (ctx.msg) {
+    body = `<p>${esc(ctx.msg)}</p>`;
+    foot += '<button type="button" class="btn primary" data-close>OK</button>';
+  } else if (ctx.link) {
+    body = `<p>You’re invited to <b>${esc(ctx.link.teamName)}</b> by ${esc(ctx.link.ownerName)}.</p>${who}`;
+    foot += '<button type="button" class="btn ghost" data-close>Decline</button><button type="button" class="btn primary" data-act="acceptLink">Accept</button>';
+  } else {
+    const t = ctx.invite;
+    body = `<p>You’re invited to <b>${esc(t.name)}</b> by ${esc(t.ownerName)}.</p>${who}`;
+    foot += `<button type="button" class="btn ghost" data-act="declineInvite" data-id="${esc(t.id)}">Decline</button><button type="button" class="btn primary" data-act="acceptInvite" data-id="${esc(t.id)}">Accept</button>`;
+  }
+  $('#joinBody').innerHTML = `<div class="acct-text">${body}</div>`;
+  $('#joinFoot').innerHTML = foot;
+  if (!joinDlg.open) joinDlg.showModal();
+}
+const selfEntry = () => ({name: myName(), email: myEmail(), role: 'member', joinedAt: ts()});
+function joined(id, name) {
+  if (joinDlg.open) joinDlg.close();
+  graceId = id; graceUntil = Date.now() + 15000;
+  startPlan(id); hideGate(); refreshAcctUI();
+  toast(`Welcome to ${name}!`);
+}
+async function acceptLink() {
+  const {code, link} = joinCtx || {};
+  if (!code || !link || !safeId(link.teamId)) return;
+  const uid = authUser.uid;
+  try {
+    await teamDoc(link.teamId).update({memberUids: FV.arrayUnion(uid), ['members.' + uid]: selfEntry(), joinVia: code});
+    joined(link.teamId, link.teamName);
+  } catch (e) {
+    if (e.code === 'permission-denied') showJoin({msg: 'You can’t join with this link. It may have just been reset, or you were removed from this team — ask the owner to invite your email instead.'});
+    else fsError(e);
+  }
+}
+async function acceptInvite(id) {
+  const t = myInvites.find(x => x.id === id); if (!t) return;
+  const uid = authUser.uid;
+  try {
+    await teamDoc(id).update({memberUids: FV.arrayUnion(uid), ['members.' + uid]: selfEntry(),
+      invitedEmails: FV.arrayRemove(myEmail()), removedUids: FV.arrayRemove(uid)});
+    joined(id, t.name);
+  } catch (e) { fsError(e); }
+}
+async function declineInvite(id) {
+  const t = myInvites.find(x => x.id === id); if (!t) return;
+  try {
+    await teamDoc(id).update({invitedEmails: FV.arrayRemove(myEmail())});
+    if (joinDlg.open) joinDlg.close();
+    toast(`Declined ${t.name}`);
+  } catch (e) { fsError(e); }
+}
+
+/* --- delete my account --- */
+async function reauth() {
+  const u = authUser;
+  if (u.providerData.some(p => p.providerId === 'google.com')) {
+    try { await u.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider()); return true; }
+    catch (e) { if (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request') return false; }
+  }
+  // Email-link accounts (or blocked popups): sign in again, then we pick up where we left off.
+  if (!await askUser({title: 'Sign in again', ok: 'Sign in again',
+    html: '<p>For your security, please sign in again to finish deleting your account. You’ll be asked to confirm once more.</p>'})) return false;
+  lsSet(DEL_KEY, '1');
+  await signOut();
+  return false;
+}
+async function deleteAccount() {
+  const u = authUser; if (!u) return;
+  const owned = myTeams.filter(isOwnerOf), others = myTeams.filter(t => !isOwnerOf(t));
+  const v = await askUser({title: 'Delete my account?', ok: 'Delete account', danger: true, input: 'Type DELETE to confirm',
+    html: `<p>This permanently deletes your account and signs you out.</p>
+      ${others.length ? `<p>You’ll be removed from ${plural(others.length, 'team')}.</p>` : ''}
+      ${owned.length ? `<p><b>Teams you own will be deleted for everyone, with their planners:</b></p><ul>${owned.map(t => `<li><b>${esc(t.name)}</b> (${people((t.memberUids || []).length)})</li>`).join('')}</ul>` : ''}`,
+    check: x => x.trim().toUpperCase() === 'DELETE'});
+  if (v === null) return;
+  // Firebase only deletes accounts that signed in recently.
+  const fresh = Date.now() - Date.parse(u.metadata.lastSignInTime || 0) < 4 * 60 * 1000;
+  if (!fresh && !await reauth()) return;
+  quietDrops = true;
+  for (const t of owned) expectGone.add(t.id);
+  clearTimeout(pushT); pushT = null; stopPlan(); curTeamId = '';
+  try {
+    for (const t of owned) await deleteTeamBatch(t).commit();
+    for (const t of others) await teamDoc(t.id).update({memberUids: FV.arrayRemove(u.uid), ['members.' + u.uid]: FV.delete()});
+    for (const t of myInvites) await teamDoc(t.id).update({invitedEmails: FV.arrayRemove(myEmail())}).catch(() => {});
+    lsSet(LAST_TEAM_KEY, null); lsSet(DEL_KEY, null); lsSet(EMAIL_KEY, null);
+    blankLocal();
+    for (const d of document.querySelectorAll('dialog[open]')) d.close();
+    try { await u.delete(); }
+    catch (e) {
+      if (e.code !== 'auth/requires-recent-login') throw e;
+      if (!await reauth()) return;  // signed out; after signing in again we ask once more
+      await authUser.delete();
+    }
+    toast('Your account was deleted');
+  } catch (e) {
+    fsError(e);
+  } finally { quietDrops = false; }
+}
+
+/* --- confirm / input dialog --- */
+const askForm = $('#askForm');
+function askUser({title, html = '', input = '', ok = 'OK', danger = false, check = null}) {
+  return new Promise(res => {
+    $('#askTitle').textContent = title;
+    $('#askText').innerHTML = html;
+    const inp = $('#askInput'), okB = $('#askOk');
+    $('#askLabel').hidden = !input; $('#askLabelText').textContent = input;
+    inp.value = ''; inp.required = !!input;
+    okB.textContent = ok; okB.classList.toggle('acct-danger', danger);
+    const upd = () => { okB.disabled = !!check && !check(inp.value); };
+    inp.oninput = upd; upd();
+    let done = false;
+    askForm.onsubmit = e => {
+      e.preventDefault();
+      if (check && !check(inp.value)) return;
+      done = true; askDlg.close(); res(input ? inp.value : true);
+    };
+    askDlg.onclose = () => { if (!done) { done = true; res(input ? null : false); } };
+    askDlg.showModal();
+    if (input) setTimeout(() => inp.focus(), 60);
+  });
+}
+
+/* --- wiring --- */
+const ACT = {
+  account: openAcct, google: googleSignIn, signout: signOut, create: openCreate, people: openPeople,
+  restart: () => { lsSet(EMAIL_KEY, null); showGate('signin'); },
+  joinPrompt: async () => {
+    const v = await askUser({title: 'Join with a link', html: '<p>Paste the invite link your team owner sent you.</p>', input: 'Invite link', ok: 'Continue'});
+    if (v) { if (acctDlg.open) acctDlg.close(); joinFromText(v); }
+  },
+  switch: b => {
+    const t = myTeams.find(x => x.id === b.dataset.id); if (!t) return;
+    if (t.id !== curTeamId) { startPlan(t.id); toast(`Switched to ${t.name}`); }
+    acctDlg.close();
+  },
+  leave: leaveTeam, deleteTeam, deleteAccount,
+  acceptInvite: b => acceptInvite(b.dataset.id), declineInvite: b => declineInvite(b.dataset.id), acceptLink,
+  removeMember: b => removeMember(b.dataset.uid), cancelInvite: b => cancelInvite(b.dataset.email),
+  mailInvite: b => mailInvite(b.dataset.email),
+  copyInvite: () => copyText(pageUrl()),
+  shareInvite: b => { const t = curTeam(); if (t) shareIt({title: `Join ${t.name}`, text: inviteText(t, b.dataset.email), url: pageUrl()}); },
+  copyLink: () => { const t = curTeam(); if (t?.linkCode) copyText(joinUrl(t.linkCode)); },
+  shareLink: () => { const t = curTeam(); if (t?.linkCode) shareIt({title: `Join ${t.name}`, text: `Join ${t.name} on Lucky Cats Planner`, url: joinUrl(t.linkCode)}); },
+  linkOn: () => setLink(true), linkReset: () => setLink(true), linkOff: () => setLink(false),
+};
+const fval = (f, n) => f.querySelector(`[name=${n}]`)?.value || '';
+const FORMS = {
+  email: f => sendEmailLink(fval(f, 'email')),
+  finish: f => {
+    if (gateBody.querySelector('input[name=gAge]') && lsGet(AGE_KEY) !== '1') return toast('Please confirm your age first');
+    finishEmailLink(fval(f, 'email'));
+  },
+  name: f => saveName(fval(f, 'name')),
+  joinlink: f => joinFromText(fval(f, 'link')),
+  invite: f => inviteEmail(fval(f, 'email')),
+  rename: f => renameTeam(fval(f, 'name')),
+};
+function initAccounts() {
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]');
+    if (!b || !b.closest('#gate,#acctSlot,.acctdlg') || b.disabled) return;
+    const f = ACT[b.dataset.act];
+    if (f) { e.preventDefault(); f(b); }
+  });
+  document.addEventListener('submit', e => {
+    const f = e.target.closest('form[data-form]');
+    if (!f || !f.closest('#gate,.acctdlg')) return;
+    e.preventDefault();
+    FORMS[f.dataset.form]?.(f);
+  });
+  gate.addEventListener('change', e => {
+    if (e.target.name !== 'gAge') return;
+    lsSet(AGE_KEY, e.target.value === '13' ? '1' : null);  // only this yes/no flag is kept, on this device
+    syncAge();
+  });
+  // Planner shortcuts shouldn't fire behind the welcome screen.
+  addEventListener('keydown', e => { if (!gate.hidden && !document.querySelector('dialog[open]')) e.stopImmediatePropagation(); }, true);
+  $('#ctSource').addEventListener('change', () => {
+    $('#ctCodeWrap').hidden = createForm.querySelector('input[name=ctSrc]:checked')?.value !== 'legacy';
+  });
+  createForm.addEventListener('submit', e => { e.preventDefault(); createTeam(); });
+  addEventListener('hashchange', () => { if (readJoinHash()) handlePendingJoin(); });
+
+  readJoinHash();
+  if (!FIREBASE_CONFIG) return setSync('unconfigured');
+  if (!window.firebase || !firebase.auth || !firebase.firestore) {
+    setSync('error');
+    return toast('Can’t reach sign-in — showing the planner saved on this device');
+  }
+  if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+  auth = firebase.auth(); db = firebase.firestore(); FV = firebase.firestore.FieldValue;
+  setSync('off');
+  if (!lsGet(LAST_TEAM_KEY)) showGate('loading');  // returning users see their planner straight away
+  auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+  auth.getRedirectResult().catch(authError);
+  if (auth.isSignInWithEmailLink(location.href)) finishEmailLink();
+  auth.onAuthStateChanged(onUser);
 }
 
 let S = load() || blank();
@@ -2004,12 +2852,12 @@ addEventListener('keydown', e => {
   else if (k === 'arrowright' && !shot) $('#nextBtn').click();
 });
 
-$('#sSync').onclick = () => initSync(true);
+$('#sSync').onclick = () => { setDlg.close(); curTeam() ? openPeople() : authUser ? openAcct() : showGate('signin'); };
 
 /* ---------- go ---------- */
 render();
 maybeAskMe();
-initSync(false);
+initAccounts();
 requestAnimationFrame(() => scrollToDate(TODAY, .12, false));
 })();
 </script>
