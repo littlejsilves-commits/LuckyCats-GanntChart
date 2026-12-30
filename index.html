@@ -554,6 +554,10 @@ body.mine .nav,body.mine #zoomSeg,body.mine #groupSeg,body.mine .subbar,body.min
   dialog{width:100%!important;max-width:100%;margin:auto 0 0;max-height:92vh;max-height:92dvh;border-radius:22px 22px 0 0}
   dialog[open]{animation:sheet .4s var(--ease)}
   dialog[open]::before{content:"";flex:none;width:36px;height:5px;border-radius:3px;background:var(--line2);margin:8px auto 0}
+  /* keyboard open (html.kb, set from visualViewport): the sheet fills exactly the visible area above the keyboard */
+  html.kb dialog[open]{inset:var(--vvtop,0px) 0 auto 0;margin:0;height:var(--vvh,100dvh);max-height:var(--vvh,100dvh);border-radius:0;animation:none}
+  html.kb dialog[open]::before{display:none}
+  html.kb .dlg-foot{padding-bottom:10px}
   .dlg-head{padding:12px 18px 4px}
   .dlg-head h2{font-size:20px}
   .x{width:36px;height:36px}
@@ -2985,7 +2989,7 @@ function openTask(id, preset = {}) {
   $('#fDelete').hidden = $('#fDup').hidden = !t;
   updateInfo();
   taskDlg.showModal();
-  if (!t) $('#fTitle').focus();
+  if (!t && matchMedia('(hover:hover)').matches) $('#fTitle').focus();
 }
 function updateWho() {
   const n = document.querySelectorAll('#fMembers .pick.on').length;
@@ -3081,7 +3085,7 @@ function renderSubs() {
       </div>
     </div>`).join('') || '<p class="muted" style="margin:0">No subsystems yet. Add one above.</p>';
 }
-function openSubs() { renderSubs(); subDlg.showModal(); $('#newSub').focus(); }
+function openSubs() { renderSubs(); subDlg.showModal(); if (matchMedia('(hover:hover)').matches) $('#newSub').focus(); }
 subDlg.addEventListener('close', () => { if (taskDlg.open) fillCatSelect($('#fCat').value); });
 $('#subList').addEventListener('change', e => {
   const row = e.target.closest('.mrow'); if (!row || e.target.dataset.f !== 'name') return;
@@ -3235,7 +3239,7 @@ function compPreview() {
 }
 function openComp() {
   $('#cName').value = S.competition.name; $('#cDate').value = S.competition.date; $('#cShow').checked = S.competition.show;
-  compPreview(); compDlg.showModal(); $('#cName').focus();
+  compPreview(); compDlg.showModal(); if (matchMedia('(hover:hover)').matches) $('#cName').focus();
 }
 $('#stats').addEventListener('click', e => { if (e.target.closest('#compCard') && !document.body.classList.contains('shot')) openComp(); });
 ['cName', 'cDate'].forEach(id => $('#' + id).addEventListener('input', compPreview));
@@ -3530,6 +3534,28 @@ render();
 maybeAskMe();
 initAccounts();
 requestAnimationFrame(() => scrollToDate(TODAY, .12, false));
+})();
+</script>
+<script>
+// iPhone keyboard: iOS doesn't shrink the page when the keyboard opens, so popups pinned to the bottom
+// end up hidden behind it. Track the visible area and keep the focused field in view.
+(() => {
+  const vv = window.visualViewport, root = document.documentElement;
+  if (!vv) return;
+  const update = () => {
+    const kb = innerHeight - vv.height > 120;
+    root.classList.toggle('kb', kb);
+    root.style.setProperty('--vvh', vv.height + 'px');
+    root.style.setProperty('--vvtop', vv.offsetTop + 'px');
+  };
+  vv.addEventListener('resize', update);
+  vv.addEventListener('scroll', update);
+  update();
+  document.addEventListener('focusin', e => {
+    const el = e.target;
+    if (!el.closest || !el.closest('dialog') || !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return;
+    setTimeout(() => { update(); el.scrollIntoView({block: 'center', behavior: 'smooth'}); }, 320);
+  });
 })();
 </script>
 <script>
