@@ -1238,7 +1238,9 @@ function normalize(s) {
 // holds one shared planner at teams/{id}/plan/main. Access is enforced by firestore.rules (SETUP.md).
 const FIREBASE_CONFIG = {
   apiKey: 'AIzaSyDgvj1PpDqwoRQq6aQAJoXcHkEjmXzHn_4',
-  authDomain: 'luckycats-ganntchart.firebaseapp.com',
+  // On the live site, sign-in runs through this site's own address (vercel.json forwards /__/auth/ to Firebase).
+  // iPhone home-screen apps can't read sign-in results from another domain, so this keeps Google sign-in working there.
+  authDomain: location.hostname === 'luckycats-ganntchart.vercel.app' ? location.hostname : 'luckycats-ganntchart.firebaseapp.com',
   projectId: 'luckycats-ganntchart',
   storageBucket: 'luckycats-ganntchart.firebasestorage.app',
   messagingSenderId: '687245297697',
@@ -1489,12 +1491,12 @@ async function sendEmailLink(raw) {
     showGate('emailSent', email);
   } catch (e) { authError(e); }
 }
-async function finishEmailLink(raw) {
+async function finishEmailLink(raw, link = location.href) {
   const email = String(raw || lsGet(EMAIL_KEY) || '').trim().toLowerCase();
   if (!email) { gateHold = 'needEmail'; return showGate('needEmail'); }  // link opened on another device
   gateHold = 'loading'; showGate('loading');
   try {
-    await auth.signInWithEmailLink(email, location.href);
+    await auth.signInWithEmailLink(email, link);
     lsSet(EMAIL_KEY, null);
   } catch (e) {
     authError(e);
@@ -1545,6 +1547,8 @@ function renderGate() {
     <p class="gate-fine muted">Everyone on the chart signs in with their own account. If you’re under 13, ask a parent or guardian to sign in for you.</p>`;
   else if (st === 'emailSent') h = `<p class="gate-lead"><b>Check your email</b></p>
     <p class="acct-text">We sent a sign-in link to <b>${esc(gateArg)}</b>. Open it on this device to finish signing in. It can take a minute — check your spam folder too.</p>
+    <p class="acct-text">Using the home-screen app? Links open in Safari instead. In the email, press and hold the sign-in link, tap <b>Copy Link</b>, then paste it here:</p>
+    <form class="gate-form" data-form="pastelink"><input type="url" name="link" placeholder="Paste the sign-in link" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Sign-in link from the email"><button type="submit" class="btn primary gate-wide">Finish signing in</button></form>
     <button type="button" class="btn ghost gate-wide" data-act="restart">Use a different email</button>`;
   else if (st === 'needEmail') h = `<p class="gate-lead">To finish signing in, type the email address the link was sent to.</p>
     ${ageOk ? '' : age}
@@ -2121,6 +2125,11 @@ const FORMS = {
   finish: f => {
     if (gateBody.querySelector('input[name=gAge]') && lsGet(AGE_KEY) !== '1') return toast('Please confirm your age first');
     finishEmailLink(fval(f, 'email'));
+  },
+  pastelink: f => {
+    const link = String(fval(f, 'link') || '').trim();
+    if (!auth.isSignInWithEmailLink(link)) return toast('That isn’t the sign-in link from the email');
+    finishEmailLink(gateArg || lsGet(EMAIL_KEY), link);
   },
   name: f => saveName(fval(f, 'name')),
   joinlink: f => joinFromText(fval(f, 'link')),

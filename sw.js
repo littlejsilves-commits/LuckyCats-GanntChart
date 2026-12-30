@@ -1,6 +1,6 @@
 // Lucky Cats Planner service worker: makes the home-screen app open fast and work offline.
 // Bump VERSION whenever this file's caching rules change.
-const VERSION = 'lc-v1';
+const VERSION = 'lc-v2';
 const SHELL = ['/', '/index.html', '/privacy.html', '/terms.html', '/manifest.webmanifest',
   '/favicon.png', '/luckycatslogo.png', '/icons/icon-192.png', '/icons/apple-touch-icon.png'];
 // Versioned third-party files the page loads; safe to keep once fetched.
@@ -20,7 +20,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   const same = url.origin === self.location.origin;
-  if (same && url.pathname.startsWith('/api/')) return;   // never cache the server job
+  if (same && (url.pathname.startsWith('/api/') || url.pathname.startsWith('/__/'))) return;  // server job & sign-in pages: always live
   if (!same && !CDN.test(req.url)) return;                // Firebase data/auth go straight to the network
 
   // Pages: try the network first so updates show up right away; fall back to the saved copy offline.
